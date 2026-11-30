@@ -1,0 +1,602 @@
+{
+  "$schema": "../../../../schemas/curriculum-unit.schema.json",
+  "id": "y4-science-u2-humans",
+  "yearLevel": "4",
+  "subject": "science",
+  "unitNumber": 2,
+  "kpmCode": "Unit 2",
+  "title": "Humans",
+  "titleMs": "Manusia",
+  "pages": "pp. 23–52",
+  "lessons": [
+    {
+      "id": "y4-sci-u2-l1",
+      "code": "2.1",
+      "title": "Human Breathing Process",
+      "titleMs": "Proses Pernafasan Manusia",
+      "pages": "pp. 24–36",
+      "wordIds": [
+        "y4-u2-trachea",
+        "y4-u2-lungs",
+        "y4-u2-inhalation",
+        "y4-u2-exhalation",
+        "y4-u2-oxygen",
+        "y4-u2-carbon-dioxide",
+        "y4-u2-breathing-rate",
+        "y4-u2-compare",
+        "y4-u2-while",
+        "y4-u2-because"
+      ],
+      "conceptCartoonIds": [
+        "y4-u2-cc-inhale-exhale-gas",
+        "y4-u2-cc-breathing-rate"
+      ],
+      "oddOneOutIds": [
+        "y4-u2-ooo-breathing-organs"
+      ],
+      "sentenceLadder": {
+        "rung1Word": "nose / trachea / lungs",
+        "rung2Cloze": "During inhalation, air moves from the ___ through the ___ into the ___.",
+        "rung3CausalFrame": "When we run, our breathing rate is ___ because our body needs more ___.",
+        "bridgeNote": "Menarik nafas: hidung → trakea → peparu (lebih oksigen); menghembus nafas: peparu → trakea → hidung (lebih karbon dioksida)."
+      }
+    },
+    {
+      "id": "y4-sci-u2-l2",
+      "code": "2.2",
+      "title": "Excretion and Defecation",
+      "titleMs": "Perkumuhan dan Penyahtinjaan",
+      "pages": "pp. 37–42",
+      "wordIds": [
+        "y4-u2-excretion",
+        "y4-u2-defecation",
+        "y4-u2-kidneys",
+        "y4-u2-urine",
+        "y4-u2-sweat",
+        "y4-u2-faeces",
+        "y4-u2-remove",
+        "y4-u2-compare",
+        "y4-u2-while",
+        "y4-u2-therefore"
+      ],
+      "conceptCartoonIds": [
+        "y4-u2-cc-excretion-vs-defecation"
+      ],
+      "oddOneOutIds": [
+        "y4-u2-ooo-excretion-products"
+      ],
+      "sentenceLadder": {
+        "rung1Word": "excretion / defecation / kidneys",
+        "rung2Cloze": "The ___ excrete ___, while the skin excretes ___.",
+        "rung3CausalFrame": "Excretion and defecation are important because waste products must be ___ to avoid ___.",
+        "bridgeNote": "Perkumuhan: ginjal (air kencing), kulit (peluh), peparu (karbon dioksida & wap air); penyahtinjaan: tinja melalui dubur."
+      }
+    },
+    {
+      "id": "y4-sci-u2-l3",
+      "code": "2.3",
+      "title": "Humans Respond to Stimuli",
+      "titleMs": "Manusia Bergerak Balas Terhadap Rangsangan",
+      "pages": "pp. 43–52",
+      "wordIds": [
+        "y4-u2-stimuli",
+        "y4-u2-response",
+        "y4-u2-sensory-organs",
+        "y4-u2-respond",
+        "y4-u2-disrupt",
+        "y4-u2-because",
+        "y4-u2-therefore"
+      ],
+      "conceptCartoonIds": [
+        "y4-u2-cc-response-safety"
+      ],
+      "oddOneOutIds": [
+        "y4-u2-ooo-sensory-organs"
+      ],
+      "sentenceLadder": {
+        "rung1Word": "stimuli / sensory organs / response",
+        "rung2Cloze": "When our ___ receives the stimulus ___, our response is ___.",
+        "rung3CausalFrame": "Humans need to respond to stimuli quickly because it helps us to ___.",
+        "bridgeNote": "Rangsangan ialah perubahan persekitaran; gerak balas ialah tindakan untuk elak kecederaan dan menyelamatkan diri."
+      }
+    }
+  ],
+  "words": [
+    {
+      "id": "y4-u2-trachea",
+      "word": "trachea",
+      "tier": "tier3",
+      "kidDefinition": "The windpipe tube shaped like an upside-down Y that carries air to the lungs.",
+      "bridgeMalay": "trakea",
+      "isCognate": true,
+      "cognateNote": "Almost identical spelling and sound: trachea <-> trakea.",
+      "clue": "Air passes through this tube between your nose and your lungs.",
+      "gesture": "Trace a straight line down your throat and split into a Y on your chest.",
+      "textbookPage": "p. 24"
+    },
+    {
+      "id": "y4-u2-lungs",
+      "word": "lungs",
+      "tier": "tier3",
+      "kidDefinition": "Two spongy organs in your chest where oxygen and carbon dioxide swap.",
+      "bridgeMalay": "peparu",
+      "isCognate": false,
+      "clue": "Gas exchange happens here, and the left one is smaller to make room for the heart.",
+      "gesture": "Place both hands on your chest and expand them as you breathe in.",
+      "textbookPage": "p. 24"
+    },
+    {
+      "id": "y4-u2-inhalation",
+      "word": "inhalation",
+      "tier": "tier3",
+      "kidDefinition": "Breathing air IN through the nose and trachea into the lungs.",
+      "bridgeMalay": "menarik nafas",
+      "isCognate": false,
+      "clue": "During this process, your chest moves upwards and air enters your lungs.",
+      "gesture": "Breathe in deeply while lifting your hand upwards from your chest.",
+      "textbookPage": "p. 24"
+    },
+    {
+      "id": "y4-u2-exhalation",
+      "word": "exhalation",
+      "tier": "tier3",
+      "kidDefinition": "Breathing air OUT from the lungs through the trachea and nose.",
+      "bridgeMalay": "menghembus nafas",
+      "isCognate": false,
+      "clue": "During this process, your chest moves downwards and air leaves your lungs.",
+      "gesture": "Breathe out gently while lowering your hand downwards on your chest.",
+      "textbookPage": "p. 24"
+    },
+    {
+      "id": "y4-u2-oxygen",
+      "word": "oxygen",
+      "tier": "tier3",
+      "kidDefinition": "The gas we need more of in inhaled air to stay alive.",
+      "bridgeMalay": "oksigen",
+      "isCognate": true,
+      "cognateNote": "Close cognate: oxygen <-> oksigen.",
+      "clue": "Inhaled air contains MORE of this gas than exhaled air.",
+      "gesture": "Pull fresh air toward your nose with open hands.",
+      "textbookPage": "p. 27"
+    },
+    {
+      "id": "y4-u2-carbon-dioxide",
+      "word": "carbon dioxide",
+      "tier": "tier3",
+      "kidDefinition": "A waste gas released from our lungs when we exhale.",
+      "bridgeMalay": "karbon dioksida",
+      "isCognate": true,
+      "cognateNote": "Close cognate: carbon dioxide <-> karbon dioksida.",
+      "clue": "Exhaled air contains MORE of this waste gas than inhaled air.",
+      "gesture": "Push both hands outward from your mouth as you exhale.",
+      "textbookPage": "p. 27"
+    },
+    {
+      "id": "y4-u2-breathing-rate",
+      "word": "rate of breathing",
+      "tier": "tier3",
+      "kidDefinition": "The number of upward and downward chest movements in one minute.",
+      "bridgeMalay": "kadar pernafasan",
+      "isCognate": false,
+      "clue": "This is low when reading, moderate when walking, and high when running.",
+      "gesture": "Tap your chest slowly, then faster like after jumping jacks.",
+      "textbookPage": "p. 33"
+    },
+    {
+      "id": "y4-u2-excretion",
+      "word": "excretion",
+      "tier": "tier3",
+      "kidDefinition": "The removal of waste products like urine, sweat, and carbon dioxide from the body.",
+      "bridgeMalay": "perkumuhan",
+      "isCognate": false,
+      "clue": "Kidneys, skin, and lungs all carry out this waste-removal process.",
+      "gesture": "Wipe sweat from your brow and push outward to show waste leaving.",
+      "textbookPage": "p. 37"
+    },
+    {
+      "id": "y4-u2-defecation",
+      "word": "defecation",
+      "tier": "tier3",
+      "kidDefinition": "The removal of undigested food as faeces through the anus.",
+      "bridgeMalay": "penyahtinjaan",
+      "isCognate": false,
+      "clue": "Removing solid faeces through the anus is called this, NOT excretion.",
+      "gesture": "Point downward with one finger to show solid waste leaving the gut.",
+      "textbookPage": "p. 37"
+    },
+    {
+      "id": "y4-u2-kidneys",
+      "word": "kidneys",
+      "tier": "tier3",
+      "kidDefinition": "Two bean-shaped excretory organs that remove waste as urine.",
+      "bridgeMalay": "ginjal",
+      "isCognate": false,
+      "clue": "These excretory organs produce urine.",
+      "gesture": "Place both fists gently on the sides of your lower back.",
+      "textbookPage": "p. 38"
+    },
+    {
+      "id": "y4-u2-urine",
+      "word": "urine",
+      "tier": "tier3",
+      "kidDefinition": "Liquid waste excreted by the kidneys.",
+      "bridgeMalay": "air kencing",
+      "isCognate": false,
+      "clue": "This is the waste product excreted by the kidneys.",
+      "gesture": "Cup one hand and tip it slightly like pouring liquid.",
+      "textbookPage": "p. 37"
+    },
+    {
+      "id": "y4-u2-sweat",
+      "word": "sweat",
+      "tier": "tier3",
+      "kidDefinition": "Salty liquid waste excreted through the skin when we get hot or exercise.",
+      "bridgeMalay": "peluh",
+      "isCognate": false,
+      "clue": "Your skin excretes this waste product when you run at the park.",
+      "gesture": "Wipe across your forehead with the back of your hand.",
+      "textbookPage": "p. 38"
+    },
+    {
+      "id": "y4-u2-faeces",
+      "word": "faeces",
+      "tier": "tier3",
+      "kidDefinition": "Undigested solid food waste removed during defecation.",
+      "bridgeMalay": "tinja",
+      "isCognate": false,
+      "clue": "If this becomes hard, a person can suffer from constipation.",
+      "gesture": "Make a small fist to represent solid undigested food waste.",
+      "textbookPage": "p. 39"
+    },
+    {
+      "id": "y4-u2-stimuli",
+      "word": "stimuli",
+      "tier": "tier3",
+      "kidDefinition": "Changes around us like light, sound, smell, taste, or touch.",
+      "bridgeMalay": "rangsangan",
+      "isCognate": false,
+      "clue": "Thunder, a sharp thorn, and the smell of smoke are all examples of this.",
+      "gesture": "Snap your fingers or wave near your ear like a sudden change.",
+      "textbookPage": "p. 43"
+    },
+    {
+      "id": "y4-u2-response",
+      "word": "response",
+      "tier": "tier3",
+      "kidDefinition": "The action our body takes after receiving a stimulus.",
+      "bridgeMalay": "gerak balas",
+      "isCognate": false,
+      "clue": "Pulling your hand away quickly from a thorn is this.",
+      "gesture": "Pull your hand back suddenly as if touching something hot.",
+      "textbookPage": "p. 43"
+    },
+    {
+      "id": "y4-u2-sensory-organs",
+      "word": "sensory organs",
+      "tier": "tier3",
+      "kidDefinition": "Body parts (eyes, ears, nose, tongue, skin) that receive stimuli.",
+      "bridgeMalay": "organ deria",
+      "isCognate": true,
+      "cognateNote": "Organ is identical in English and Malay.",
+      "clue": "Eyes, ears, nose, tongue, and skin are the five human ones.",
+      "gesture": "Quickly point to your eyes, ears, nose, mouth, and arm skin.",
+      "textbookPage": "p. 43"
+    },
+    {
+      "id": "y4-u2-compare",
+      "word": "compare",
+      "tier": "tier2",
+      "kidDefinition": "Look at how two things are alike or different.",
+      "bridgeMalay": "membanding",
+      "isCognate": false,
+      "clue": "Checking how inhaled air differs from exhaled air uses this thinking skill.",
+      "gesture": "Hold both palms up like a balance scale weighing two ideas.",
+      "textbookPage": "p. 29"
+    },
+    {
+      "id": "y4-u2-remove",
+      "word": "remove",
+      "tier": "tier2",
+      "kidDefinition": "Take away or get rid of waste from inside the body.",
+      "bridgeMalay": "menyingkirkan",
+      "isCognate": false,
+      "clue": "Excretion and defecation both do this to waste products to prevent disease.",
+      "gesture": "Brush both hands outward as if clearing waste away.",
+      "textbookPage": "p. 37"
+    },
+    {
+      "id": "y4-u2-respond",
+      "word": "respond",
+      "tier": "tier2",
+      "kidDefinition": "Act quickly when a sensory organ detects a change.",
+      "bridgeMalay": "bergerak balas",
+      "isCognate": false,
+      "clue": "Moving aside when you hear an ambulance siren shows how humans do this.",
+      "gesture": "Turn your head quickly toward a clap.",
+      "textbookPage": "p. 43"
+    },
+    {
+      "id": "y4-u2-disrupt",
+      "word": "disrupt",
+      "tier": "tier2",
+      "kidDefinition": "Slow down, block, or harm a normal body process.",
+      "bridgeMalay": "mengganggu",
+      "isCognate": false,
+      "clue": "Alcohol, glue sniffing, and drug abuse do this to human responses.",
+      "gesture": "Cross both forearms in an X to show a blocked signal.",
+      "textbookPage": "p. 47"
+    },
+    {
+      "id": "y4-u2-while",
+      "word": "while",
+      "tier": "connector",
+      "kidDefinition": "Joining word used to contrast two things happening side by side.",
+      "bridgeMalay": "manakala",
+      "isCognate": false,
+      "clue": "Use this word to compare kidneys with skin, or inhalation with exhalation.",
+      "gesture": "Show left palm then right palm side by side.",
+      "textbookPage": "p. 27"
+    },
+    {
+      "id": "y4-u2-because",
+      "word": "because",
+      "tier": "connector",
+      "kidDefinition": "Joining word that introduces your scientific reason.",
+      "bridgeMalay": "kerana",
+      "isCognate": false,
+      "clue": "Use this word before explaining why your breathing rate rises during running.",
+      "gesture": "Link fingers of both hands together.",
+      "textbookPage": "p. 33"
+    },
+    {
+      "id": "y4-u2-therefore",
+      "word": "therefore",
+      "tier": "connector",
+      "kidDefinition": "Joining word that shows the result or health consequence.",
+      "bridgeMalay": "oleh itu",
+      "isCognate": false,
+      "clue": "Use this word before stating why we must avoid bad habits or drink enough water.",
+      "gesture": "Sweep one open hand forward to show the consequence.",
+      "textbookPage": "p. 47"
+    }
+  ],
+  "conceptCartoons": [
+    {
+      "id": "y4-u2-cc-inhale-exhale-gas",
+      "title": "What Gas Is Inside Exhaled Air?",
+      "kpmStandard": "2.1.3",
+      "textbookPage": "p. 28–29 & p. 51 (Mind Test Q1d)",
+      "stimulusPromptEn": "Look at the oxygen and carbon dioxide diagram on p. 29. Aina, Bala, and Chong are arguing about what we breathe in and out.",
+      "stimulusPromptBridge": "Lihat rajah oksigen dan karbon dioksida di m/s 29. Aina, Bala, dan Chong berbincang tentang gas semasa menarik dan menghembus nafas.",
+      "claims": [
+        {
+          "studentId": "studentA",
+          "studentName": "Aina",
+          "claimEn": "We ONLY inhale pure oxygen and ONLY exhale pure carbon dioxide.",
+          "claimBridge": "Kita HANYA menyedut oksigen tulen dan HANYA menghembus karbon dioksida tulen.",
+          "diagnosticTag": "misconception",
+          "explanation": "Very common primary misconception: surrounding air is a mixture (p. 29); both inhaled and exhaled air contain both gases, just in different amounts."
+        },
+        {
+          "studentId": "studentB",
+          "studentName": "Bala",
+          "claimEn": "Inhaled air has MORE oxygen, while exhaled air has MORE carbon dioxide.",
+          "claimBridge": "Udara sedutan mempunyai LEBIH oksigen, manakala udara hembusan mempunyai LEBIH karbon dioksida.",
+          "diagnosticTag": "target",
+          "explanation": "Target scientific comparison directly matching p. 29 and Mind Test Q1d (p. 51)."
+        },
+        {
+          "studentId": "studentC",
+          "studentName": "Chong",
+          "claimEn": "Inhaled air has more carbon dioxide because air outside is dirty.",
+          "claimBridge": "Udara sedutan ada lebih banyak karbon dioksida kerana udara di luar kotor.",
+          "diagnosticTag": "misconception",
+          "explanation": "Reverses the gas comparison tested in Mind Test Q1d."
+        }
+      ],
+      "talkMovePromptEn": "Wait 5s, vote 1, 2, or 3 on your chest, then tell your partner what the dots on p. 29 prove.",
+      "talkMovePromptBridge": "Tunggu 5 saat, undi 1, 2, atau 3 di dada, kemudian beritahu rakan apa yang dibuktikan oleh rajah di m/s 29.",
+      "sentenceFrames": [
+        "I agree with ___ because inhaled air contains more ___ while exhaled air contains more ___.",
+        "I disagree with ___ because air around us also contains ___."
+      ]
+    },
+    {
+      "id": "y4-u2-cc-breathing-rate",
+      "title": "Reading vs Walking vs Running",
+      "kpmStandard": "2.1.5",
+      "textbookPage": "p. 33–34 & p. 52 (Mind Test Q2)",
+      "stimulusPromptEn": "Look at the breathing rate bar chart on p. 52 (Reading, Walking, Running). Why did the chest movements per minute change?",
+      "stimulusPromptBridge": "Lihat carta palang kadar pernafasan di m/s 52 (Membaca, Berjalan, Berlari). Mengapa bilangan pergerakan dada seminit berubah?",
+      "claims": [
+        {
+          "studentId": "studentA",
+          "studentName": "Aina",
+          "claimEn": "Running gives the highest breathing rate because a more active body needs more oxygen.",
+          "claimBridge": "Berlari memberi kadar pernafasan paling tinggi kerana badan yang lebih cergas memerlukan lebih banyak oksigen.",
+          "diagnosticTag": "target",
+          "explanation": "Target relationship: the more intense the activity, the higher the rate of breathing."
+        },
+        {
+          "studentId": "studentB",
+          "studentName": "Bala",
+          "claimEn": "Everyone breathes at the exact same rate all day, whether sleeping or running.",
+          "claimBridge": "Semua orang bernafas pada kadar yang sama sepanjang hari, sama ada tidur atau berlari.",
+          "diagnosticTag": "misconception",
+          "explanation": "Ignores the data collected in the p. 34 stopwatch investigation and p. 52 bar chart."
+        },
+        {
+          "studentId": "studentC",
+          "studentName": "Chong",
+          "claimEn": "The chest moves faster during running only because the wind blows into our nose.",
+          "claimBridge": "Dada bergerak lebih cepat semasa berlari cuma kerana angin masuk ke hidung.",
+          "diagnosticTag": "surface",
+          "explanation": "Surface everyday guess that misses the body's higher energy and oxygen demand."
+        }
+      ],
+      "talkMovePromptEn": "Place a hand on your chest and tell your partner: what happens to the rate of breathing as activity becomes more intense?",
+      "talkMovePromptBridge": "Letakkan tangan di dada dan beritahu rakan: apakah yang berlaku kepada kadar pernafasan apabila aktiviti semakin cergas?",
+      "sentenceFrames": [
+        "Based on the bar chart, ___ has the highest rate of breathing because ___.",
+        "The more intense the activity, the ___ the rate of breathing."
+      ]
+    },
+    {
+      "id": "y4-u2-cc-excretion-vs-defecation",
+      "title": "Is Defecation the Same as Excretion?",
+      "kpmStandard": "2.2.1 / 2.2.2",
+      "textbookPage": "p. 37–39",
+      "stimulusPromptEn": "Look at pp. 37–39. The body removes sweat, urine, carbon dioxide, water vapour, and faeces. Are ALL of these excretion?",
+      "stimulusPromptBridge": "Lihat m/s 37–39. Badan menyingkirkan peluh, air kencing, karbon dioksida, wap air, dan tinja. Adakah SEMUA ini perkumuhan?",
+      "claims": [
+        {
+          "studentId": "studentA",
+          "studentName": "Aina",
+          "claimEn": "Yes—any waste leaving the body, including faeces, is called excretion.",
+          "claimBridge": "Ya—apa-apa bahan buangan keluar dari badan, termasuk tinja, dipanggil perkumuhan.",
+          "diagnosticTag": "misconception",
+          "explanation": "Key KPM syllabus distinction: removing faeces through the anus is defecation, NOT excretion."
+        },
+        {
+          "studentId": "studentB",
+          "studentName": "Bala",
+          "claimEn": "Excretion removes urine, sweat, carbon dioxide, and water vapour, while defecation removes faeces through the anus.",
+          "claimBridge": "Perkumuhan menyingkirkan air kencing, peluh, karbon dioksida, dan wap air, manakala penyahtinjaan menyingkirkan tinja melalui dubur.",
+          "diagnosticTag": "target",
+          "explanation": "Target distinction directly matching p. 37–39 and Mind Reflection items 10–12 (p. 50)."
+        },
+        {
+          "studentId": "studentC",
+          "studentName": "Chong",
+          "claimEn": "Lungs are only for breathing, so lungs are NOT an excretory organ.",
+          "claimBridge": "Peparu hanya untuk bernafas, jadi peparu BUKAN organ perkumuhan.",
+          "diagnosticTag": "misconception",
+          "explanation": "Very common oversight: lungs also excrete carbon dioxide and water vapour (p. 38)."
+        }
+      ],
+      "talkMovePromptEn": "Vote 1, 2, or 3 on your chest. Then check p. 38 with your partner: what are the THREE excretory organs?",
+      "talkMovePromptBridge": "Undi 1, 2, atau 3 di dada. Kemudian semak m/s 38 dengan rakan: apakah TIGA organ perkumuhan?",
+      "sentenceFrames": [
+        "I agree with ___ because faeces are removed by ___, not ___.",
+        "The three excretory organs are ___, ___, and ___."
+      ]
+    },
+    {
+      "id": "y4-u2-cc-response-safety",
+      "title": "Why Respond Fast to Smoke or a Horn?",
+      "kpmStandard": "2.3.3 / 2.3.4",
+      "textbookPage": "p. 46–47",
+      "stimulusPromptEn": "Look at the three situations on p. 46 (car horn, smell of smoke, ambulance siren). Why does responding quickly to stimuli matter?",
+      "stimulusPromptBridge": "Lihat tiga situasi di m/s 46 (hon kereta, bau asap, siren ambulans). Mengapa bergerak balas cepat terhadap rangsangan itu penting?",
+      "claims": [
+        {
+          "studentId": "studentA",
+          "studentName": "Aina",
+          "claimEn": "Responding quickly helps us avoid injury, save ourselves, and communicate safely.",
+          "claimBridge": "Bergerak balas dengan cepat membantu kita mengelakkan kecederaan, menyelamatkan diri, dan berkomunikasi dengan selamat.",
+          "diagnosticTag": "target",
+          "explanation": "Target explanation matching p. 46 and Mind Reflection item 16 (p. 50)."
+        },
+        {
+          "studentId": "studentB",
+          "studentName": "Bala",
+          "claimEn": "Responding only matters for our eyes; smelling smoke or hearing a horn is not important.",
+          "claimBridge": "Gerak balas hanya penting untuk mata; menghidu asap atau mendengar hon tidak penting.",
+          "diagnosticTag": "misconception",
+          "explanation": "Ignores the nose (smell of fire smoke) and ears (car horn and ambulance siren) shown on p. 46."
+        },
+        {
+          "studentId": "studentC",
+          "studentName": "Chong",
+          "claimEn": "Habits like drinking alcohol or glue sniffing make our sensory organs react even faster.",
+          "claimBridge": "Tabiat seperti minum alkohol atau menghidu gam membuatkan organ deria bertindak lebih cepat.",
+          "diagnosticTag": "misconception",
+          "explanation": "Directly contradicts p. 47: alcohol, glue sniffing, and drug abuse disrupt sensory organs and slow responses."
+        }
+      ],
+      "talkMovePromptEn": "Tell your partner which sensory organ protects the person in Situation 1 and Situation 2 on p. 46, and why.",
+      "talkMovePromptBridge": "Beritahu rakan organ deria manakah melindungi orang dalam Situasi 1 dan Situasi 2 di m/s 46, dan mengapa.",
+      "sentenceFrames": [
+        "In Situation ___, the stimulus is ___ and the sensory organ is the ___.",
+        "Responding is important because it helps us to ___."
+      ]
+    }
+  ],
+  "oddOneOutSets": [
+    {
+      "id": "y4-u2-ooo-breathing-organs",
+      "title": "Organs in the Human Body",
+      "kpmStandard": "2.1.1 / 2.2.2",
+      "textbookPage": "p. 24 & p. 38",
+      "items": [
+        { "word": "Nose", "bridgeMalay": "Hidung" },
+        { "word": "Trachea", "bridgeMalay": "Trakea" },
+        { "word": "Lungs", "bridgeMalay": "Peparu" },
+        { "word": "Kidneys", "bridgeMalay": "Ginjal" }
+      ],
+      "promptEn": "Which organ is the Odd One Out? Use a science reason.",
+      "promptBridge": "Organ manakah yang ganjil? Beri alasan sains.",
+      "possibleReasons": [
+        {
+          "chosenWord": "Kidneys",
+          "reason": "Kidneys excrete urine; nose, trachea, and lungs are the human breathing organs."
+        },
+        {
+          "chosenWord": "Nose",
+          "reason": "The nose is also an outside sensory organ for smell, whereas trachea, lungs, and kidneys are inside the body."
+        }
+      ],
+      "talkMovePrompt": "Who can trace the air path during inhalation using the three breathing organs?"
+    },
+    {
+      "id": "y4-u2-ooo-excretion-products",
+      "title": "Human Waste Products",
+      "kpmStandard": "2.2.1 / 2.2.2",
+      "textbookPage": "p. 37–39",
+      "items": [
+        { "word": "Urine", "bridgeMalay": "Air kencing" },
+        { "word": "Sweat", "bridgeMalay": "Peluh" },
+        { "word": "Carbon dioxide", "bridgeMalay": "Karbon dioksida" },
+        { "word": "Faeces", "bridgeMalay": "Tinja" }
+      ],
+      "promptEn": "Which waste product is the Odd One Out? Explain using 'excretion' or 'defecation'.",
+      "promptBridge": "Bahan buangan manakah yang ganjil? Terangkan dengan perkataan 'perkumuhan' atau 'penyahtinjaan'.",
+      "possibleReasons": [
+        {
+          "chosenWord": "Faeces",
+          "reason": "Faeces are removed by DEFECATION (undigested food through the anus); the other three are products of EXCRETION."
+        },
+        {
+          "chosenWord": "Carbon dioxide",
+          "reason": "Carbon dioxide is a gas released by the lungs, while urine and sweat are liquids and faeces are solid."
+        }
+      ],
+      "talkMovePrompt": "Who chose a different odd one out and can connect it to the organ that removes it?"
+    },
+    {
+      "id": "y4-u2-ooo-sensory-organs",
+      "title": "Stimuli & Sensory Organs",
+      "kpmStandard": "2.3.1",
+      "textbookPage": "p. 43–44",
+      "items": [
+        { "word": "Light", "bridgeMalay": "Cahaya" },
+        { "word": "Sound", "bridgeMalay": "Bunyi" },
+        { "word": "Smell", "bridgeMalay": "Bau" },
+        { "word": "Pulling hand away", "bridgeMalay": "Menarik tangan" }
+      ],
+      "promptEn": "Which one does not belong with the others? Explain why.",
+      "promptBridge": "Mana satu tidak tergolong bersama yang lain? Terangkan mengapa.",
+      "possibleReasons": [
+        {
+          "chosenWord": "Pulling hand away",
+          "reason": "Pulling your hand away is a RESPONSE (action), while light, sound, and smell are STIMULI."
+        },
+        {
+          "chosenWord": "Smell",
+          "reason": "Smell is detected by the nose (which is also a breathing organ), while light and sound use eyes and ears."
+        }
+      ],
+      "talkMovePrompt": "Can anyone name the sensory organ for each of the three stimuli?"
+    }
+  ]
+}

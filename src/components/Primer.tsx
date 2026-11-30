@@ -22,6 +22,7 @@ import { useActiveStrategy } from '../lib/strategy-context';
 import {
   curriculumUnits,
   type CurriculumWord,
+  type SentenceLadder,
   type VocabTier,
 } from '../data/curriculum';
 import {
@@ -256,6 +257,21 @@ export default function Primer({ onOpenStudio }: PrimerProps = {}) {
     const allowed = new Set(activeLesson.oddOneOutIds);
     return activeUnit.oddOneOutSets.filter((s) => allowed.has(s.id));
   }, [activeUnit, activeLesson]);
+
+  const activeLadders = useMemo(() => {
+    if (!activeUnit) return [];
+    const lessons = activeLesson ? [activeLesson] : activeUnit.lessons;
+    return lessons
+      .filter((lesson): lesson is typeof lesson & { sentenceLadder: SentenceLadder } =>
+        Boolean(lesson.sentenceLadder),
+      )
+      .map((lesson) => ({
+        id: lesson.id,
+        code: lesson.code,
+        title: lang === 'ms' ? lesson.titleMs ?? lesson.title : lesson.title,
+        ladder: lesson.sentenceLadder,
+      }));
+  }, [activeUnit, activeLesson, lang]);
 
   const currentWordCards =
     sourceMode === 'textbook' ? activeTextbookCards : customResult?.wordCards ?? [];
@@ -557,15 +573,20 @@ export default function Primer({ onOpenStudio }: PrimerProps = {}) {
             />
           ) : null}
 
-          {/* TAB 2: Word Cards */}
+          {/* TAB 2: Word Cards + S3 3-Rung Sentence Ladder */}
           {textbookTab === 'cards' ? (
-            <WordCardsPanel
-              cards={activeTextbookCards}
-              cardView={cardView}
-              setCardView={setCardView}
-              leadFace={leadFace}
-              setLeadFace={setLeadFace}
-            />
+            <div className="space-y-3.5">
+              <WordCardsPanel
+                cards={activeTextbookCards}
+                cardView={cardView}
+                setCardView={setCardView}
+                leadFace={leadFace}
+                setLeadFace={setLeadFace}
+              />
+              {activeLadders.length > 0 ? (
+                <SentenceLadderPanel ladders={activeLadders} showL1={showL1} />
+              ) : null}
+            </div>
           ) : null}
 
           {/* TAB 3: Odd One Out Concept Sets */}
@@ -717,6 +738,12 @@ export default function Primer({ onOpenStudio }: PrimerProps = {}) {
         <WordDeckPresent
           cards={currentWordCards}
           transition={sourceMode === 'custom' ? customResult?.transition : undefined}
+          sentenceLadder={sourceMode === 'textbook' ? activeLadders[0]?.ladder : undefined}
+          sentenceLadderTitle={
+            sourceMode === 'textbook' && activeLadders[0]
+              ? `${activeLadders[0].code} ${activeLadders[0].title}`
+              : undefined
+          }
           leadFace={leadFace}
           onClose={() => setPresentDeck(false)}
         />
@@ -803,6 +830,10 @@ function VocabGamesPanel({
       <p className="text-xs font-semibold text-ink-soft">
         {gameList.find((g) => g.id === selectedGame)?.tip}
       </p>
+
+      <div className="rounded-xl border border-sage/35 bg-sage-bg/55 px-3 py-2 text-xs font-bold text-[#1f6b4a]">
+        {t('vocab.gameHuddleCue')}
+      </div>
 
       {customActive ? (
         <div>
@@ -1024,6 +1055,10 @@ function WordCardsPanel({
         ) : null}
       </div>
 
+      <div className="mb-3 rounded-xl border border-sage/35 bg-sage-bg/55 px-3 py-2 text-xs font-bold text-[#1f6b4a]">
+        {t('vocab.choralCue')}
+      </div>
+
       {cardView === 'flip' ? (
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {cards.map((card) => (
@@ -1062,6 +1097,67 @@ function WordCardsPanel({
           ))}
         </div>
       )}
+    </section>
+  );
+}
+
+function SentenceLadderPanel({
+  ladders,
+  showL1,
+}: {
+  ladders: Array<{ id: string; code: string; title: string; ladder: SentenceLadder }>;
+  showL1: boolean;
+}) {
+  const { t } = useLang();
+
+  return (
+    <section className="card-warm space-y-3 p-4 sm:p-5">
+      <h2 className="font-display text-sm font-bold uppercase tracking-wide text-terracotta">
+        {t('vocab.ladderTitle')}
+      </h2>
+      <div className="space-y-3">
+        {ladders.map(({ id, code, title, ladder }) => {
+          const copyText = [
+            `${code} ${title}`,
+            `1. ${ladder.rung1Word}`,
+            `2. ${ladder.rung2Cloze}`,
+            `3. ${ladder.rung3CausalFrame}`,
+          ].join('\n');
+          return (
+            <div key={id} className="rounded-2xl border-2 border-ink/10 bg-white p-3.5 space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="font-display text-xs font-bold text-ink">
+                  {code} · {title}
+                </p>
+                <CopyButton value={copyText} />
+              </div>
+              <ol className="space-y-1.5 text-sm">
+                <li className="rounded-xl bg-parchment-light px-3 py-2">
+                  <span className="block font-display text-[11px] font-bold uppercase text-ink-muted">
+                    {t('vocab.ladderRung1')}
+                  </span>
+                  <span className="font-bold text-ink">{ladder.rung1Word}</span>
+                </li>
+                <li className="rounded-xl bg-sky-bg/45 px-3 py-2">
+                  <span className="block font-display text-[11px] font-bold uppercase text-[#1c5f8d]">
+                    {t('vocab.ladderRung2')}
+                  </span>
+                  <span className="font-semibold text-ink">{ladder.rung2Cloze}</span>
+                </li>
+                <li className="rounded-xl bg-terracotta-bg/55 px-3 py-2">
+                  <span className="block font-display text-[11px] font-bold uppercase text-terracotta">
+                    {t('vocab.ladderRung3')}
+                  </span>
+                  <span className="font-semibold text-ink">{ladder.rung3CausalFrame}</span>
+                </li>
+              </ol>
+              {showL1 && ladder.bridgeNote ? (
+                <p className="text-xs italic text-ink-soft">{ladder.bridgeNote}</p>
+              ) : null}
+            </div>
+          );
+        })}
+      </div>
     </section>
   );
 }

@@ -1,0 +1,454 @@
+{
+  "$schema": "../../../../schemas/curriculum-unit.schema.json",
+  "id": "y4-science-u6-sound",
+  "yearLevel": "4",
+  "subject": "science",
+  "unitNumber": 6,
+  "kpmCode": "Unit 6",
+  "title": "Sound",
+  "titleMs": "Bunyi",
+  "pages": "pp. 111–122",
+  "lessons": [
+    {
+      "id": "y4-sci-u6-l1",
+      "code": "6.1a",
+      "title": "Vibrations, Sound Travel & Reflection",
+      "titleMs": "Getaran, Perambatan & Pantulan Bunyi",
+      "pages": "pp. 112–117",
+      "wordIds": [
+        "y4-u6-vibration",
+        "y4-u6-all-directions",
+        "y4-u6-echo",
+        "y4-u6-sonar",
+        "y4-u6-ultrasound",
+        "y4-u6-vibrate",
+        "y4-u6-reflect",
+        "y4-u6-when",
+        "y4-u6-because"
+      ],
+      "conceptCartoonIds": [
+        "y4-u6-cc-sound-directions",
+        "y4-u6-cc-niah-cave-echo"
+      ],
+      "oddOneOutIds": [
+        "y4-u6-ooo-producing-sound",
+        "y4-u6-ooo-sound-reflection"
+      ],
+      "sentenceLadder": {
+        "rung1Word": "vibration / all directions / echo",
+        "rung2Cloze": "Sound is produced when an object ___ and travels in ___.",
+        "rung3CausalFrame": "Siva hears an echo in Niah Cave because his voice hits a ___ surface and is ___.",
+        "bridgeNote": "Bunyi terhasil daripada getaran, bergerak ke semua arah, dan boleh dipantulkan (gema, sonar, ultrabunyi)."
+      }
+    },
+    {
+      "id": "y4-sci-u6-l2",
+      "code": "6.1b",
+      "title": "Useful vs Harmful Sounds & Reducing Noise",
+      "titleMs": "Bunyi Berfaedah, Memudaratkan & Mengurangkan Pencemaran Bunyi",
+      "pages": "pp. 118–122",
+      "wordIds": [
+        "y4-u6-sound-pollution",
+        "y4-u6-decibel",
+        "y4-u6-ear-protectors",
+        "y4-u6-sound-absorber",
+        "y4-u6-reduce",
+        "y4-u6-absorb",
+        "y4-u6-because",
+        "y4-u6-therefore"
+      ],
+      "conceptCartoonIds": [
+        "y4-u6-cc-reducing-noise"
+      ],
+      "oddOneOutIds": [
+        "y4-u6-ooo-useful-harmful"
+      ],
+      "sentenceLadder": {
+        "rung1Word": "sound pollution / ear protectors / sound absorber",
+        "rung2Cloze": "Loud noise above 85 dB causes ___, so we can use ___.",
+        "rung3CausalFrame": "Curtains and carpets reduce noise in a room because they act as ___ that reduce ___.",
+        "bridgeNote": "Pencemaran bunyi melebihi 85 dB merosakkan pendengaran; kurangkan dengan pelindung telinga atau penyerap bunyi."
+      }
+    }
+  ],
+  "words": [
+    {
+      "id": "y4-u6-vibration",
+      "word": "vibration",
+      "tier": "tier3",
+      "kidDefinition": "Fast back-and-forth movement of an object or air that produces sound.",
+      "bridgeMalay": "getaran",
+      "isCognate": false,
+      "clue": "Every sound—from a guitar, flute, or xylophone—is produced by this.",
+      "gesture": "Shake one open hand rapidly side to side like a plucked string.",
+      "textbookPage": "p. 112"
+    },
+    {
+      "id": "y4-u6-all-directions",
+      "word": "all directions",
+      "tier": "tier3",
+      "kidDefinition": "Spreading outward everywhere around a sound source—up, down, left, and right.",
+      "bridgeMalay": "semua arah",
+      "isCognate": false,
+      "clue": "Pupils on the upper floor can hear the school bell because sound travels this way.",
+      "gesture": "Cup hands at your mouth, then spread both arms wide in a full circle.",
+      "textbookPage": "p. 114"
+    },
+    {
+      "id": "y4-u6-echo",
+      "word": "echo",
+      "tier": "tier3",
+      "kidDefinition": "A repeated sound heard when sound bounces off a hard surface.",
+      "bridgeMalay": "gema",
+      "isCognate": false,
+      "clue": "Shouting inside an empty hall or Niah Cave produces this reflected sound.",
+      "gesture": "Push one palm out to an imaginary wall, then bounce it back to your ear.",
+      "textbookPage": "p. 116"
+    },
+    {
+      "id": "y4-u6-sonar",
+      "word": "sonar",
+      "tier": "tier3",
+      "kidDefinition": "Technology that reflects ultrasonic sound to detect objects underwater.",
+      "bridgeMalay": "sonar",
+      "isCognate": true,
+      "cognateNote": "Identical spelling in English and Malay (sonar).",
+      "clue": "Ships use this sound-reflection technology to locate fish or objects in the sea.",
+      "gesture": "Send a downward wave from your palm and bounce it back up.",
+      "textbookPage": "p. 117"
+    },
+    {
+      "id": "y4-u6-ultrasound",
+      "word": "ultrasound",
+      "tier": "tier3",
+      "kidDefinition": "Very high sound humans cannot hear, used by bats, dolphins, and medical scanners.",
+      "bridgeMalay": "ultrabunyi",
+      "isCognate": true,
+      "cognateNote": "Ultra- is shared: ultrasound <-> ultrabunyi.",
+      "clue": "Bats and dolphins use this reflected sound to find prey, and doctors use it to view a fetus.",
+      "gesture": "Cup hands behind ears like a bat listening for reflected pulses.",
+      "textbookPage": "p. 117"
+    },
+    {
+      "id": "y4-u6-sound-pollution",
+      "word": "sound pollution",
+      "tier": "tier3",
+      "kidDefinition": "Loud or unwanted noise that causes stress, disturbance, or hearing problems.",
+      "bridgeMalay": "pencemaran bunyi",
+      "isCognate": false,
+      "clue": "Heavy traffic horns and excessive loud noise create this problem.",
+      "gesture": "Cover both ears tightly with a furrowed brow.",
+      "textbookPage": "p. 120"
+    },
+    {
+      "id": "y4-u6-decibel",
+      "word": "decibel (dB)",
+      "tier": "tier3",
+      "kidDefinition": "The unit used to measure how loud a sound is (above 85 dB can harm ears).",
+      "bridgeMalay": "desibel (dB)",
+      "isCognate": true,
+      "cognateNote": "Almost identical sound: decibel <-> desibel.",
+      "clue": "Loud noise exceeding 85 of these units can damage our hearing.",
+      "gesture": "Raise one flat hand up like a volume meter crossing a warning line.",
+      "textbookPage": "p. 119"
+    },
+    {
+      "id": "y4-u6-ear-protectors",
+      "word": "ear protectors",
+      "tier": "tier3",
+      "kidDefinition": "Padded covers worn over ears to block dangerously loud noise.",
+      "bridgeMalay": "pelindung telinga",
+      "isCognate": false,
+      "clue": "Airport ground staff wear these so jet noise does not damage their hearing.",
+      "gesture": "Cup both hands snugly over your ears like earmuffs.",
+      "textbookPage": "p. 120"
+    },
+    {
+      "id": "y4-u6-sound-absorber",
+      "word": "sound absorber",
+      "tier": "tier3",
+      "kidDefinition": "Soft material like curtains, carpets, or trees that reduces sound vibration.",
+      "bridgeMalay": "penyerap bunyi",
+      "isCognate": false,
+      "clue": "Carpets, curtains, and soft wall panels act as this to quieten a room.",
+      "gesture": "Press both palms together softly as if cushioning a clap.",
+      "textbookPage": "p. 120"
+    },
+    {
+      "id": "y4-u6-vibrate",
+      "word": "vibrate",
+      "tier": "tier2",
+      "kidDefinition": "Move rapidly back and forth when blown, plucked, bowed, knocked, or clapped.",
+      "bridgeMalay": "bergetar",
+      "isCognate": false,
+      "clue": "Guitar strings, xylophone bars, and air inside a flute all do this to make sound.",
+      "gesture": "Wiggle your fingertip quickly back and forth.",
+      "textbookPage": "p. 112"
+    },
+    {
+      "id": "y4-u6-reflect",
+      "word": "reflect",
+      "tier": "tier2",
+      "kidDefinition": "Bounce back when sound hits a hard surface like a cave wall.",
+      "bridgeMalay": "memantul",
+      "isCognate": false,
+      "clue": "Sound waves do this off hard empty walls to make an echo.",
+      "gesture": "Bounce one hand back off the other upright palm.",
+      "textbookPage": "p. 115"
+    },
+    {
+      "id": "y4-u6-reduce",
+      "word": "reduce",
+      "tier": "tier2",
+      "kidDefinition": "Make loud or unwanted noise smaller and safer.",
+      "bridgeMalay": "mengurangkan",
+      "isCognate": false,
+      "clue": "Planting trees and hanging curtains help do this to vehicle noise.",
+      "gesture": "Lower a flat hand steadily like turning down a volume dial.",
+      "textbookPage": "p. 120"
+    },
+    {
+      "id": "y4-u6-absorb",
+      "word": "absorb",
+      "tier": "tier2",
+      "kidDefinition": "Soak up sound vibrations so less noise bounces around.",
+      "bridgeMalay": "menyerap",
+      "isCognate": false,
+      "clue": "Soft carpets and curtains do this to sound vibrations instead of reflecting them.",
+      "gesture": "Pull both hands inward gently like a sponge soaking up sound.",
+      "textbookPage": "p. 120"
+    },
+    {
+      "id": "y4-u6-when",
+      "word": "when",
+      "tier": "connector",
+      "kidDefinition": "Joining word describing the action that starts vibration or reflection.",
+      "bridgeMalay": "apabila",
+      "isCognate": false,
+      "clue": "Use this word to start explaining how blowing, plucking, or knocking makes sound.",
+      "gesture": "Tap your palm once to mark the moment an action happens.",
+      "textbookPage": "p. 112"
+    },
+    {
+      "id": "y4-u6-because",
+      "word": "because",
+      "tier": "connector",
+      "kidDefinition": "Joining word introducing the science reason behind a sound phenomenon.",
+      "bridgeMalay": "kerana",
+      "isCognate": false,
+      "clue": "Use this word before explaining why pupils upstairs hear the bell or why echoes happen.",
+      "gesture": "Link fingers of both hands together.",
+      "textbookPage": "p. 114"
+    },
+    {
+      "id": "y4-u6-therefore",
+      "word": "therefore",
+      "tier": "connector",
+      "kidDefinition": "Joining word connecting a noise hazard to a practical solution.",
+      "bridgeMalay": "oleh itu",
+      "isCognate": false,
+      "clue": "Use this word before recommending ear protectors or sound absorbers.",
+      "gesture": "Sweep an open hand forward to present the solution.",
+      "textbookPage": "p. 120"
+    }
+  ],
+  "conceptCartoons": [
+    {
+      "id": "y4-u6-cc-sound-directions",
+      "title": "Why Can Pupils Upstairs Hear the Bell?",
+      "kpmStandard": "6.1.2",
+      "textbookPage": "p. 114",
+      "stimulusPromptEn": "Look at p. 114. The school bell rings downstairs, and the ice-cream bell rings outside—yet Fariz, Teruni, Mei Lan, and pupils upstairs ALL hear it!",
+      "stimulusPromptBridge": "Lihat m/s 114. Loceng sekolah berbunyi di tingkat bawah, dan loceng penjual aiskrim berbunyi di luar—tetapi murid di merata tempat SEMUANYA dengar!",
+      "claims": [
+        {
+          "studentId": "studentA",
+          "studentName": "Aina",
+          "claimEn": "Sound travels only in one straight line, just like a laser pointer.",
+          "claimBridge": "Bunyi hanya bergerak dalam satu garis lurus sahaja, sama seperti lampu laser.",
+          "diagnosticTag": "misconception",
+          "explanation": "Cross-unit confusion from Unit 5 (light travels in a straight line) misapplied to sound."
+        },
+        {
+          "studentId": "studentB",
+          "studentName": "Bala",
+          "claimEn": "Everyone can hear the bell because sound travels in ALL directions from the source.",
+          "claimBridge": "Semua orang boleh dengar loceng itu kerana bunyi bergerak ke SEMUA arah dari sumbernya.",
+          "diagnosticTag": "target",
+          "explanation": "Target scientific concept directly from p. 114 and Mind Reflection item 3 (p. 121)."
+        },
+        {
+          "studentId": "studentC",
+          "studentName": "Chong",
+          "claimEn": "Sound only travels upwards, so only people on the upper floor can hear the bell.",
+          "claimBridge": "Bunyi hanya bergerak ke atas, jadi hanya orang di tingkat atas dapat mendengar loceng.",
+          "diagnosticTag": "surface",
+          "explanation": "Over-generalises the upper-floor example while ignoring people beside and below the bell."
+        }
+      ],
+      "talkMovePromptEn": "Wait 5s, vote 1, 2, or 3 on your chest. Then tell your partner how SOUND travel (Unit 6) is different from LIGHT travel (Unit 5).",
+      "talkMovePromptBridge": "Tunggu 5 saat, undi 1, 2, atau 3 di dada. Kemudian beritahu rakan perbezaan cara BUNYI bergerak (Unit 6) berbanding CAHAYA (Unit 5).",
+      "sentenceFrames": [
+        "I agree with ___ because pupils in different positions hear the bell as sound travels in ___.",
+        "Unlike light which travels in a ___, sound travels in ___."
+      ]
+    },
+    {
+      "id": "y4-u6-cc-niah-cave-echo",
+      "title": "Siva Shouts Inside Niah Cave",
+      "kpmStandard": "6.1.3",
+      "textbookPage": "p. 115–116 & p. 122 (Mind Test Q4)",
+      "stimulusPromptEn": "Read Mind Test Q4 on p. 122: Siva and his family visited Niah Cave in Sarawak. Siva shouted in the cave and heard his own voice come back again!",
+      "stimulusPromptBridge": "Baca Soalan 4 Uji Minda di m/s 122: Siva dan keluarganya melawat Gua Niah di Sarawak. Siva menjerit di dalam gua dan mendengar suaranya kembali berulang!",
+      "claims": [
+        {
+          "studentId": "studentA",
+          "studentName": "Aina",
+          "claimEn": "It is an echo, produced because Siva's sound hits the hard rock walls of the cave and is reflected back.",
+          "claimBridge": "Itu ialah gema, terhasil kerana suara Siva terkena dinding batu keras gua lalu dipantulkan semula.",
+          "diagnosticTag": "target",
+          "explanation": "Target explanation matching p. 115–116 and Mind Test Q4 (p. 122)."
+        },
+        {
+          "studentId": "studentB",
+          "studentName": "Bala",
+          "claimEn": "The soft cave walls absorbed Siva's voice and played it back later.",
+          "claimBridge": "Dinding gua yang lembut menyerap suara Siva lalu memainkannya semula kemudian.",
+          "diagnosticTag": "misconception",
+          "explanation": "Confuses absorption (reduces echoes) with reflection off hard surfaces."
+        },
+        {
+          "studentId": "studentC",
+          "studentName": "Chong",
+          "claimEn": "It is sonar, because any reflected sound anywhere is called sonar.",
+          "claimBridge": "Itu ialah sonar, kerana semua bunyi yang dipantulkan di mana-mana sahaja dipanggil sonar.",
+          "diagnosticTag": "misconception",
+          "explanation": "Confuses echo (reflected sound in air/caves/halls) with sonar (underwater ultrasonic technology, p. 117)."
+        }
+      ],
+      "talkMovePromptEn": "Turn to your partner: why do you hear an echo in an EMPTY room or Niah Cave, but NOT in a room full of curtains and carpets?",
+      "talkMovePromptBridge": "Bincang dengan rakan: mengapa kita mendengar gema dalam bilik KOSONG atau Gua Niah, tetapi TIDAK dalam bilik berlangsir dan berpermaidani?",
+      "sentenceFrames": [
+        "Siva hears an ___ because sound hits a ___ surface and is ___.",
+        "If the room has carpets and curtains, they ___ the sound vibrations."
+      ]
+    },
+    {
+      "id": "y4-u6-cc-reducing-noise",
+      "title": "Stopping Traffic Noise From Entering the Room",
+      "kpmStandard": "6.1.4 / 6.1.5",
+      "textbookPage": "p. 119–120",
+      "stimulusPromptEn": "Look at p. 120. Cars outside are honking loudly (over 85 dB can harm hearing!). How can a family reduce the noise entering their house?",
+      "stimulusPromptBridge": "Lihat m/s 120. Kereta di luar membunyikan hon dengan kuat (melebihi 85 dB boleh merosakkan pendengaran!). Bagaimanakah keluarga boleh mengurangkan bunyi bising masuk ke rumah?",
+      "claims": [
+        {
+          "studentId": "studentA",
+          "studentName": "Aina",
+          "claimEn": "Close windows, hang thick curtains, lay carpets, and plant trees outside to absorb sound vibrations.",
+          "claimBridge": "Tutup tingkap, pasang langsir tebal, bentang permaidani, dan tanam pokok di luar untuk menyerap getaran bunyi.",
+          "diagnosticTag": "target",
+          "explanation": "Target noise-reduction strategies directly from p. 120 and Mind Reflection item 7 (p. 121)."
+        },
+        {
+          "studentId": "studentB",
+          "studentName": "Bala",
+          "claimEn": "Remove all curtains and carpets so the room is empty and hard—empty rooms are quieter.",
+          "claimBridge": "Tanggalkan semua langsir dan permaidani supaya bilik kosong dan keras—bilik kosong lebih senyap.",
+          "diagnosticTag": "misconception",
+          "explanation": "Reverses hard reflective surfaces (which increase echo/noise) and soft sound absorbers."
+        },
+        {
+          "studentId": "studentC",
+          "studentName": "Chong",
+          "claimEn": "Turn up the television louder than the cars so the noise disappears.",
+          "claimBridge": "Kuatkan bunyi televisyen lebih daripada kereta supaya bunyi bising hilang.",
+          "diagnosticTag": "surface",
+          "explanation": "Adds even more decibels of sound pollution instead of reducing vibration."
+        }
+      ],
+      "talkMovePromptEn": "Vote 1, 2, or 3 on your chest. Then tell your partner what airport staff wear (p. 120) when they cannot close a window.",
+      "talkMovePromptBridge": "Undi 1, 2, atau 3 di dada. Kemudian beritahu rakan apa yang dipakai pekerja lapangan terbang (m/s 120) apabila mereka tidak boleh menutup tingkap.",
+      "sentenceFrames": [
+        "We can reduce sound pollution by using ___ because they ___ sound vibrations.",
+        "Loud noise above 85 dB can cause ___; therefore workers wear ___."
+      ]
+    }
+  ],
+  "oddOneOutSets": [
+    {
+      "id": "y4-u6-ooo-producing-sound",
+      "title": "Ways to Produce Sound",
+      "kpmStandard": "6.1.1",
+      "textbookPage": "p. 112",
+      "items": [
+        { "word": "Blowing", "bridgeMalay": "Meniup" },
+        { "word": "Plucking", "bridgeMalay": "Memetik" },
+        { "word": "Knocking", "bridgeMalay": "Mengetuk" },
+        { "word": "Refracting", "bridgeMalay": "Membias" }
+      ],
+      "promptEn": "Which one is the Odd One Out? Explain your science reason.",
+      "promptBridge": "Mana satu yang ganjil? Beri alasan sains kamu.",
+      "possibleReasons": [
+        {
+          "chosenWord": "Refracting",
+          "reason": "Refracting is a property of LIGHT (Unit 5); blowing, plucking, and knocking are ways to make objects VIBRATE to produce sound."
+        },
+        {
+          "chosenWord": "Blowing",
+          "reason": "Blowing makes AIR inside an instrument (like a flute) vibrate, while plucking and knocking vibrate solid strings or bars."
+        }
+      ],
+      "talkMovePrompt": "Who can name an instrument from p. 112 for blowing, plucking, and knocking?"
+    },
+    {
+      "id": "y4-u6-ooo-sound-reflection",
+      "title": "Reflection of Sound Phenomena",
+      "kpmStandard": "6.1.3",
+      "textbookPage": "p. 116–117",
+      "items": [
+        { "word": "Echo", "bridgeMalay": "Gema" },
+        { "word": "Sonar", "bridgeMalay": "Sonar" },
+        { "word": "Ultrasound", "bridgeMalay": "Ultrabunyi" },
+        { "word": "Carpet", "bridgeMalay": "Permaidani" }
+      ],
+      "promptEn": "Pick one Odd One Out and use the word 'reflect' or 'absorb'.",
+      "promptBridge": "Pilih satu yang ganjil dan gunakan perkataan 'memantul' atau 'menyerap'.",
+      "possibleReasons": [
+        {
+          "chosenWord": "Carpet",
+          "reason": "A carpet is a SOUND ABSORBER that reduces noise; echo, sonar, and ultrasound are phenomena of REFLECTION of sound."
+        },
+        {
+          "chosenWord": "Echo",
+          "reason": "Humans can hear an echo with our ears, whereas sonar and ultrasound use ultrasonic waves humans cannot hear."
+        }
+      ],
+      "talkMovePrompt": "Which animals on p. 117 use ultrasound to navigate and detect prey?"
+    },
+    {
+      "id": "y4-u6-ooo-useful-harmful",
+      "title": "Useful vs Harmful Sounds",
+      "kpmStandard": "6.1.4",
+      "textbookPage": "p. 118–119",
+      "items": [
+        { "word": "Ambulance siren", "bridgeMalay": "Siren ambulans" },
+        { "word": "Phone ringing", "bridgeMalay": "Telefon berdering" },
+        { "word": "Music", "bridgeMalay": "Muzik" },
+        { "word": "Heavy traffic noise", "bridgeMalay": "Bunyi bising kenderaan" }
+      ],
+      "promptEn": "Which sound is the Odd One Out? Explain its effect in daily life.",
+      "promptBridge": "Bunyi manakah yang ganjil? Terangkan kesannya dalam kehidupan harian.",
+      "possibleReasons": [
+        {
+          "chosenWord": "Heavy traffic noise",
+          "reason": "Heavy traffic noise is HARMFUL sound pollution (disturbance/stress); the other three are USEFUL sounds."
+        },
+        {
+          "chosenWord": "Music",
+          "reason": "Music is for entertainment (though very loud neighbour music can still disturb others, p. 122!), while sirens and phones are alerts/notifications."
+        }
+      ],
+      "talkMovePrompt": "When can even music become harmful sound pollution (see Mei Lan's neighbour on p. 122)?"
+    }
+  ]
+}

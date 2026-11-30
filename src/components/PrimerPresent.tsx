@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode, type TouchEvent } from 'react';
 import { ChevronLeft, ChevronRight, RotateCw, X } from 'lucide-react';
 import { useLang } from '../lib/i18n';
+import type { SentenceLadder } from '../data/curriculum/types';
 
 export type WordCard = {
   word: string;
@@ -146,26 +147,34 @@ function buildBlocks(card: WordCard, leadFace: 'word' | 'definition'): Block[] {
 export function WordDeckPresent({
   cards,
   transition,
+  sentenceLadder,
+  sentenceLadderTitle,
   leadFace,
   onClose,
 }: {
   cards: WordCard[];
   transition?: Transition;
+  sentenceLadder?: SentenceLadder;
+  sentenceLadderTitle?: string;
   leadFace: 'word' | 'definition';
   onClose: () => void;
 }) {
   const { t } = useLang();
   const hasTip = Boolean(transition?.teacherLineEnglish);
-  const totalSlides = cards.length + (hasTip ? 1 : 0);
+  const hasLadder = !hasTip && Boolean(sentenceLadder);
+  const hasExtraSlide = hasTip || hasLadder;
+  const totalSlides = cards.length + (hasExtraSlide ? 1 : 0);
   const [slide, setSlide] = useState(0);
   const [revealed, setRevealed] = useState(1);
 
   const isTipSlide = hasTip && slide === cards.length;
+  const isLadderSlide = hasLadder && slide === cards.length;
+  const isExtraSlide = isTipSlide || isLadderSlide;
   const blocks = useMemo(
-    () => (isTipSlide || !cards[slide] ? [] : buildBlocks(cards[slide], leadFace)),
-    [isTipSlide, cards, slide, leadFace],
+    () => (isExtraSlide || !cards[slide] ? [] : buildBlocks(cards[slide], leadFace)),
+    [isExtraSlide, cards, slide, leadFace],
   );
-  const maxReveal = isTipSlide ? 1 : blocks.length;
+  const maxReveal = isExtraSlide ? 1 : blocks.length;
 
   const goPrev = () => {
     if (slide > 0) {
@@ -224,8 +233,49 @@ export function WordDeckPresent({
             </ul>
           ) : null}
         </div>
+      ) : isLadderSlide && sentenceLadder ? (
+        <div className="text-center">
+          <p className="mb-2 font-display text-sm font-bold uppercase tracking-[0.2em] text-terracotta">
+            {t('vocab.ladderTitle')}
+          </p>
+          {sentenceLadderTitle ? (
+            <p className="mb-6 font-display text-lg font-bold text-ink-muted">{sentenceLadderTitle}</p>
+          ) : null}
+          <ol className="mx-auto max-w-3xl space-y-4 text-left">
+            <li className="rounded-2xl border-2 border-ink/15 bg-white px-5 py-4">
+              <p className="font-display text-xs font-bold uppercase tracking-wider text-ink-muted">
+                {t('vocab.ladderRung1')}
+              </p>
+              <p className="mt-1 font-display text-2xl font-bold text-ink sm:text-3xl">
+                {sentenceLadder.rung1Word}
+              </p>
+            </li>
+            <li className="rounded-2xl border-2 border-sky/40 bg-sky-bg/45 px-5 py-4">
+              <p className="font-display text-xs font-bold uppercase tracking-wider text-[#1c5f8d]">
+                {t('vocab.ladderRung2')}
+              </p>
+              <p className="mt-1 font-display text-2xl font-bold text-ink sm:text-3xl">
+                {sentenceLadder.rung2Cloze}
+              </p>
+            </li>
+            <li className="rounded-2xl border-2 border-terracotta/45 bg-terracotta-bg/60 px-5 py-4">
+              <p className="font-display text-xs font-bold uppercase tracking-wider text-terracotta">
+                {t('vocab.ladderRung3')}
+              </p>
+              <p className="mt-1 font-display text-2xl font-bold text-ink sm:text-3xl">
+                {sentenceLadder.rung3CausalFrame}
+              </p>
+            </li>
+          </ol>
+          {sentenceLadder.bridgeNote ? (
+            <p className="mt-5 text-lg italic text-ink-soft sm:text-xl">{sentenceLadder.bridgeNote}</p>
+          ) : null}
+        </div>
       ) : (
         <div className="text-center">
+          <p className="mb-4 font-display text-xs font-bold uppercase tracking-wider text-sage sm:text-sm">
+            {t('vocab.choralCue')}
+          </p>
           {blocks.slice(0, revealed).map((block) => {
             const card = cards[slide];
             if (block === 'word') {

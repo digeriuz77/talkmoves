@@ -10,14 +10,29 @@ export type {
   CurriculumUnit,
   CurriculumWord,
   OddOneOutSet,
+  SentenceLadder,
   VocabTier,
 } from './types';
 
+// Auto-discover validated JSON unit files dropped into src/data/curriculum/units/.
+const jsonUnitModules = import.meta.glob<CurriculumUnit>('./units/*.json', {
+  eager: true,
+  import: 'default',
+});
+
 /**
- * Add newly deconstructed KPM units here to expose them immediately
- * across the Vocabulary, Games, Odd One Out, and Concept Cartoon views.
+ * All registered KPM units (TypeScript pilot + drop-in JSON units), sorted by
+ * year level and unit number so they appear in textbook order across the app.
  */
-export const curriculumUnits: CurriculumUnit[] = [y4ScienceUnit4Plants];
+export const curriculumUnits: CurriculumUnit[] = [
+  y4ScienceUnit4Plants,
+  ...Object.values(jsonUnitModules),
+].sort(
+  (a, b) =>
+    Number(a.yearLevel) - Number(b.yearLevel) ||
+    a.unitNumber - b.unitNumber ||
+    a.id.localeCompare(b.id),
+);
 
 export function getAllCurriculumWords(): Array<CurriculumWord & { unitId: string; unitLabel: string }> {
   return curriculumUnits.flatMap((unit) =>

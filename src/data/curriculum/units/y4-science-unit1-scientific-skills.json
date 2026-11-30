@@ -1,0 +1,536 @@
+{
+  "$schema": "../../../../schemas/curriculum-unit.schema.json",
+  "id": "y4-science-u1-scientific-skills",
+  "yearLevel": "4",
+  "subject": "science",
+  "unitNumber": 1,
+  "kpmCode": "Unit 1",
+  "title": "Scientific Skills",
+  "titleMs": "Kemahiran Saintifik",
+  "pages": "pp. 1–22",
+  "lessons": [
+    {
+      "id": "y4-sci-u1-l1",
+      "code": "1.1a",
+      "title": "Space-Time, Data & Operational Definitions",
+      "titleMs": "Perhubungan Ruang & Masa, Mentafsir Data & Definisi Secara Operasi",
+      "pages": "pp. 2–11",
+      "wordIds": [
+        "y4-u1-parameter",
+        "y4-u1-space-time",
+        "y4-u1-data",
+        "y4-u1-operational-definition",
+        "y4-u1-observe",
+        "y4-u1-classify",
+        "y4-u1-infer",
+        "y4-u1-interpret",
+        "y4-u1-as-increases",
+        "y4-u1-because"
+      ],
+      "conceptCartoonIds": [
+        "y4-u1-cc-popsicle-time",
+        "y4-u1-cc-tissue-water"
+      ],
+      "oddOneOutIds": [
+        "y4-u1-ooo-charts",
+        "y4-u1-ooo-basic-skills"
+      ],
+      "sentenceLadder": {
+        "rung1Word": "parameter / data / observe",
+        "rung2Cloze": "As time increases, the ___ of the popsicle becomes ___.",
+        "rung3CausalFrame": "Based on the data, ___ is the most/least because we measured ___.",
+        "bridgeNote": "Semakin bertambah masa, parameter (saiz/bentuk) berubah; definisi secara operasi ialah apa yang diukur."
+      }
+    },
+    {
+      "id": "y4-sci-u1-l2",
+      "code": "1.1b",
+      "title": "Controlling Variables, Hypothesis & Experimenting",
+      "titleMs": "Mengawal Pemboleh Ubah, Membuat Hipotesis & Mengeksperimen",
+      "pages": "pp. 12–22",
+      "wordIds": [
+        "y4-u1-variable",
+        "y4-u1-manipulated-variable",
+        "y4-u1-responding-variable",
+        "y4-u1-constant-variable",
+        "y4-u1-hypothesis",
+        "y4-u1-conclusion",
+        "y4-u1-predict",
+        "y4-u1-experiment",
+        "y4-u1-as-increases",
+        "y4-u1-therefore"
+      ],
+      "conceptCartoonIds": [
+        "y4-u1-cc-fair-test-plants",
+        "y4-u1-cc-stirring-sugar"
+      ],
+      "oddOneOutIds": [
+        "y4-u1-ooo-variables"
+      ],
+      "sentenceLadder": {
+        "rung1Word": "manipulated / responding / constant variable",
+        "rung2Cloze": "We change only ___ and keep ___ the same for a fair test.",
+        "rung3CausalFrame": "As ___ increases, ___ decreases; therefore our hypothesis is ___.",
+        "bridgeNote": "Hanya satu pemboleh ubah dimanipulasi diubah; pemboleh ubah dimalarkan kekal sama."
+      }
+    }
+  ],
+  "words": [
+    {
+      "id": "y4-u1-parameter",
+      "word": "parameter",
+      "tier": "tier3",
+      "kidDefinition": "A feature we can see change over time, like size, shape, or weight.",
+      "bridgeMalay": "parameter",
+      "isCognate": true,
+      "cognateNote": "Identical spelling in English and Malay (parameter).",
+      "clue": "Shape, size, location, and volume of a melting popsicle are examples of this.",
+      "gesture": "Show big then small with both hands like a melting ice pop.",
+      "textbookPage": "p. 6"
+    },
+    {
+      "id": "y4-u1-space-time",
+      "word": "space-time relationship",
+      "tier": "tier3",
+      "kidDefinition": "Describing how size, shape, or position changes as time passes.",
+      "bridgeMalay": "perhubungan ruang dan masa",
+      "isCognate": false,
+      "clue": "Saying a popsicle gets smaller after 10 and 20 minutes uses this skill.",
+      "gesture": "Point to your wrist like a watch, then shrink your hands slowly.",
+      "textbookPage": "p. 6"
+    },
+    {
+      "id": "y4-u1-data",
+      "word": "data",
+      "tier": "tier3",
+      "kidDefinition": "Numbers or facts collected and shown in a table or chart.",
+      "bridgeMalay": "data",
+      "isCognate": true,
+      "cognateNote": "Identical spelling in English and Malay (data).",
+      "clue": "Fariz wrote the number of birds for 5 days in a table to record this.",
+      "gesture": "Draw a quick grid in the air with your finger.",
+      "textbookPage": "p. 8"
+    },
+    {
+      "id": "y4-u1-operational-definition",
+      "word": "operational definition",
+      "tier": "tier3",
+      "kidDefinition": "Explaining a science idea by stating what we do and measure.",
+      "bridgeMalay": "definisi secara operasi",
+      "isCognate": true,
+      "cognateNote": "Operational / definition align with operasi / definisi.",
+      "clue": "Measuring the water left in the beaker defines how much water tissue absorbed.",
+      "gesture": "Pretend to read the water level on a beaker at eye level.",
+      "textbookPage": "p. 10"
+    },
+    {
+      "id": "y4-u1-variable",
+      "word": "variable",
+      "tier": "tier3",
+      "kidDefinition": "Any factor that can change during a science investigation.",
+      "bridgeMalay": "pemboleh ubah",
+      "isCognate": false,
+      "clue": "Amount of water, sunlight, and plant size are all examples of this.",
+      "gesture": "Turn an imaginary dial left and right.",
+      "textbookPage": "p. 12"
+    },
+    {
+      "id": "y4-u1-manipulated-variable",
+      "word": "manipulated variable",
+      "tier": "tier3",
+      "kidDefinition": "The ONE thing we purposefully change in a fair experiment.",
+      "bridgeMalay": "pemboleh ubah dimanipulasi",
+      "isCognate": true,
+      "cognateNote": "Manipulated shares its root with dimanipulasi.",
+      "clue": "In the sugar test, the number of stirs (1, 3, or 6) is this variable.",
+      "gesture": "Hold up one finger and move it side to side (what WE change).",
+      "textbookPage": "p. 13"
+    },
+    {
+      "id": "y4-u1-responding-variable",
+      "word": "responding variable",
+      "tier": "tier3",
+      "kidDefinition": "The result we observe or measure at the end of an experiment.",
+      "bridgeMalay": "pemboleh ubah bergerak balas",
+      "isCognate": false,
+      "clue": "The time taken for sugar to dissolve completely is this variable.",
+      "gesture": "Hold pretend binoculars to your eyes, then write down a number.",
+      "textbookPage": "p. 13"
+    },
+    {
+      "id": "y4-u1-constant-variable",
+      "word": "constant variable",
+      "tier": "tier3",
+      "kidDefinition": "The things we keep exactly the same so the test is fair.",
+      "bridgeMalay": "pemboleh ubah dimalarkan",
+      "isCognate": false,
+      "clue": "Keeping the water volume and sugar spoon size the same gives us this.",
+      "gesture": "Hold both flat palms level and still like an equal sign.",
+      "textbookPage": "p. 13"
+    },
+    {
+      "id": "y4-u1-hypothesis",
+      "word": "hypothesis",
+      "tier": "tier3",
+      "kidDefinition": "A testable general statement linking two variables before experimenting.",
+      "bridgeMalay": "hipotesis",
+      "isCognate": true,
+      "cognateNote": "Direct cognate: hypothesis <-> hipotesis.",
+      "clue": "As the number of stirs increases, the time to dissolve decreases is one of these.",
+      "gesture": "Tap your temple, then link two hands to connect two variables.",
+      "textbookPage": "p. 15"
+    },
+    {
+      "id": "y4-u1-conclusion",
+      "word": "conclusion",
+      "tier": "tier3",
+      "kidDefinition": "Final answer from our data stating whether the hypothesis is accepted.",
+      "bridgeMalay": "kesimpulan",
+      "isCognate": false,
+      "clue": "At step 9 of the report, Mei Lan and Fariz state their hypothesis is accepted here.",
+      "gesture": "Bring both hands together in a firm clap to close the experiment.",
+      "textbookPage": "p. 18"
+    },
+    {
+      "id": "y4-u1-observe",
+      "word": "observe",
+      "tier": "tier2",
+      "kidDefinition": "Use your senses to notice details and changes carefully.",
+      "bridgeMalay": "memerhati",
+      "isCognate": false,
+      "clue": "Noticing that the pencil floats while the coin sinks uses this skill.",
+      "gesture": "Make binoculars with your fingers around your eyes.",
+      "textbookPage": "p. 2"
+    },
+    {
+      "id": "y4-u1-classify",
+      "word": "classify",
+      "tier": "tier2",
+      "kidDefinition": "Sort objects into groups using shared features.",
+      "bridgeMalay": "mengelas",
+      "isCognate": true,
+      "cognateNote": "Classify relates to kelas / mengelas.",
+      "clue": "Sorting rubbish into paper, metal, plastic, and glass uses this skill.",
+      "gesture": "Pretend to place items into two separate boxes left and right.",
+      "textbookPage": "p. 2"
+    },
+    {
+      "id": "y4-u1-infer",
+      "word": "infer",
+      "tier": "tier2",
+      "kidDefinition": "Give a logical reason to explain what you observed.",
+      "bridgeMalay": "membuat inferens",
+      "isCognate": true,
+      "cognateNote": "Infer shares its root with inferens.",
+      "clue": "Explaining WHY food leftovers are buried so they rot in soil uses this skill.",
+      "gesture": "Point to your eye (what I see), then tap your head (why I think so).",
+      "textbookPage": "p. 3"
+    },
+    {
+      "id": "y4-u1-interpret",
+      "word": "interpret",
+      "tier": "tier2",
+      "kidDefinition": "Explain patterns or comparisons shown by a table, pie chart, or bar chart.",
+      "bridgeMalay": "mentafsir",
+      "isCognate": false,
+      "clue": "Saying Bird Feeder A had the most birds from the 5-day table uses this skill.",
+      "gesture": "Trace a rising bar chart with one finger and point to the tallest bar.",
+      "textbookPage": "p. 8"
+    },
+    {
+      "id": "y4-u1-predict",
+      "word": "predict",
+      "tier": "tier2",
+      "kidDefinition": "State what you think will happen next using earlier data or clues.",
+      "bridgeMalay": "meramal",
+      "isCognate": false,
+      "clue": "Estimating RM8.00 from selling 2 kg of cans at RM4.00/kg uses this skill.",
+      "gesture": "Hold a hand above your eyes looking forward into the future.",
+      "textbookPage": "p. 3"
+    },
+    {
+      "id": "y4-u1-experiment",
+      "word": "experiment",
+      "tier": "tier2",
+      "kidDefinition": "Plan and run a fair test to check a hypothesis and collect data.",
+      "bridgeMalay": "mengeksperimen",
+      "isCognate": true,
+      "cognateNote": "Direct cognate: experiment <-> eksperimen.",
+      "clue": "Stirring sugar in beakers A, B, and C to test a hypothesis is doing this.",
+      "gesture": "Pretend to stir a beaker carefully while watching a stopwatch.",
+      "textbookPage": "p. 16"
+    },
+    {
+      "id": "y4-u1-as-increases",
+      "word": "as ... increases",
+      "tier": "connector",
+      "kidDefinition": "Phrase showing how one variable changes when another goes up.",
+      "bridgeMalay": "semakin bertambah",
+      "isCognate": false,
+      "clue": "Start your space-time or hypothesis sentence with this pattern.",
+      "gesture": "Raise one hand higher step by step.",
+      "textbookPage": "p. 6"
+    },
+    {
+      "id": "y4-u1-because",
+      "word": "because",
+      "tier": "connector",
+      "kidDefinition": "Joining word that introduces the reason behind your inference or claim.",
+      "bridgeMalay": "kerana",
+      "isCognate": false,
+      "clue": "Use this word right before explaining why an investigation is fair or unfair.",
+      "gesture": "Interlock fingers of both hands to join idea and reason.",
+      "textbookPage": "p. 12"
+    },
+    {
+      "id": "y4-u1-therefore",
+      "word": "therefore",
+      "tier": "connector",
+      "kidDefinition": "Joining word that introduces your operational definition or conclusion.",
+      "bridgeMalay": "oleh itu",
+      "isCognate": false,
+      "clue": "Use this word to state your final conclusion from the data.",
+      "gesture": "Sweep an open palm forward to present the final result.",
+      "textbookPage": "p. 10"
+    }
+  ],
+  "conceptCartoons": [
+    {
+      "id": "y4-u1-cc-popsicle-time",
+      "title": "Melting Popsicle Over 20 Minutes",
+      "kpmStandard": "1.1.7",
+      "textbookPage": "p. 6",
+      "stimulusPromptEn": "Look at the popsicle left in sunlight after 10 minutes and 20 minutes on p. 6. How should we describe the space-time relationship?",
+      "stimulusPromptBridge": "Lihat aiskrim batang di bawah cahaya matahari selepas 10 minit dan 20 minit di m/s 6. Bagaimanakah kita menerangkan perhubungan ruang dan masa?",
+      "claims": [
+        {
+          "studentId": "studentA",
+          "studentName": "Aina",
+          "claimEn": "As time increases, the shape becomes irregular and the size of the popsicle decreases.",
+          "claimBridge": "Semakin bertambah masa, bentuk aiskrim menjadi tidak sekata dan saiznya semakin mengecil.",
+          "diagnosticTag": "target",
+          "explanation": "Target space-time statement linking the time parameter to measurable changes in shape and size."
+        },
+        {
+          "studentId": "studentB",
+          "studentName": "Bala",
+          "claimEn": "The popsicle melted because it is sweet and sunny outside.",
+          "claimBridge": "Aiskrim itu cair kerana ia manis dan cuaca di luar panas.",
+          "diagnosticTag": "surface",
+          "explanation": "Everyday description that misses the space-time pattern linking time to changing parameters."
+        },
+        {
+          "studentId": "studentC",
+          "studentName": "Chong",
+          "claimEn": "Only the colour of the stick changed; the size parameter did not change over time.",
+          "claimBridge": "Hanya warna batang berubah; parameter saiz tidak berubah mengikut masa.",
+          "diagnosticTag": "misconception",
+          "explanation": "Misidentifies what parameter actually changed during the 20-minute observation."
+        }
+      ],
+      "talkMovePromptEn": "Wait 5 seconds silently, then tell your partner who gave a true space-time relationship and WHICH two parameters changed.",
+      "talkMovePromptBridge": "Tunggu 5 saat senyap, kemudian beritahu rakan siapa yang memberi perhubungan ruang dan masa yang tepat serta parameter apa yang berubah.",
+      "sentenceFrames": [
+        "I agree with ___ because as time increases, the ___ becomes ___.",
+        "The parameters that change on p. 6 are ___ and ___."
+      ]
+    },
+    {
+      "id": "y4-u1-cc-tissue-water",
+      "title": "Which Tissue Absorbed the Most Water?",
+      "kpmStandard": "1.1.9",
+      "textbookPage": "p. 10–11",
+      "stimulusPromptEn": "Siva and Teruni soak three tissue papers in 50 mL of water for one minute (p. 10–11). How do we operationally define which tissue absorbed the MOST water?",
+      "stimulusPromptBridge": "Siva dan Teruni merendam tiga kertas tisu dalam 50 mL air selama seminit (m/s 10–11). Bagaimanakah kita mendefinisikan secara operasi tisu yang menyerap air PALING BANYAK?",
+      "claims": [
+        {
+          "studentId": "studentA",
+          "studentName": "Aina",
+          "claimEn": "The tissue that absorbed the most water leaves the MOST water in the beaker.",
+          "claimBridge": "Tisu yang menyerap paling banyak air meninggalkan air PALING BANYAK di dalam bikar.",
+          "diagnosticTag": "misconception",
+          "explanation": "Inverse trap: pupils often equate 'most absorbed' with 'most left', reversing the measurement."
+        },
+        {
+          "studentId": "studentB",
+          "studentName": "Bala",
+          "claimEn": "The tissue that absorbed the most water leaves the LEAST volume of water in the beaker.",
+          "claimBridge": "Tisu yang menyerap paling banyak air meninggalkan isi padu air PALING SEDIKIT di dalam bikar.",
+          "diagnosticTag": "target",
+          "explanation": "Target operational definition directly from p. 11: more water soaked up means less water remains."
+        },
+        {
+          "studentId": "studentC",
+          "studentName": "Chong",
+          "claimEn": "We just guess by looking at whichever tissue looks brightest, without measuring the beaker.",
+          "claimBridge": "Kita agak sahaja dengan melihat tisu mana paling cerah, tanpa menyukat air dalam bikar.",
+          "diagnosticTag": "surface",
+          "explanation": "Misses that an operational definition must specify what is observed or measured."
+        }
+      ],
+      "talkMovePromptEn": "Hold 1, 2, or 3 fingers on your chest. Then explain to your partner why the water level in the beaker goes DOWN when tissue absorbs more.",
+      "talkMovePromptBridge": "Tunjuk 1, 2, atau 3 jari di dada. Kemudian terangkan kepada rakan mengapa paras air di dalam bikar TURUN apabila tisu menyerap lebih banyak air.",
+      "sentenceFrames": [
+        "I agree with ___ because if tissue absorbs more water, there is ___ water left.",
+        "Therefore, we measure ___ to operationally define water absorption."
+      ]
+    },
+    {
+      "id": "y4-u1-cc-fair-test-plants",
+      "title": "Is Fariz and Mei Lan's Plant Test Fair?",
+      "kpmStandard": "1.1.10",
+      "textbookPage": "p. 12–13",
+      "stimulusPromptEn": "Look at p. 12. Mei Lan puts her plant in a dark cupboard and waters it 3 times a week. Fariz puts his plant by the sunny window and waters it once a week. Fariz's plant grows bigger.",
+      "stimulusPromptBridge": "Lihat m/s 12. Mei Lan meletakkan pokoknya dalam almari gelap dan menyiram 3 kali seminggu. Fariz meletakkan pokoknya di tepi tingkap dan menyiram sekali seminggu. Pokok Fariz membesar lebih besar.",
+      "claims": [
+        {
+          "studentId": "studentA",
+          "studentName": "Aina",
+          "claimEn": "Fariz proved that plants grow bigger when you give them less water.",
+          "claimBridge": "Fariz membuktikan bahawa tumbuhan membesar lebih besar jika disiram sedikit air.",
+          "diagnosticTag": "misconception",
+          "explanation": "Draws a false conclusion from an unfair test where two variables changed at once."
+        },
+        {
+          "studentId": "studentB",
+          "studentName": "Bala",
+          "claimEn": "The test is unfair because both sunlight and water were changed; only ONE manipulated variable should change.",
+          "claimBridge": "Penyiasatan itu tidak adil kerana cahaya matahari dan air kedua-duanya diubah; hanya SATU pemboleh ubah dimanipulasi patut diubah.",
+          "diagnosticTag": "target",
+          "explanation": "Target fair-test principle (p. 13): keep sunlight, soil type, and soil quantity constant."
+        },
+        {
+          "studentId": "studentC",
+          "studentName": "Chong",
+          "claimEn": "To make it fair, we should change the soil, the pot, AND the sunlight at the same time.",
+          "claimBridge": "Untuk menjadikannya adil, kita patut ubah tanah, pasu, DAN cahaya matahari serentak.",
+          "diagnosticTag": "misconception",
+          "explanation": "Reverses the rule for constant variables."
+        }
+      ],
+      "talkMovePromptEn": "Turn to your partner for 20 seconds: which variable should stay CONSTANT if they want to test only the volume of water?",
+      "talkMovePromptBridge": "Bincang dengan rakan selama 20 saat: pemboleh ubah manakah mesti DIMALARKAN jika mereka mahu menguji isi padu air sahaja?",
+      "sentenceFrames": [
+        "I agree with ___ because in a fair test we only change ___.",
+        "They must keep ___ constant so they know whether ___ made the difference."
+      ]
+    },
+    {
+      "id": "y4-u1-cc-stirring-sugar",
+      "title": "Stirring Sugar in Beakers A, B, and C",
+      "kpmStandard": "1.1.11 / 1.1.12",
+      "textbookPage": "p. 15–18",
+      "stimulusPromptEn": "Look at the sugar experiment results on p. 18: Beaker A (1 stir/min -> 10 min), Beaker B (3 stirs/min -> 5 min), Beaker C (6 stirs/min -> 2 min).",
+      "stimulusPromptBridge": "Lihat keputusan eksperimen gula di m/s 18: Bikar A (1 kacauan/min -> 10 min), Bikar B (3 kacauan/min -> 5 min), Bikar C (6 kacauan/min -> 2 min).",
+      "claims": [
+        {
+          "studentId": "studentA",
+          "studentName": "Aina",
+          "claimEn": "As the number of stirs increases, the time taken for the sugar to dissolve completely decreases.",
+          "claimBridge": "Semakin bertambah bilangan kacauan, semakin berkurang masa yang diambil untuk gula larut sepenuhnya.",
+          "diagnosticTag": "target",
+          "explanation": "Target hypothesis and conclusion matching the data table on p. 18."
+        },
+        {
+          "studentId": "studentB",
+          "studentName": "Bala",
+          "claimEn": "Beaker A dissolved the fastest because 10 minutes is the biggest number in the table.",
+          "claimBridge": "Bikar A larut paling cepat kerana 10 minit ialah nombor paling besar dalam jadual.",
+          "diagnosticTag": "misconception",
+          "explanation": "Common data-reading trap: confusing a larger time value (slower) with 'fastest'."
+        },
+        {
+          "studentId": "studentC",
+          "studentName": "Chong",
+          "claimEn": "The temperature of the water is the manipulated variable because warm water was used.",
+          "claimBridge": "Suhu air ialah pemboleh ubah dimanipulasi kerana air suam digunakan.",
+          "diagnosticTag": "misconception",
+          "explanation": "Confuses a constant variable (same warm water in all 3 beakers) with the manipulated variable."
+        }
+      ],
+      "talkMovePromptEn": "Vote with 1, 2, or 3 fingers on your chest. Then explain to your partner why 2 minutes means FASTER than 10 minutes.",
+      "talkMovePromptBridge": "Undi dengan 1, 2, atau 3 jari di dada. Kemudian terangkan kepada rakan mengapa 2 minit bermaksud lebih CEPAT daripada 10 minit.",
+      "sentenceFrames": [
+        "I agree with ___ because the data shows Beaker C took only ___ minutes.",
+        "I disagree with ___ because water temperature stayed ___, so it is a ___ variable."
+      ]
+    }
+  ],
+  "oddOneOutSets": [
+    {
+      "id": "y4-u1-ooo-variables",
+      "title": "Variables in the Sugar Experiment",
+      "kpmStandard": "1.1.10 / 1.1.12",
+      "textbookPage": "p. 16–19",
+      "items": [
+        { "word": "Number of stirs", "bridgeMalay": "Bilangan kacauan" },
+        { "word": "Volume of water", "bridgeMalay": "Isi padu air" },
+        { "word": "Quantity of sugar", "bridgeMalay": "Kuantiti gula" },
+        { "word": "Temperature of water", "bridgeMalay": "Suhu air" }
+      ],
+      "promptEn": "Which variable is the Odd One Out in Mei Lan and Fariz's sugar experiment? Explain your science reason.",
+      "promptBridge": "Pemboleh ubah manakah yang ganjil dalam eksperimen gula Mei Lan dan Fariz? Beri sebab sains kamu.",
+      "possibleReasons": [
+        {
+          "chosenWord": "Number of stirs",
+          "reason": "Number of stirs is the MANIPULATED variable (changed on purpose); the other three are CONSTANT variables."
+        },
+        {
+          "chosenWord": "Quantity of sugar",
+          "reason": "Quantity of sugar is about the solid solute; volume and temperature describe the liquid water."
+        }
+      ],
+      "talkMovePrompt": "Who can restate why keeping three variables constant makes the experiment fair?"
+    },
+    {
+      "id": "y4-u1-ooo-charts",
+      "title": "Ways to Present & Interpret Data",
+      "kpmStandard": "1.1.8",
+      "textbookPage": "p. 8–9",
+      "items": [
+        { "word": "Bar chart", "bridgeMalay": "Carta palang" },
+        { "word": "Pie chart", "bridgeMalay": "Carta pai" },
+        { "word": "Classification chart", "bridgeMalay": "Carta pengelasan" },
+        { "word": "Stopwatch", "bridgeMalay": "Jam randik" }
+      ],
+      "promptEn": "Pick one Odd One Out and finish: '___ does not fit because...'",
+      "promptBridge": "Pilih satu yang ganjil dan lengkapkan: '___ tidak sesuai kerana...'",
+      "possibleReasons": [
+        {
+          "chosenWord": "Stopwatch",
+          "reason": "A stopwatch is an apparatus for measuring time; the other three are diagrams used to present and interpret data."
+        },
+        {
+          "chosenWord": "Classification chart",
+          "reason": "A classification chart groups items by characteristics (like lay eggs vs give birth), while bar and pie charts show numbers."
+        }
+      ],
+      "talkMovePrompt": "Can anyone choose a DIFFERENT odd one out and back it up with p. 9?"
+    },
+    {
+      "id": "y4-u1-ooo-basic-skills",
+      "title": "Science Process Skills",
+      "kpmStandard": "1.1.1–1.1.5",
+      "textbookPage": "p. 2–3 & p. 21",
+      "items": [
+        { "word": "Observing", "bridgeMalay": "Memerhati" },
+        { "word": "Classifying", "bridgeMalay": "Mengelas" },
+        { "word": "Predicting", "bridgeMalay": "Meramal" },
+        { "word": "Beaker", "bridgeMalay": "Bikar" }
+      ],
+      "promptEn": "Which one is the Odd One Out? Give a clear reason.",
+      "promptBridge": "Mana satu yang ganjil? Berikan alasan yang jelas.",
+      "possibleReasons": [
+        {
+          "chosenWord": "Beaker",
+          "reason": "A beaker is lab apparatus; observing, classifying, and predicting are science process skills."
+        },
+        {
+          "chosenWord": "Predicting",
+          "reason": "Predicting is about what will happen in the future, while observing and classifying look at what is already in front of you."
+        }
+      ],
+      "talkMovePrompt": "Who wants to build on that idea using an example from the rubbish-sorting scene on pp. 2–3?"
+    }
+  ]
+}

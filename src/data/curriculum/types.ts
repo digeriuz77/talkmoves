@@ -82,6 +82,17 @@ export type OddOneOutSet = {
   talkMovePrompt: string;
 };
 
+export type SentenceLadder = {
+  /** Rung 1: Word / short phrase + gesture / L1 anchor */
+  rung1Word: string;
+  /** Rung 2: Short cloze sentence using key science vocabulary */
+  rung2Cloze: string;
+  /** Rung 3: Full causal or evidence-based explanation frame */
+  rung3CausalFrame: string;
+  /** Optional Bahasa Melayu / Sarawak Malay bridge cue for the ladder */
+  bridgeNote?: string;
+};
+
 export type CurriculumLesson = {
   id: string;
   /** KPM content standard code, e.g. '4.1' */
@@ -92,6 +103,8 @@ export type CurriculumLesson = {
   wordIds: string[];
   conceptCartoonIds: string[];
   oddOneOutIds: string[];
+  /** Optional S3 3-rung EAL sentence ladder for board modeling */
+  sentenceLadder?: SentenceLadder;
 };
 
 export type CurriculumUnit = {

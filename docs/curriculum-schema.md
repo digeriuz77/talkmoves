@@ -2,18 +2,21 @@
 
 Reference guide for authoring non-generative KPM textbook units (vocabulary lists, Odd One Out sets, and code-rendered Concept Cartoons) compatible with Talk Moves.
 
+- **JSON Schema (Draft 2020-12)**: `schemas/curriculum-unit.schema.json`
 - **TypeScript types**: `src/data/curriculum/types.ts`
+- **Drop-in JSON units**: `src/data/curriculum/units/*.json` (auto-discovered and sorted by `(yearLevel, unitNumber)`)
 - **Reference pilot unit**: `src/data/curriculum/y4-science-unit4-plants.ts` (Year 4 Science DLP, Unit 4: Plants, pp. 69–86)
 - **Unit registry**: `src/data/curriculum/index.ts`
+- **Automated integrity tests**: `src/data/curriculum/curriculum-units.test.ts`
 
 ---
 
 ## How to Add a New Unit
 
-1. Create a new file in `src/data/curriculum/`, e.g. `y4-science-unit1-scientific-skills.ts`, exporting a `CurriculumUnit` object.
-2. Import and add it to the `curriculumUnits` array in `src/data/curriculum/index.ts`.
+1. Create a validated JSON file in `src/data/curriculum/units/`, e.g. `y4-science-unit7-energy.json`, pointing `"$schema": "../../../../schemas/curriculum-unit.schema.json"`.
+2. Run `npm test` to verify ID uniqueness, tier coverage, cross-references, Concept Cartoon target claims, and sentence ladders.
 
-No database, migration, or AI image generation is required. The unit immediately appears in **Vocab & Cartoons -> KPM Units** with flippable Bingo, Flyswatter, Hot Seat, Flip Cards, Odd One Out, Concept Cartoons, and 50/30/20 spaced retrieval (`Quick-Fire 5`).
+`src/data/curriculum/index.ts` auto-discovers every `units/*.json` file via Vite's `import.meta.glob` and sorts units by `(yearLevel, unitNumber)`. No database, migration, or manual registry edit is required. The unit immediately appears in **Vocab & Cartoons -> KPM Units** and **Concept Cartoon Studio** with flippable Bingo, Flyswatter, Hot Seat, Flip Cards, 3-Rung Sentence Ladders (`S3`), Odd One Out, Concept Cartoons (`S6`), and 50/30/20 spaced retrieval (`Quick-Fire 5`).
 
 ---
 
@@ -38,7 +41,13 @@ No database, migration, or AI image generation is required. The unit immediately
       "pages": "pp. 69–75",
       "wordIds": ["y4-u4-stimuli", "y4-u4-roots"],
       "conceptCartoonIds": ["y4-u4-cc-roots-water"],
-      "oddOneOutIds": ["y4-u4-ooo-parts"]
+      "oddOneOutIds": ["y4-u4-ooo-parts"],
+      "sentenceLadder": {
+        "rung1Word": "roots / shoots / stimuli",
+        "rung2Cloze": "The ___ respond to ___ by growing towards ___.",
+        "rung3CausalFrame": "I observe that the ___ grow towards ___ because they respond to ___.",
+        "bridgeNote": "Akar/pucuk bergerak balas terhadap rangsangan."
+      }
     }
   ],
   "words": [],
@@ -50,13 +59,13 @@ No database, migration, or AI image generation is required. The unit immediately
 | Field | Required | Notes |
 |---|---|---|
 | `id` | Yes | Unique slug, e.g. `y4-science-u2-humans` |
-| `yearLevel` | Yes | String `'1'`–`'10'` (matches KPM Year level) |
-| `subject` | Yes | Lowercase key (`'science'`, `'maths'`, `'english'`, etc.) |
+| `yearLevel` | Yes | String `'1'`–`'6'` (matches KPM primary Year level) |
+| `subject` | Yes | Lowercase key (`'science'`, `'mathematics'`, `'english'`) |
 | `unitNumber` | Yes | Numeric unit order (`1`, `2`, `3`, ...) |
 | `kpmCode` | Yes | Short pill label shown in UI, e.g. `'Unit 4'` |
 | `title` / `titleMs` | Yes | English and Bahasa Melayu unit titles |
 | `pages` | Yes | Textbook page range, e.g. `'pp. 69–86'` |
-| `lessons` | Yes | Sub-topics by KPM content standard (`4.1`, `4.2`, ...) linking `wordIds`, `conceptCartoonIds`, and `oddOneOutIds` |
+| `lessons` | Yes | Sub-topics by KPM content standard (`4.1`, `4.2`, ...) linking `wordIds`, `conceptCartoonIds`, `oddOneOutIds`, and optional `sentenceLadder` (`rung1Word`, `rung2Cloze`, `rung3CausalFrame`, optional `bridgeNote`) |
 
 ---
 
