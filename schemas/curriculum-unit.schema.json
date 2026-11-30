@@ -1,0 +1,249 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dialogic.up.railway.app/schemas/curriculum-unit.schema.json",
+  "title": "Talk Moves KPM Curriculum Unit",
+  "description": "Canonical non-generative KPM textbook unit schema for Vocabulary, 3-Rung Sentence Ladders (S3), Odd One Out sets, and Concept Cartoons (S6).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "yearLevel",
+    "subject",
+    "unitNumber",
+    "kpmCode",
+    "title",
+    "titleMs",
+    "pages",
+    "lessons",
+    "words",
+    "conceptCartoons",
+    "oddOneOutSets"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Optional relative pointer to this JSON Schema file for editor validation."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Stable unique kebab-case unit ID, e.g. 'y4-science-u1-scientific-skills'."
+    },
+    "yearLevel": {
+      "type": "string",
+      "pattern": "^[1-6]$"
+    },
+    "subject": {
+      "type": "string",
+      "enum": ["science", "mathematics", "english"]
+    },
+    "unitNumber": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "kpmCode": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "titleMs": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pages": {
+      "type": "string",
+      "minLength": 1
+    },
+    "lessons": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/CurriculumLesson"
+      }
+    },
+    "words": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "$ref": "#/$defs/CurriculumWord"
+      }
+    },
+    "conceptCartoons": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/ConceptCartoon"
+      }
+    },
+    "oddOneOutSets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/OddOneOutSet"
+      }
+    }
+  },
+  "$defs": {
+    "SentenceLadder": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rung1Word", "rung2Cloze", "rung3CausalFrame"],
+      "properties": {
+        "rung1Word": { "type": "string", "minLength": 1 },
+        "rung2Cloze": { "type": "string", "minLength": 1 },
+        "rung3CausalFrame": { "type": "string", "minLength": 1 },
+        "bridgeNote": { "type": "string", "minLength": 1 }
+      }
+    },
+    "CurriculumLesson": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "code", "title", "pages", "wordIds", "conceptCartoonIds", "oddOneOutIds"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "code": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "titleMs": { "type": "string", "minLength": 1 },
+        "pages": { "type": "string", "minLength": 1 },
+        "wordIds": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "conceptCartoonIds": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "oddOneOutIds": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "sentenceLadder": {
+          "$ref": "#/$defs/SentenceLadder"
+        }
+      }
+    },
+    "CurriculumWord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "word", "tier", "kidDefinition", "bridgeMalay", "isCognate", "clue"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "word": { "type": "string", "minLength": 1 },
+        "tier": { "type": "string", "enum": ["tier3", "tier2", "connector"] },
+        "kidDefinition": { "type": "string", "minLength": 1 },
+        "bridgeMalay": { "type": "string", "minLength": 1 },
+        "bridgeIban": { "type": "string", "minLength": 1 },
+        "isCognate": { "type": "boolean" },
+        "cognateNote": { "type": "string", "minLength": 1 },
+        "clue": { "type": "string", "minLength": 1 },
+        "gesture": { "type": "string", "minLength": 1 },
+        "textbookPage": { "type": "string", "minLength": 1 }
+      }
+    },
+    "ConceptCartoonClaim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["studentId", "studentName", "claimEn", "claimBridge", "diagnosticTag", "explanation"],
+      "properties": {
+        "studentId": { "type": "string", "enum": ["studentA", "studentB", "studentC", "studentD"] },
+        "studentName": { "type": "string", "minLength": 1 },
+        "claimEn": { "type": "string", "minLength": 1 },
+        "claimBridge": { "type": "string", "minLength": 1 },
+        "diagnosticTag": { "type": "string", "enum": ["target", "misconception", "surface"] },
+        "explanation": { "type": "string", "minLength": 1 }
+      }
+    },
+    "ConceptCartoon": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "kpmStandard",
+        "textbookPage",
+        "stimulusPromptEn",
+        "stimulusPromptBridge",
+        "claims",
+        "talkMovePromptEn",
+        "talkMovePromptBridge",
+        "sentenceFrames"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "title": { "type": "string", "minLength": 1 },
+        "kpmStandard": { "type": "string", "minLength": 1 },
+        "textbookPage": { "type": "string", "minLength": 1 },
+        "stimulusPromptEn": { "type": "string", "minLength": 1 },
+        "stimulusPromptBridge": { "type": "string", "minLength": 1 },
+        "claims": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 4,
+          "items": { "$ref": "#/$defs/ConceptCartoonClaim" }
+        },
+        "talkMovePromptEn": { "type": "string", "minLength": 1 },
+        "talkMovePromptBridge": { "type": "string", "minLength": 1 },
+        "sentenceFrames": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "OddOneOutSet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "kpmStandard",
+        "textbookPage",
+        "items",
+        "promptEn",
+        "promptBridge",
+        "possibleReasons",
+        "talkMovePrompt"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "title": { "type": "string", "minLength": 1 },
+        "kpmStandard": { "type": "string", "minLength": 1 },
+        "textbookPage": { "type": "string", "minLength": 1 },
+        "items": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["word", "bridgeMalay"],
+            "properties": {
+              "word": { "type": "string", "minLength": 1 },
+              "bridgeMalay": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "promptEn": { "type": "string", "minLength": 1 },
+        "promptBridge": { "type": "string", "minLength": 1 },
+        "possibleReasons": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["chosenWord", "reason"],
+            "properties": {
+              "chosenWord": { "type": "string", "minLength": 1 },
+              "reason": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "talkMovePrompt": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

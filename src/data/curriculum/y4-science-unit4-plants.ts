@@ -36,6 +36,12 @@ export const y4ScienceUnit4Plants: CurriculumUnit = {
       ],
       conceptCartoonIds: ['y4-u4-cc-roots-water'],
       oddOneOutIds: ['y4-u4-ooo-parts'],
+      sentenceLadder: {
+        rung1Word: 'roots / shoots / stimuli',
+        rung2Cloze: 'The ___ respond to ___ by growing towards ___.',
+        rung3CausalFrame: 'I observe that the ___ grow towards ___ because they respond to ___.',
+        bridgeNote: 'Akar/pucuk bergerak balas terhadap rangsangan (air, graviti, cahaya, sentuhan).',
+      },
     },
     {
       id: 'y4-sci-u4-l2',
@@ -57,6 +63,12 @@ export const y4ScienceUnit4Plants: CurriculumUnit = {
       ],
       conceptCartoonIds: ['y4-u4-cc-plant-food', 'y4-u4-cc-black-box'],
       oddOneOutIds: ['y4-u4-ooo-needs-products', 'y4-u4-ooo-stimuli-food'],
+      sentenceLadder: {
+        rung1Word: 'photosynthesis / chlorophyll / oxygen',
+        rung2Cloze: 'Plants use ___, water, and ___ to make ___.',
+        rung3CausalFrame: 'Plant N will ___ because it has no ___; therefore it cannot carry out ___.',
+        bridgeNote: 'Tumbuhan memerlukan cahaya matahari, air, klorofil dan karbon dioksida untuk fotosintesis.',
+      },
     },
   ],
   words: [

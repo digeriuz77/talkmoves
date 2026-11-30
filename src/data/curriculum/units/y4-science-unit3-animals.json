@@ -1,0 +1,499 @@
+{
+  "$schema": "../../../../schemas/curriculum-unit.schema.json",
+  "id": "y4-science-u3-animals",
+  "yearLevel": "4",
+  "subject": "science",
+  "unitNumber": 3,
+  "kpmCode": "Unit 3",
+  "title": "Animals",
+  "titleMs": "Haiwan",
+  "pages": "pp. 53–68",
+  "lessons": [
+    {
+      "id": "y4-sci-u3-l1",
+      "code": "3.1",
+      "title": "Breathing Organs of Animals",
+      "titleMs": "Organ Pernafasan Haiwan",
+      "pages": "pp. 54–57",
+      "wordIds": [
+        "y4-u3-lungs",
+        "y4-u3-gills",
+        "y4-u3-moist-skin",
+        "y4-u3-spiracles",
+        "y4-u3-habitat",
+        "y4-u3-classify",
+        "y4-u3-identify",
+        "y4-u3-whereas",
+        "y4-u3-because"
+      ],
+      "conceptCartoonIds": [
+        "y4-u3-cc-frog-two-organs"
+      ],
+      "oddOneOutIds": [
+        "y4-u3-ooo-breathing-animals"
+      ],
+      "sentenceLadder": {
+        "rung1Word": "lungs / gills / moist skin / spiracles",
+        "rung2Cloze": "A ___ breathes using its ___.",
+        "rung3CausalFrame": "A frog can live on land and in water because it breathes with ___ on land and ___ in water.",
+        "bridgeNote": "Empat organ pernafasan haiwan: peparu, insang, kulit lembap, dan spirakel."
+      }
+    },
+    {
+      "id": "y4-sci-u3-l2",
+      "code": "3.2",
+      "title": "Vertebrates and Invertebrates",
+      "titleMs": "Haiwan Vertebrata dan Invertebrata",
+      "pages": "pp. 58–68",
+      "wordIds": [
+        "y4-u3-backbone",
+        "y4-u3-vertebrate",
+        "y4-u3-invertebrate",
+        "y4-u3-mammal",
+        "y4-u3-reptile",
+        "y4-u3-amphibian",
+        "y4-u3-bird",
+        "y4-u3-fish",
+        "y4-u3-characteristic",
+        "y4-u3-classify",
+        "y4-u3-whereas",
+        "y4-u3-therefore"
+      ],
+      "conceptCartoonIds": [
+        "y4-u3-cc-whale-not-fish",
+        "y4-u3-cc-snake-backbone"
+      ],
+      "oddOneOutIds": [
+        "y4-u3-ooo-vertebrates",
+        "y4-u3-ooo-mammals-vs-birds"
+      ],
+      "sentenceLadder": {
+        "rung1Word": "vertebrate / invertebrate / backbone",
+        "rung2Cloze": "A ___ is a ___ because it has/has no ___.",
+        "rung3CausalFrame": "Although a whale lives in water, it is a ___ because it breathes with ___ and ___.",
+        "bridgeNote": "Vertebrata bertulang belakang (mamalia, reptilia, amfibia, burung, ikan); invertebrata tiada tulang belakang."
+      }
+    }
+  ],
+  "words": [
+    {
+      "id": "y4-u3-lungs",
+      "word": "lungs",
+      "tier": "tier3",
+      "kidDefinition": "Breathing organs used by most land animals like cows, cats, birds, and crocodiles.",
+      "bridgeMalay": "peparu",
+      "isCognate": false,
+      "clue": "Cows, chickens, crocodiles, and whales all breathe with these organs.",
+      "gesture": "Put both hands on your chest and take a deep breath in.",
+      "textbookPage": "p. 54"
+    },
+    {
+      "id": "y4-u3-gills",
+      "word": "gills",
+      "tier": "tier3",
+      "kidDefinition": "Breathing organs that take oxygen from water in fish, crabs, and tadpoles.",
+      "bridgeMalay": "insang",
+      "isCognate": false,
+      "clue": "Fish, crabs, prawns, and tadpoles breathe underwater using these.",
+      "gesture": "Fan three fingers open and closed beside your cheeks.",
+      "textbookPage": "p. 54"
+    },
+    {
+      "id": "y4-u3-moist-skin",
+      "word": "moist skin",
+      "tier": "tier3",
+      "kidDefinition": "Damp outer skin that worms, leeches, and frogs use to breathe.",
+      "bridgeMalay": "kulit lembap",
+      "isCognate": false,
+      "clue": "Earthworms, leeches, and frogs underwater breathe through this.",
+      "gesture": "Rub smoothly down your forearm like wet frog skin.",
+      "textbookPage": "p. 54"
+    },
+    {
+      "id": "y4-u3-spiracles",
+      "word": "spiracles",
+      "tier": "tier3",
+      "kidDefinition": "Tiny breathing pores along the outer body of insects.",
+      "bridgeMalay": "spirakel",
+      "isCognate": true,
+      "cognateNote": "Almost identical sound: spiracles <-> spirakel.",
+      "clue": "Grasshoppers, butterflies, caterpillars, and ants breathe through these tiny holes.",
+      "gesture": "Tap tiny dots down both sides of your ribs.",
+      "textbookPage": "p. 54"
+    },
+    {
+      "id": "y4-u3-habitat",
+      "word": "habitat",
+      "tier": "tier3",
+      "kidDefinition": "The natural place where an animal lives, such as on land or in water.",
+      "bridgeMalay": "habitat",
+      "isCognate": true,
+      "cognateNote": "Identical spelling in English and Malay (habitat).",
+      "clue": "Frogs can live in two of these: on land and in water.",
+      "gesture": "Wave one hand for water and hold the other flat for land.",
+      "textbookPage": "p. 60"
+    },
+    {
+      "id": "y4-u3-backbone",
+      "word": "backbone",
+      "tier": "tier3",
+      "kidDefinition": "The row of bones running down the back of an animal's body.",
+      "bridgeMalay": "tulang belakang",
+      "isCognate": false,
+      "clue": "Snakes, fish, and horses have this inside them, but worms do not.",
+      "gesture": "Run one hand down the middle of your back.",
+      "textbookPage": "p. 58"
+    },
+    {
+      "id": "y4-u3-vertebrate",
+      "word": "vertebrate",
+      "tier": "tier3",
+      "kidDefinition": "An animal that has a backbone inside its body.",
+      "bridgeMalay": "vertebrata",
+      "isCognate": true,
+      "cognateNote": "Direct cognate: vertebrate <-> vertebrata.",
+      "clue": "Mammals, reptiles, amphibians, birds, and fish are all in this big group.",
+      "gesture": "Stand up tall and tap your spine.",
+      "textbookPage": "p. 58"
+    },
+    {
+      "id": "y4-u3-invertebrate",
+      "word": "invertebrate",
+      "tier": "tier3",
+      "kidDefinition": "An animal that has NO backbone.",
+      "bridgeMalay": "invertebrata",
+      "isCognate": true,
+      "cognateNote": "Direct cognate: invertebrate <-> invertebrata (in- = without).",
+      "clue": "Worms, grasshoppers, bees, prawns, and starfish belong to this group.",
+      "gesture": "Wiggle your hand softly like an earthworm with no spine.",
+      "textbookPage": "p. 58"
+    },
+    {
+      "id": "y4-u3-mammal",
+      "word": "mammal",
+      "tier": "tier3",
+      "kidDefinition": "A vertebrate with fine hair that breathes with lungs and usually gives birth.",
+      "bridgeMalay": "mamalia",
+      "isCognate": true,
+      "cognateNote": "Close cognate: mammal <-> mamalia.",
+      "clue": "Deer, cats, bats, and whales are all in this vertebrate class.",
+      "gesture": "Stroke your arm like fine fur and cradle a baby.",
+      "textbookPage": "p. 60"
+    },
+    {
+      "id": "y4-u3-reptile",
+      "word": "reptile",
+      "tier": "tier3",
+      "kidDefinition": "A vertebrate with dry scales or a hard shell that breathes with lungs and lays eggs.",
+      "bridgeMalay": "reptilia",
+      "isCognate": true,
+      "cognateNote": "Close cognate: reptile <-> reptilia.",
+      "clue": "Crocodiles, tortoises, and lizards belong to this vertebrate class.",
+      "gesture": "Tap your knuckles like hard scales or a tortoise shell.",
+      "textbookPage": "p. 61"
+    },
+    {
+      "id": "y4-u3-amphibian",
+      "word": "amphibian",
+      "tier": "tier3",
+      "kidDefinition": "A vertebrate with moist skin that breathes with lungs and moist skin and lays eggs.",
+      "bridgeMalay": "amfibia",
+      "isCognate": true,
+      "cognateNote": "Close cognate: amphibian <-> amfibia.",
+      "clue": "Frogs, toads, and caecilias belong to this land-and-water vertebrate class.",
+      "gesture": "Hop your hand from land into water.",
+      "textbookPage": "p. 60"
+    },
+    {
+      "id": "y4-u3-bird",
+      "word": "bird",
+      "tier": "tier3",
+      "kidDefinition": "A vertebrate covered in feathers that breathes with lungs and lays eggs.",
+      "bridgeMalay": "burung",
+      "isCognate": false,
+      "clue": "Chickens and storks belong to this vertebrate class.",
+      "gesture": "Flap both elbows like feathered wings.",
+      "textbookPage": "p. 61"
+    },
+    {
+      "id": "y4-u3-fish",
+      "word": "fish",
+      "tier": "tier3",
+      "kidDefinition": "A water vertebrate with scales that breathes through gills and lays eggs.",
+      "bridgeMalay": "ikan",
+      "isCognate": false,
+      "clue": "This vertebrate class lives in water and uses gills to breathe.",
+      "gesture": "Put palms together and swim them forward in a wave.",
+      "textbookPage": "p. 60"
+    },
+    {
+      "id": "y4-u3-characteristic",
+      "word": "characteristic",
+      "tier": "tier2",
+      "kidDefinition": "A special feature—like body covering or breathing organ—used to group animals.",
+      "bridgeMalay": "ciri khusus",
+      "isCognate": false,
+      "clue": "Feathers, scales, moist skin, and laying eggs are examples of this.",
+      "gesture": "Tick off features on your fingers one by one.",
+      "textbookPage": "p. 60"
+    },
+    {
+      "id": "y4-u3-classify",
+      "word": "classify",
+      "tier": "tier2",
+      "kidDefinition": "Group animals together based on shared features.",
+      "bridgeMalay": "mengelas",
+      "isCognate": true,
+      "cognateNote": "Shares root with kelas / mengelas.",
+      "clue": "Placing animals into mammals, reptiles, amphibians, birds, and fish does this.",
+      "gesture": "Sort imaginary cards into neat columns on the desk.",
+      "textbookPage": "p. 56"
+    },
+    {
+      "id": "y4-u3-identify",
+      "word": "identify",
+      "tier": "tier2",
+      "kidDefinition": "Find out and name the exact organ or animal group.",
+      "bridgeMalay": "mengenal pasti",
+      "isCognate": false,
+      "clue": "Using a hand lens to spot a fish's gills helps you do this.",
+      "gesture": "Point cleanly to a target spot on your palm.",
+      "textbookPage": "p. 54"
+    },
+    {
+      "id": "y4-u3-whereas",
+      "word": "whereas",
+      "tier": "connector",
+      "kidDefinition": "Joining word used to highlight a clear contrast between two animals.",
+      "bridgeMalay": "manakala / sedangkan",
+      "isCognate": false,
+      "clue": "Use this connector to contrast a snake (vertebrate) with an earthworm (invertebrate).",
+      "gesture": "Hold left hand up for one animal, then switch to right hand for the other.",
+      "textbookPage": "p. 58"
+    },
+    {
+      "id": "y4-u3-because",
+      "word": "because",
+      "tier": "connector",
+      "kidDefinition": "Joining word that introduces the biological evidence for a classification.",
+      "bridgeMalay": "kerana",
+      "isCognate": false,
+      "clue": "Use this word before explaining why a whale is a mammal and not a fish.",
+      "gesture": "Interlock both hands together.",
+      "textbookPage": "p. 60"
+    },
+    {
+      "id": "y4-u3-therefore",
+      "word": "therefore",
+      "tier": "connector",
+      "kidDefinition": "Joining word that states the final animal group from its features.",
+      "bridgeMalay": "oleh itu",
+      "isCognate": false,
+      "clue": "Use this word after listing feathers and lungs to conclude an animal is a bird.",
+      "gesture": "Sweep one open hand forward to announce the conclusion.",
+      "textbookPage": "p. 66"
+    }
+  ],
+  "conceptCartoons": [
+    {
+      "id": "y4-u3-cc-frog-two-organs",
+      "title": "How Does a Frog Breathe in Both Places?",
+      "kpmStandard": "3.1.3",
+      "textbookPage": "p. 57 & p. 67 (Mind Test Q3)",
+      "stimulusPromptEn": "Look at the frog and fish talking in the pond on p. 57. Why can the frog live on land AND in water, while the fish stays in water?",
+      "stimulusPromptBridge": "Lihat perbualan katak dan ikan di kolam pada m/s 57. Mengapa katak boleh hidup di darat DAN di air, manakala ikan hanya di air?",
+      "claims": [
+        {
+          "studentId": "studentA",
+          "studentName": "Aina",
+          "claimEn": "An adult frog has two breathing organs: lungs for land and moist skin for water.",
+          "claimBridge": "Katak dewasa ada dua organ pernafasan: peparu untuk di darat dan kulit lembap untuk di dalam air.",
+          "diagnosticTag": "target",
+          "explanation": "Target science reasoning matching p. 57 and Mind Reflection item 3 (p. 65)."
+        },
+        {
+          "studentId": "studentB",
+          "studentName": "Bala",
+          "claimEn": "An adult frog still uses gills underwater, just like a fish.",
+          "claimBridge": "Katak dewasa masih menggunakan insang di dalam air, sama seperti ikan.",
+          "diagnosticTag": "misconception",
+          "explanation": "Confuses tadpoles (which have gills, p. 56 & p. 67 Q3) with adult frogs (lungs + moist skin)."
+        },
+        {
+          "studentId": "studentC",
+          "studentName": "Chong",
+          "claimEn": "Frogs just hold their breath underwater; they have only one breathing organ.",
+          "claimBridge": "Katak cuma menahan nafas di dalam air; ia ada satu organ pernafasan sahaja.",
+          "diagnosticTag": "surface",
+          "explanation": "Everyday human analogy that misses moist-skin breathing in amphibians."
+        }
+      ],
+      "talkMovePromptEn": "Wait 5s, vote 1, 2, or 3 on your chest. Then tell your partner how a TADPOLE breathes differently from an adult frog.",
+      "talkMovePromptBridge": "Tunggu 5 saat, undi 1, 2, atau 3 di dada. Kemudian beritahu rakan perbezaan cara bernafas BERUDU berbanding katak dewasa.",
+      "sentenceFrames": [
+        "I agree with ___ because on land a frog uses ___ whereas in water it uses ___.",
+        "When it is a tadpole, it lives in water and breathes using ___."
+      ]
+    },
+    {
+      "id": "y4-u3-cc-whale-not-fish",
+      "title": "Is a Whale or Dolphin a Fish?",
+      "kpmStandard": "3.2.3",
+      "textbookPage": "p. 60–61 & p. 68 (Mind Test Q8)",
+      "stimulusPromptEn": "Look at the whale info box on p. 60 and the dolphin question on p. 61 & p. 68 (Q8). They live in the sea—so why are they NOT classified as fish?",
+      "stimulusPromptBridge": "Lihat kotak info paus di m/s 60 dan soalan ikan lumba-lumba di m/s 61 & 68 (S8). Ia hidup di laut—mengapa ia TIDAK dikelaskan sebagai ikan?",
+      "claims": [
+        {
+          "studentId": "studentA",
+          "studentName": "Aina",
+          "claimEn": "Whales and dolphins must be fish because their habitat is in the sea and they have fins.",
+          "claimBridge": "Paus dan ikan lumba-lumba mesti ikan kerana habitatnya di laut dan ia ada sirip.",
+          "diagnosticTag": "misconception",
+          "explanation": "Classic habitat-based misconception: assumes every sea animal is a fish."
+        },
+        {
+          "studentId": "studentB",
+          "studentName": "Bala",
+          "claimEn": "They are mammals because they breathe with lungs (coming to the surface for air) and give birth to live young.",
+          "claimBridge": "Ia ialah mamalia kerana bernafas dengan peparu (timbul ke permukaan untuk udara) dan melahirkan anak.",
+          "diagnosticTag": "target",
+          "explanation": "Target classification evidence directly from p. 60–61."
+        },
+        {
+          "studentId": "studentC",
+          "studentName": "Chong",
+          "claimEn": "They are amphibians because they come up to the air at the water surface.",
+          "claimBridge": "Ia ialah amfibia kerana timbul ke udara di permukaan air.",
+          "diagnosticTag": "misconception",
+          "explanation": "Confuses surfacing to breathe air with having amphibian moist skin and laying eggs."
+        }
+      ],
+      "talkMovePromptEn": "Turn to your partner: use the word 'because' to explain why dolphins swim up to the surface often (p. 61).",
+      "talkMovePromptBridge": "Bincang dengan rakan: guna perkataan 'kerana / because' untuk terangkan mengapa ikan lumba-lumba kerap timbul ke permukaan air (m/s 61).",
+      "sentenceFrames": [
+        "A whale is not a fish because it breathes with ___ and ___.",
+        "Dolphins swim to the surface because they need to take in ___ using their ___."
+      ]
+    },
+    {
+      "id": "y4-u3-cc-snake-backbone",
+      "title": "Does a Snake Have a Backbone?",
+      "kpmStandard": "3.2.1",
+      "textbookPage": "p. 58",
+      "stimulusPromptEn": "Look at the snake and the earthworm on p. 58. Both have long, legless bodies that wiggle on the ground. Are they in the same group?",
+      "stimulusPromptBridge": "Lihat ular dan cacing tanah di m/s 58. Kedua-duanya panjang dan tiada kaki. Adakah kedua-duanya dalam kumpulan yang sama?",
+      "claims": [
+        {
+          "studentId": "studentA",
+          "studentName": "Aina",
+          "claimEn": "Both are invertebrates because snakes can curl into a circle, so they cannot have bones.",
+          "claimBridge": "Kedua-duanya invertebrata kerana ular boleh bergulung bulat, jadi ia tiada tulang.",
+          "diagnosticTag": "misconception",
+          "explanation": "Very common visual misconception: equates flexibility with having no skeleton."
+        },
+        {
+          "studentId": "studentB",
+          "studentName": "Bala",
+          "claimEn": "A snake is a vertebrate because it has a backbone, whereas an earthworm is an invertebrate with no backbone.",
+          "claimBridge": "Ular ialah vertebrata kerana mempunyai tulang belakang, manakala cacing tanah ialah invertebrata tanpa tulang belakang.",
+          "diagnosticTag": "target",
+          "explanation": "Target contrast directly shown in the X-ray diagrams on p. 58."
+        },
+        {
+          "studentId": "studentC",
+          "studentName": "Chong",
+          "claimEn": "Both are vertebrates because they both live on land.",
+          "claimBridge": "Kedua-duanya vertebrata kerana kedua-duanya hidup di darat.",
+          "diagnosticTag": "surface",
+          "explanation": "Confuses habitat with internal skeletal structure."
+        }
+      ],
+      "talkMovePromptEn": "Vote 1, 2, or 3 on your chest. Then use 'whereas' to compare the snake and the earthworm on p. 58.",
+      "talkMovePromptBridge": "Undi 1, 2, atau 3 di dada. Kemudian guna 'manakala / whereas' untuk membandingkan ular dan cacing tanah di m/s 58.",
+      "sentenceFrames": [
+        "A snake is a ___ because it has a ___, whereas an earthworm is an ___."
+      ]
+    }
+  ],
+  "oddOneOutSets": [
+    {
+      "id": "y4-u3-ooo-breathing-animals",
+      "title": "Animal Breathing Organs",
+      "kpmStandard": "3.1.2",
+      "textbookPage": "p. 54 & p. 56",
+      "items": [
+        { "word": "Cow", "bridgeMalay": "Lembu" },
+        { "word": "Chicken", "bridgeMalay": "Ayam" },
+        { "word": "Crocodile", "bridgeMalay": "Buaya" },
+        { "word": "Grasshopper", "bridgeMalay": "Belalang" }
+      ],
+      "promptEn": "Which animal is the Odd One Out? Give a science reason.",
+      "promptBridge": "Haiwan manakah yang ganjil? Beri alasan sains.",
+      "possibleReasons": [
+        {
+          "chosenWord": "Grasshopper",
+          "reason": "A grasshopper is an invertebrate that breathes through SPIRACLES; cow, chicken, and crocodile are vertebrates that breathe with LUNGS."
+        },
+        {
+          "chosenWord": "Cow",
+          "reason": "A cow gives birth to live young (mammal), whereas chicken, crocodile, and grasshopper lay eggs."
+        }
+      ],
+      "talkMovePrompt": "Can anyone find a SECOND reason why another animal here could be the odd one out?"
+    },
+    {
+      "id": "y4-u3-ooo-vertebrates",
+      "title": "Vertebrates vs Invertebrates",
+      "kpmStandard": "3.2.2",
+      "textbookPage": "p. 59",
+      "items": [
+        { "word": "Tortoise", "bridgeMalay": "Kura-kura" },
+        { "word": "Frog", "bridgeMalay": "Katak" },
+        { "word": "Fish", "bridgeMalay": "Ikan" },
+        { "word": "Prawn", "bridgeMalay": "Udang" }
+      ],
+      "promptEn": "Pick one Odd One Out and justify it with a characteristic from pp. 59–61.",
+      "promptBridge": "Pilih satu yang ganjil dan jelaskan menggunakan ciri di m/s 59–61.",
+      "possibleReasons": [
+        {
+          "chosenWord": "Prawn",
+          "reason": "A prawn is an INVERTEBRATE (no backbone); tortoise, frog, and fish are VERTEBRATES."
+        },
+        {
+          "chosenWord": "Frog",
+          "reason": "A frog has two breathing organs (lungs and moist skin), while the others have one."
+        },
+        {
+          "chosenWord": "Tortoise",
+          "reason": "A tortoise has a hard shell and breathes only with lungs, whereas fish and prawn breathe with gills in water."
+        }
+      ],
+      "talkMovePrompt": "Who chose a different odd one out and can use the word 'backbone' or 'gills'?"
+    },
+    {
+      "id": "y4-u3-ooo-mammals-vs-birds",
+      "title": "Flying & Swimming Vertebrates",
+      "kpmStandard": "3.2.3",
+      "textbookPage": "p. 60–61",
+      "items": [
+        { "word": "Bat", "bridgeMalay": "Kelawar" },
+        { "word": "Whale", "bridgeMalay": "Paus" },
+        { "word": "Deer", "bridgeMalay": "Rusa" },
+        { "word": "Stork", "bridgeMalay": "Burung bangau" }
+      ],
+      "promptEn": "Look carefully at the special facts on pp. 60–61. Which animal is the Odd One Out?",
+      "promptBridge": "Lihat fakta khas di m/s 60–61. Haiwan manakah yang ganjil?",
+      "possibleReasons": [
+        {
+          "chosenWord": "Stork",
+          "reason": "A stork is a BIRD (feathers, lays eggs); bat, whale, and deer are all MAMMALS."
+        },
+        {
+          "chosenWord": "Whale",
+          "reason": "A whale lives in the sea (water habitat), while bat, deer, and stork live on land."
+        }
+      ],
+      "talkMovePrompt": "Why is a bat NOT grouped with the stork even though both can fly?"
+    }
+  ]
+}

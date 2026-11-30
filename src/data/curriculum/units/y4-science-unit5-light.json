@@ -1,0 +1,566 @@
+{
+  "$schema": "../../../../schemas/curriculum-unit.schema.json",
+  "id": "y4-science-u5-light",
+  "yearLevel": "4",
+  "subject": "science",
+  "unitNumber": 5,
+  "kpmCode": "Unit 5",
+  "title": "Properties of Light",
+  "titleMs": "Sifat Cahaya",
+  "pages": "pp. 87–110",
+  "lessons": [
+    {
+      "id": "y4-sci-u5-l1",
+      "code": "5.1",
+      "title": "Light Travels in a Straight Line & Shadows",
+      "titleMs": "Cahaya Bergerak Lurus & Bayang-bayang",
+      "pages": "pp. 88–93",
+      "wordIds": [
+        "y4-u5-straight-line",
+        "y4-u5-shadow",
+        "y4-u5-transparent",
+        "y4-u5-translucent",
+        "y4-u5-opaque",
+        "y4-u5-orientation",
+        "y4-u5-obstruct",
+        "y4-u5-compare",
+        "y4-u5-because",
+        "y4-u5-therefore"
+      ],
+      "conceptCartoonIds": [
+        "y4-u5-cc-shadow-size",
+        "y4-u5-cc-shadow-clarity"
+      ],
+      "oddOneOutIds": [
+        "y4-u5-ooo-object-clarity"
+      ],
+      "sentenceLadder": {
+        "rung1Word": "transparent / translucent / opaque / shadow",
+        "rung2Cloze": "An ___ object blocks all light, so a ___ shadow is formed.",
+        "rung3CausalFrame": "The further the object is from the torch, the ___ the shadow because ___.",
+        "bridgeNote": "Lut sinar (tiada bayang), lut cahaya (kurang jelas), legap (jelas); saiz bayang bergantung pada jarak."
+      }
+    },
+    {
+      "id": "y4-sci-u5-l2",
+      "code": "5.2",
+      "title": "Reflection of Light",
+      "titleMs": "Pantulan Cahaya",
+      "pages": "pp. 94–99",
+      "wordIds": [
+        "y4-u5-reflection",
+        "y4-u5-ray-diagram",
+        "y4-u5-convex-mirror",
+        "y4-u5-periscope",
+        "y4-u5-reflect",
+        "y4-u5-because",
+        "y4-u5-therefore"
+      ],
+      "conceptCartoonIds": [
+        "y4-u5-cc-moon-reflection"
+      ],
+      "oddOneOutIds": [
+        "y4-u5-ooo-light-devices"
+      ],
+      "sentenceLadder": {
+        "rung1Word": "reflection / mirror / ray diagram",
+        "rung2Cloze": "Light hits the smooth ___ and is ___ into our eyes.",
+        "rung3CausalFrame": "A periscope lets us see blocked objects because its two mirrors ___ light to ___.",
+        "bridgeNote": "Pantulan cahaya berlaku pada permukaan rata dan licin seperti cermin, periskop, dan cermin cembung."
+      }
+    },
+    {
+      "id": "y4-sci-u5-l3",
+      "code": "5.3",
+      "title": "Refraction of Light & Rainbows",
+      "titleMs": "Pembiasan Cahaya & Pembentukan Pelangi",
+      "pages": "pp. 100–110",
+      "wordIds": [
+        "y4-u5-refraction",
+        "y4-u5-medium",
+        "y4-u5-rainbow",
+        "y4-u5-refract",
+        "y4-u5-compare",
+        "y4-u5-when",
+        "y4-u5-therefore"
+      ],
+      "conceptCartoonIds": [
+        "y4-u5-cc-bent-spoon"
+      ],
+      "oddOneOutIds": [
+        "y4-u5-ooo-properties-light"
+      ],
+      "sentenceLadder": {
+        "rung1Word": "refraction / medium / rainbow",
+        "rung2Cloze": "When light moves from ___ to ___, its direction ___.",
+        "rung3CausalFrame": "The spoon looks bent because light from the spoon is ___ when travelling from ___ to ___.",
+        "bridgeNote": "Pembiasan berlaku apabila cahaya bergerak melalui dua medium berbeza (contohnya air dan udara)."
+      }
+    }
+  ],
+  "words": [
+    {
+      "id": "y4-u5-straight-line",
+      "word": "straight line",
+      "tier": "tier3",
+      "kidDefinition": "A direct path with no curves—the way light always travels in one medium.",
+      "bridgeMalay": "garis lurus",
+      "isCognate": false,
+      "clue": "Car headlights and sunlight between forest trees prove light travels in this.",
+      "gesture": "Shoot one flat hand straight forward like a laser beam.",
+      "textbookPage": "p. 88"
+    },
+    {
+      "id": "y4-u5-shadow",
+      "word": "shadow",
+      "tier": "tier3",
+      "kidDefinition": "A dark area formed when an object blocks moving light.",
+      "bridgeMalay": "bayang-bayang",
+      "isCognate": false,
+      "clue": "This dark shape appears on the screen when manila card blocks torchlight.",
+      "gesture": "Hold one hand in front of an imaginary torch and trace the dark shape behind it.",
+      "textbookPage": "p. 90"
+    },
+    {
+      "id": "y4-u5-transparent",
+      "word": "transparent",
+      "tier": "tier3",
+      "kidDefinition": "An object that lets ALL light pass through, forming no shadow.",
+      "bridgeMalay": "lut sinar",
+      "isCognate": false,
+      "clue": "Clear plastic is an example of this type of object.",
+      "gesture": "Look right through open spread fingers with nothing blocked.",
+      "textbookPage": "p. 91"
+    },
+    {
+      "id": "y4-u5-translucent",
+      "word": "translucent",
+      "tier": "tier3",
+      "kidDefinition": "An object that lets SOME light pass through, forming a less clear shadow.",
+      "bridgeMalay": "lut cahaya",
+      "isCognate": false,
+      "clue": "Coloured plastic or frosted glass is an example of this type of object.",
+      "gesture": "Hold fingers slightly apart in front of your eyes so only some light gets through.",
+      "textbookPage": "p. 91"
+    },
+    {
+      "id": "y4-u5-opaque",
+      "word": "opaque",
+      "tier": "tier3",
+      "kidDefinition": "An object that blocks ALL light, forming a clear dark shadow.",
+      "bridgeMalay": "legap",
+      "isCognate": false,
+      "clue": "Manila card and wooden blocks are examples of this type of object.",
+      "gesture": "Close both palms tightly in front of your face to block all light.",
+      "textbookPage": "p. 91"
+    },
+    {
+      "id": "y4-u5-orientation",
+      "word": "orientation",
+      "tier": "tier3",
+      "kidDefinition": "The way an object is turned or positioned in front of a light source.",
+      "bridgeMalay": "orientasi",
+      "isCognate": true,
+      "cognateNote": "Almost identical spelling: orientation <-> orientasi.",
+      "clue": "Turning a cylinder sideways changes a circular shadow into a square one by changing this.",
+      "gesture": "Rotate a pretend bottle upright, then sideways.",
+      "textbookPage": "p. 93"
+    },
+    {
+      "id": "y4-u5-reflection",
+      "word": "reflection",
+      "tier": "tier3",
+      "kidDefinition": "Light bouncing off a smooth, shiny surface like a mirror or calm water.",
+      "bridgeMalay": "pantulan",
+      "isCognate": false,
+      "clue": "Seeing your face in a mirror or on shiny floor tiles happens because of this.",
+      "gesture": "Move one finger in a V-shape bouncing off your flat palm.",
+      "textbookPage": "p. 94"
+    },
+    {
+      "id": "y4-u5-ray-diagram",
+      "word": "ray diagram",
+      "tier": "tier3",
+      "kidDefinition": "A neat ruler-drawn picture using straight arrows to show the path of light.",
+      "bridgeMalay": "rajah sinar",
+      "isCognate": false,
+      "clue": "We always use a ruler and arrows to draw this for light bouncing off a mirror.",
+      "gesture": "Draw two straight V-shaped lines in the air with a pretend ruler.",
+      "textbookPage": "p. 98"
+    },
+    {
+      "id": "y4-u5-convex-mirror",
+      "word": "convex mirror",
+      "tier": "tier3",
+      "kidDefinition": "A curved safety mirror at sharp road corners that shows hidden vehicles.",
+      "bridgeMalay": "cermin cembung",
+      "isCognate": false,
+      "clue": "Drivers check this round road mirror to see cars coming around a blind corner.",
+      "gesture": "Curve one palm outward like the dome of a road mirror.",
+      "textbookPage": "p. 96"
+    },
+    {
+      "id": "y4-u5-periscope",
+      "word": "periscope",
+      "tier": "tier3",
+      "kidDefinition": "A tube with two angled mirrors that lets people see over or around obstacles.",
+      "bridgeMalay": "periskop",
+      "isCognate": true,
+      "cognateNote": "Direct cognate: periscope <-> periskop.",
+      "clue": "Navy sailors inside a submarine use this two-mirror device to see above water.",
+      "gesture": "Hold one hand high looking forward and the other hand low near your eye.",
+      "textbookPage": "p. 97"
+    },
+    {
+      "id": "y4-u5-refraction",
+      "word": "refraction",
+      "tier": "tier3",
+      "kidDefinition": "The change in direction of light when it moves through two different mediums.",
+      "bridgeMalay": "pembiasan",
+      "isCognate": false,
+      "clue": "This property makes a spoon in a glass of water appear bent.",
+      "gesture": "Move a straight finger downward, then bend its angle at an imaginary water line.",
+      "textbookPage": "p. 100"
+    },
+    {
+      "id": "y4-u5-medium",
+      "word": "medium",
+      "tier": "tier3",
+      "kidDefinition": "A material such as air, water, or glass that light travels through.",
+      "bridgeMalay": "medium",
+      "isCognate": true,
+      "cognateNote": "Identical spelling in English and Malay (medium).",
+      "clue": "Air and water are two different examples of this in the bent-spoon experiment.",
+      "gesture": "Hold one hand up for air and one hand lower for water.",
+      "textbookPage": "p. 100"
+    },
+    {
+      "id": "y4-u5-rainbow",
+      "word": "rainbow",
+      "tier": "tier3",
+      "kidDefinition": "A band of colours formed when sunlight is refracted by rain droplets.",
+      "bridgeMalay": "pelangi",
+      "isCognate": false,
+      "clue": "Sunlight shining through rain droplets after rain forms this in the sky.",
+      "gesture": "Sweep a wide arc overhead with both hands.",
+      "textbookPage": "p. 102"
+    },
+    {
+      "id": "y4-u5-obstruct",
+      "word": "obstruct",
+      "tier": "tier2",
+      "kidDefinition": "Block or get in the way of a beam of light.",
+      "bridgeMalay": "menghalang",
+      "isCognate": false,
+      "clue": "Shadows form only when an object does this to moving light.",
+      "gesture": "Hold a flat hand upright like a wall stopping a beam.",
+      "textbookPage": "p. 90"
+    },
+    {
+      "id": "y4-u5-reflect",
+      "word": "reflect",
+      "tier": "tier2",
+      "kidDefinition": "Bounce light back from a surface toward our eyes.",
+      "bridgeMalay": "memantulkan",
+      "isCognate": false,
+      "clue": "The Moon looks bright at night because it does this to sunlight.",
+      "gesture": "Bounce two fingers cleanly off your open palm.",
+      "textbookPage": "p. 95"
+    },
+    {
+      "id": "y4-u5-refract",
+      "word": "refract",
+      "tier": "tier2",
+      "kidDefinition": "Bend or change the direction of a light ray as it enters a new medium.",
+      "bridgeMalay": "membias",
+      "isCognate": false,
+      "clue": "Rain droplets and a bottle filled with water do this to light rays.",
+      "gesture": "Tilt your flat hand sharply as it crosses an invisible line.",
+      "textbookPage": "p. 100"
+    },
+    {
+      "id": "y4-u5-compare",
+      "word": "compare",
+      "tier": "tier2",
+      "kidDefinition": "Check similarities and differences, such as shadow clarity across materials.",
+      "bridgeMalay": "membanding",
+      "isCognate": false,
+      "clue": "Testing clear plastic, coloured plastic, and manila card lets you do this.",
+      "gesture": "Weigh two imaginary samples in your open palms.",
+      "textbookPage": "p. 90"
+    },
+    {
+      "id": "y4-u5-when",
+      "word": "when",
+      "tier": "connector",
+      "kidDefinition": "Joining word telling the exact condition that triggers a light effect.",
+      "bridgeMalay": "apabila",
+      "isCognate": false,
+      "clue": "Use this word to start explaining how shadows or rainbows form.",
+      "gesture": "Tap one palm open as if switching on a torch.",
+      "textbookPage": "p. 90"
+    },
+    {
+      "id": "y4-u5-because",
+      "word": "because",
+      "tier": "connector",
+      "kidDefinition": "Joining word that introduces the property of light explaining what we see.",
+      "bridgeMalay": "kerana",
+      "isCognate": false,
+      "clue": "Use this word before explaining why the Moon shines or why a spoon looks bent.",
+      "gesture": "Link fingers of both hands together.",
+      "textbookPage": "p. 95"
+    },
+    {
+      "id": "y4-u5-therefore",
+      "word": "therefore",
+      "tier": "connector",
+      "kidDefinition": "Joining word connecting a material property to its shadow result.",
+      "bridgeMalay": "oleh itu",
+      "isCognate": false,
+      "clue": "Use this word before stating whether a shadow is clear, less clear, or none.",
+      "gesture": "Sweep an open hand forward to show the result.",
+      "textbookPage": "p. 107"
+    }
+  ],
+  "conceptCartoons": [
+    {
+      "id": "y4-u5-cc-shadow-size",
+      "title": "How Do We Make the Shadow Bigger?",
+      "kpmStandard": "5.1.3",
+      "textbookPage": "p. 92 & p. 110 (Mind Test Q7)",
+      "stimulusPromptEn": "Look at the shadow experiment on p. 92 and the table on p. 110 (10 cm -> Large, 15 cm -> Medium, 20 cm -> Small). How can we make the shadow LARGER?",
+      "stimulusPromptBridge": "Lihat eksperimen saiz bayang-bayang di m/s 92 dan jadual di m/s 110 (10 cm -> Besar, 15 cm -> Sederhana, 20 cm -> Kecil). Bagaimanakah kita membesarkan bayang-bayang?",
+      "claims": [
+        {
+          "studentId": "studentA",
+          "studentName": "Aina",
+          "claimEn": "Move the object CLOSER to the torch (shorter distance from light source) so the shadow becomes larger.",
+          "claimBridge": "Dekatkan objek dengan lampu suluh (jarak lebih pendek daripada sumber cahaya) supaya bayang-bayang lebih besar.",
+          "diagnosticTag": "target",
+          "explanation": "Target relationship directly supported by p. 92 and the data table in Mind Test Q7 (p. 110)."
+        },
+        {
+          "studentId": "studentB",
+          "studentName": "Bala",
+          "claimEn": "Move the torch FURTHER away so the light spreads out and makes the shadow bigger.",
+          "claimBridge": "Jauhkan lampu suluh supaya cahaya tersebar luas dan bayang-bayang menjadi lebih besar.",
+          "diagnosticTag": "misconception",
+          "explanation": "Very common intuitive reversal: moving the torch further away makes the shadow SMALLER."
+        },
+        {
+          "studentId": "studentC",
+          "studentName": "Chong",
+          "claimEn": "A shadow is always the exact same size as the object no matter where you put the torch.",
+          "claimBridge": "Saiz bayang-bayang sentiasa sama tepat dengan saiz objek tidak kira di mana lampu suluh diletakkan.",
+          "diagnosticTag": "misconception",
+          "explanation": "Ignores both factors affecting shadow size (distance to light source and distance to screen)."
+        }
+      ],
+      "talkMovePromptEn": "Wait 5s, vote 1, 2, or 3 on your chest. Then check the table on p. 110 with your partner to prove who is right.",
+      "talkMovePromptBridge": "Tunggu 5 saat, undi 1, 2, atau 3 di dada. Kemudian semak jadual di m/s 110 bersama rakan untuk membuktikan siapa yang betul.",
+      "sentenceFrames": [
+        "I agree with ___ because at 10 cm the shadow is ___, while at 20 cm it is ___.",
+        "The shorter the distance between the light source and the object, the ___ the shadow."
+      ]
+    },
+    {
+      "id": "y4-u5-cc-shadow-clarity",
+      "title": "Why Did Clear Plastic Make No Shadow?",
+      "kpmStandard": "5.1.2",
+      "textbookPage": "p. 90–91",
+      "stimulusPromptEn": "Look at the butterfly shapes made of manila card, coloured plastic, and clear plastic on pp. 90–91. Why do their shadows look different?",
+      "stimulusPromptBridge": "Lihat bentuk rama-rama daripada kad manila, plastik berwarna, dan plastik jernih di m/s 90–91. Mengapa kejelasan bayang-bayangnya berbeza?",
+      "claims": [
+        {
+          "studentId": "studentA",
+          "studentName": "Aina",
+          "claimEn": "Clear plastic is transparent and lets all light pass through, so no shadow forms; manila card is opaque and forms a clear shadow.",
+          "claimBridge": "Plastik jernih ialah objek lut sinar yang membenarkan semua cahaya melaluinya (tiada bayang); kad manila legap dan membentuk bayang yang jelas.",
+          "diagnosticTag": "target",
+          "explanation": "Target distinction across transparent, translucent, and opaque materials (p. 91 & p. 107)."
+        },
+        {
+          "studentId": "studentB",
+          "studentName": "Bala",
+          "claimEn": "Clear plastic makes a shadow too, it is just invisible because plastic is white.",
+          "claimBridge": "Plastik jernih juga membentuk bayang-bayang, cuma ia tidak kelihatan kerana plastik berwarna putih.",
+          "diagnosticTag": "surface",
+          "explanation": "Confuses material colour with whether light is obstructed or allowed through."
+        },
+        {
+          "studentId": "studentC",
+          "studentName": "Chong",
+          "claimEn": "Coloured plastic is opaque because we can see its colour, so it blocks all light.",
+          "claimBridge": "Plastik berwarna ialah objek legap kerana kita nampak warnanya, jadi ia menghalang semua cahaya.",
+          "diagnosticTag": "misconception",
+          "explanation": "Confuses translucent (lets SOME light through -> less clear shadow) with opaque."
+        }
+      ],
+      "talkMovePromptEn": "Tell your partner what kind of shadow COLOURED PLASTIC makes, and which science word describes it.",
+      "talkMovePromptBridge": "Beritahu rakan apakah kejelasan bayang-bayang bagi PLASTIK BERWARNA, dan apakah istilah sainsnya.",
+      "sentenceFrames": [
+        "Coloured plastic is ___ because it allows ___ light to pass through; therefore its shadow is ___."
+      ]
+    },
+    {
+      "id": "y4-u5-cc-moon-reflection",
+      "title": "Why Does the Moon Look Bright at Night?",
+      "kpmStandard": "5.2.1",
+      "textbookPage": "p. 95",
+      "stimulusPromptEn": "Look at the Sun–Earth–Moon info box on p. 95. Why can we see the Moon shining brightly in the night sky?",
+      "stimulusPromptBridge": "Lihat kotak info Matahari–Bumi–Bulan di m/s 95. Mengapa kita dapat melihat Bulan bersinar terang pada waktu malam?",
+      "claims": [
+        {
+          "studentId": "studentA",
+          "studentName": "Aina",
+          "claimEn": "The Moon produces its own bright white light, just like the Sun.",
+          "claimBridge": "Bulan menghasilkan cahayanya sendiri yang terang, sama seperti Matahari.",
+          "diagnosticTag": "misconception",
+          "explanation": "Common astronomy/light misconception directly addressed by the p. 95 Science Info box."
+        },
+        {
+          "studentId": "studentB",
+          "studentName": "Bala",
+          "claimEn": "The Moon is not a light source; it looks bright because it reflects sunlight towards Earth.",
+          "claimBridge": "Bulan bukan sumber cahaya; ia kelihatan terang kerana ia memantulkan cahaya matahari ke arah Bumi.",
+          "diagnosticTag": "target",
+          "explanation": "Target scientific explanation from p. 95."
+        },
+        {
+          "studentId": "studentC",
+          "studentName": "Chong",
+          "claimEn": "The Moon refracts starlight through space water to glow.",
+          "claimBridge": "Bulan membiaskan cahaya bintang melalui air di angkasa untuk bersinar.",
+          "diagnosticTag": "surface",
+          "explanation": "Confuses reflection with refraction."
+        }
+      ],
+      "talkMovePromptEn": "Vote 1, 2, or 3 on your chest. Then use 'reflect' to explain how the Moon is like the metal spoon in the activity on p. 95.",
+      "talkMovePromptBridge": "Undi 1, 2, atau 3 di dada. Kemudian guna perkataan 'memantulkan / reflect' untuk kaitkan Bulan dengan sudu logam di m/s 95.",
+      "sentenceFrames": [
+        "I agree with ___ because the Moon does not make light; it ___ sunlight towards ___."
+      ]
+    },
+    {
+      "id": "y4-u5-cc-bent-spoon",
+      "title": "Why Does the Spoon Look Bent in Water?",
+      "kpmStandard": "5.3.1",
+      "textbookPage": "p. 100",
+      "stimulusPromptEn": "Look at Siva's drink at Pak Abu's stall on p. 100. The metal spoon inside the glass of water looks broken or bent at the surface!",
+      "stimulusPromptBridge": "Lihat minuman Siva di gerai Pak Abu pada m/s 100. Sudu logam di dalam gelas air kelihatan bengkok di permukaan air!",
+      "claims": [
+        {
+          "studentId": "studentA",
+          "studentName": "Aina",
+          "claimEn": "The water actually pushed and bent the metal spoon softer.",
+          "claimBridge": "Air sebenarnya menolak dan membengkokkan sudu logam itu.",
+          "diagnosticTag": "misconception",
+          "explanation": "Naive physical misconception: taking the optical illusion literally."
+        },
+        {
+          "studentId": "studentB",
+          "studentName": "Bala",
+          "claimEn": "Light from the spoon is reflected off the bottom of the glass, making it look bent.",
+          "claimBridge": "Cahaya daripada sudu dipantulkan dari dasar gelas menyebabkan ia kelihatan bengkok.",
+          "diagnosticTag": "misconception",
+          "explanation": "Confuses reflection (bouncing) with refraction (bending across two mediums)."
+        },
+        {
+          "studentId": "studentC",
+          "studentName": "Chong",
+          "claimEn": "Light from the spoon is refracted when it travels through two different mediums (water to air), so the spoon appears bent.",
+          "claimBridge": "Cahaya daripada sudu dibiaskan apabila bergerak melalui dua medium berbeza (air ke udara), jadi sudu kelihatan bengkok.",
+          "diagnosticTag": "target",
+          "explanation": "Target refraction explanation directly from p. 100 and Mind Reflection item 9 (p. 108)."
+        }
+      ],
+      "talkMovePromptEn": "Turn to your partner: what are the TWO mediums in Siva's glass, and which property of light happens?",
+      "talkMovePromptBridge": "Bincang dengan rakan: apakah DUA medium dalam gelas Siva, dan sifat cahaya apakah yang berlaku?",
+      "sentenceFrames": [
+        "The spoon appears bent because light is ___ when it travels from ___ to ___."
+      ]
+    }
+  ],
+  "oddOneOutSets": [
+    {
+      "id": "y4-u5-ooo-object-clarity",
+      "title": "Materials & Light",
+      "kpmStandard": "5.1.2",
+      "textbookPage": "p. 90–91",
+      "items": [
+        { "word": "Clear plastic", "bridgeMalay": "Plastik jernih" },
+        { "word": "Coloured plastic", "bridgeMalay": "Plastik berwarna" },
+        { "word": "Manila card", "bridgeMalay": "Kad manila" },
+        { "word": "Torch", "bridgeMalay": "Lampu suluh" }
+      ],
+      "promptEn": "Which one is the Odd One Out? Explain using 'transparent', 'translucent', 'opaque', or 'light source'.",
+      "promptBridge": "Mana satu yang ganjil? Terangkan guna 'lut sinar', 'lut cahaya', 'legap', atau 'sumber cahaya'.",
+      "possibleReasons": [
+        {
+          "chosenWord": "Torch",
+          "reason": "A torch is the SOURCE OF LIGHT; clear plastic, coloured plastic, and manila card are objects placed in front of light."
+        },
+        {
+          "chosenWord": "Manila card",
+          "reason": "Manila card is the only OPAQUE object that blocks all light and forms a clear shadow."
+        },
+        {
+          "chosenWord": "Clear plastic",
+          "reason": "Clear plastic is the only TRANSPARENT object that forms NO shadow."
+        }
+      ],
+      "talkMovePrompt": "Who chose a different odd one out and can connect it to shadow clarity?"
+    },
+    {
+      "id": "y4-u5-ooo-light-devices",
+      "title": "Everyday Light Devices",
+      "kpmStandard": "5.2.2 / 5.3.1",
+      "textbookPage": "p. 96–97 & p. 104–105",
+      "items": [
+        { "word": "Periscope", "bridgeMalay": "Periskop" },
+        { "word": "Dental mirror", "bridgeMalay": "Cermin pergigian" },
+        { "word": "Convex mirror", "bridgeMalay": "Cermin cembung" },
+        { "word": "Hand lens", "bridgeMalay": "Kanta pembesar" }
+      ],
+      "promptEn": "Which device is the Odd One Out? Think about reflection vs refraction (p. 104).",
+      "promptBridge": "Alat manakah yang ganjil? Fikirkan pantulan berbanding pembiasan (m/s 104).",
+      "possibleReasons": [
+        {
+          "chosenWord": "Hand lens",
+          "reason": "A hand lens applies REFRACTION of light to magnify objects; periscope, dental mirror, and convex mirror apply REFLECTION."
+        },
+        {
+          "chosenWord": "Periscope",
+          "reason": "A periscope uses TWO mirrors together inside a tube, while the dental and convex mirrors use a single mirror."
+        }
+      ],
+      "talkMovePrompt": "What would happen to a hand lens if light could NOT be refracted (p. 104)?"
+    },
+    {
+      "id": "y4-u5-ooo-properties-light",
+      "title": "Light Phenomena Around Us",
+      "kpmStandard": "5.1–5.3",
+      "textbookPage": "p. 88, p. 94 & p. 102",
+      "items": [
+        { "word": "Shadow", "bridgeMalay": "Bayang-bayang" },
+        { "word": "Rainbow", "bridgeMalay": "Pelangi" },
+        { "word": "Mirror image", "bridgeMalay": "Imej dalam cermin" },
+        { "word": "Bent spoon in water", "bridgeMalay": "Sudu kelihatan bengkok" }
+      ],
+      "promptEn": "Which light phenomenon is the Odd One Out? Explain which property of light causes it.",
+      "promptBridge": "Fenomena cahaya manakah yang ganjil? Terangkan sifat cahaya yang menyebabkannya.",
+      "possibleReasons": [
+        {
+          "chosenWord": "Shadow",
+          "reason": "A shadow happens because light travels in a STRAIGHT LINE and is blocked, whereas the others involve bouncing or bending light."
+        },
+        {
+          "chosenWord": "Mirror image",
+          "reason": "A mirror image is caused by REFLECTION, whereas both a rainbow and a bent spoon are caused by REFRACTION."
+        }
+      ],
+      "talkMovePrompt": "Can anyone name all THREE properties of light from Mind Reflection p. 107?"
+    }
+  ]
+}
