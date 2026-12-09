@@ -15,10 +15,8 @@ import {
 const LINKS = {
   uploadForm:
     'https://docs.google.com/forms/d/e/1FAIpQLScDewSIKUwB-uLWW2Y168hk-riFbk0w2-eJULvMTMyKKV4G0A/viewform?usp=sharing&ouid=113312012650990484132',
-  sciencePromptCopy:
-    'https://docs.google.com/document/d/1nx6lIxDAUKF9z-_MdnlgIOVTxOz2eR5qcg8uA3i6QxQ/copy',
-  englishPromptCopy:
-    'https://docs.google.com/document/d/1v6zxagyulcpU5NYHGKbCdTXtOiCVfpNpMCaVh-5JU2Y/copy',
+  promptBuilderCopy:
+    'https://docs.google.com/spreadsheets/d/1PVM7CdaJPztaQWOv_OQmoJ8UvlfI4qxghFKvS88RlFk/copy',
   scienceFolder:
     'https://drive.google.com/drive/folders/1rhYpQ3MvqPkokTeDelMiWeam5c7YdMx8fW6Ml9qGvikSxYnnNdU5OZ0xVhRVfc_AATQM0gwi',
   englishFolder:
@@ -156,18 +154,18 @@ export default function CommunityHub() {
               <h2 className="font-display text-sm font-bold text-ink">
                 Science Teacher: Concept Cartoon
               </h2>
-              <p className="text-xs text-ink-muted">1-page A4 Gemini Prompt Card + Shared Folder</p>
+              <p className="text-xs text-ink-muted">Live Google Sheet Prompt Builder + Shared Folder</p>
             </div>
           </div>
           <div className="mt-3 flex flex-wrap gap-2">
             <a
-              href={LINKS.sciencePromptCopy}
+              href={LINKS.promptBuilderCopy}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-xl border border-[#0F5C6E]/30 bg-[#E6F4F7] px-3 py-1.5 font-display text-xs font-bold text-[#0F5C6E] transition hover:bg-[#d5ecf2]"
             >
               <FileText className="h-3.5 w-3.5" aria-hidden />
-              Make a Copy of Prompt Card
+              Open Prompt Builder Sheet
               <ExternalLink className="h-3 w-3" aria-hidden />
             </a>
             <a
@@ -200,13 +198,13 @@ export default function CommunityHub() {
           </div>
           <div className="mt-3 flex flex-wrap gap-2">
             <a
-              href={LINKS.englishPromptCopy}
+              href={LINKS.promptBuilderCopy}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-xl border border-[#1E3A8A]/30 bg-[#EEF2FF] px-3 py-1.5 font-display text-xs font-bold text-[#1E3A8A] transition hover:bg-[#e0e7ff]"
             >
               <FileText className="h-3.5 w-3.5" aria-hidden />
-              Make a Copy of Prompt Card
+              Open Prompt Builder Sheet
               <ExternalLink className="h-3 w-3" aria-hidden />
             </a>
             <a
