@@ -2289,6 +2289,173 @@ app.post('/api/concept-cartoon', apiRateLimit, express.json({ limit: '1mb' }), a
   }
 });
 
+// ============================================
+// TEACHER CO-CREATION HUB (Google Sheet CSV feed)
+// Reads the public Viewer-only response sheet, caches briefly in memory, and strips
+// email addresses before returning teacher-created Science Cartoons & English Bridges.
+// ============================================
+const COMMUNITY_SHEET_ID =
+  process.env.COMMUNITY_SHEET_ID || '1HEV5VXEbiZ4KwKrjPqUq_fwvk9DdIWw9FqJkJ4X5gtQ';
+const COMMUNITY_SHEET_GID = process.env.COMMUNITY_SHEET_GID || '1535513607';
+const COMMUNITY_CACHE_TTL_MS = 2 * 60 * 1000;
+let communityCache = { fetchedAt: 0, items: [] };
+
+function parseCsvRows(csvText) {
+  const rows = [];
+  let row = [];
+  let field = '';
+  let inQuotes = false;
+  for (let i = 0; i < csvText.length; i++) {
+    const ch = csvText[i];
+    if (inQuotes) {
+      if (ch === '"' && csvText[i + 1] === '"') {
+        field += '"';
+        i++;
+      } else if (ch === '"') {
+        inQuotes = false;
+      } else {
+        field += ch;
+      }
+    } else if (ch === '"') {
+      inQuotes = true;
+    } else if (ch === ',') {
+      row.push(field);
+      field = '';
+    } else if (ch === '\r' || ch === '\n') {
+      if (ch === '\r' && csvText[i + 1] === '\n') i++;
+      row.push(field);
+      rows.push(row);
+      row = [];
+      field = '';
+    } else {
+      field += ch;
+    }
+  }
+  if (field.length > 0 || row.length > 0) {
+    row.push(field);
+    rows.push(row);
+  }
+  return rows;
+}
+
+function extractDriveLinks(raw) {
+  return String(raw || '')
+    .split(/[\s,]+/)
+    .map((s) => s.trim())
+    .filter((s) => /^https?:\/\//i.test(s))
+    .map((url) => {
+      const idMatch =
+        url.match(/[?&]id=([a-zA-Z0-9_-]+)/) || url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+      const fileId = idMatch ? idMatch[1] : '';
+      return {
+        url,
+        fileId,
+        previewUrl: fileId ? `https://drive.google.com/file/d/${fileId}/preview` : url,
+        thumbnailUrl: fileId ? `https://drive.google.com/thumbnail?id=${fileId}&sz=w800` : '',
+      };
+    });
+}
+
+function mapCommunityCsv(csvText) {
+  const rows = parseCsvRows(csvText);
+  if (rows.length < 2) return [];
+  const headers = rows[0].map((h) => normalizeText(h).toLowerCase());
+  const findCol = (predicates) =>
+    headers.findIndex((h) => predicates.some((p) => h.includes(p)));
+
+  const idxTimestamp = findCol(['timestamp']);
+  const idxTeacher = findCol(['teacher name']);
+  const idxSchool = findCol(['school name']);
+  const idxUnit = findCol(['kpm year 4 science unit', 'kpm unit']);
+  const idxStandard = findCol(['kpm learning standard', 'learning standard']);
+  const idxPages = findCol(['textbook page']);
+  const idxRole = findCol(['which resource']);
+  const idxSciUpload = findCol(['01 - science', 'science concept cartoon', 'upload science']);
+  const idxDiag = findCol(['diagnostic guide']);
+  const idxQuickFire = findCol(['5 words from quick-fire', 'quick-fire 5']);
+  const idxConnector = findCol(['target connector']);
+  const idxEngUpload = findCol(['english:', 'upload english', 'english bridge']);
+
+  const items = [];
+  for (let i = 1; i < rows.length; i++) {
+    const r = rows[i];
+    if (!r || r.every((cell) => !normalizeText(cell))) continue;
+    const get = (idx) => (idx >= 0 && idx < r.length ? String(r[idx] || '').trim() : '');
+
+    const roleRaw = get(idxRole);
+    const scienceFiles = extractDriveLinks(get(idxSciUpload));
+    const englishFiles = extractDriveLinks(get(idxEngUpload));
+    const track =
+      /english/i.test(roleRaw) || (englishFiles.length > 0 && scienceFiles.length === 0)
+        ? 'english'
+        : 'science';
+
+    const quickFireWords = get(idxQuickFire)
+      .split(/[,;\n]+/)
+      .map((w) => normalizeText(w))
+      .filter(Boolean)
+      .slice(0, 8);
+
+    items.push({
+      id: `row-${i}`,
+      timestamp: get(idxTimestamp),
+      teacherName: normalizeText(get(idxTeacher)),
+      schoolName: normalizeText(get(idxSchool)),
+      unit: normalizeText(get(idxUnit)),
+      standardAndTopic: normalizeText(get(idxStandard)),
+      pageNumbers: normalizeText(get(idxPages)),
+      track,
+      scienceFiles,
+      diagnosticGuide: get(idxDiag),
+      quickFireWords,
+      targetConnector: normalizeText(get(idxConnector)),
+      englishFiles,
+    });
+  }
+  return items.reverse(); // Newest submissions first
+}
+
+app.get('/api/community-resources', async (req, res) => {
+  try {
+    const forceRefresh = req.query.refresh === '1';
+    const now = Date.now();
+    if (!forceRefresh && communityCache.fetchedAt > 0 && now - communityCache.fetchedAt < COMMUNITY_CACHE_TTL_MS) {
+      res.json({
+        items: communityCache.items,
+        cached: true,
+        fetchedAt: new Date(communityCache.fetchedAt).toISOString(),
+      });
+      return;
+    }
+
+    const csvUrl = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(
+      COMMUNITY_SHEET_ID,
+    )}/export?format=csv&gid=${encodeURIComponent(COMMUNITY_SHEET_GID)}`;
+    const response = await fetch(csvUrl, { redirect: 'follow' });
+    if (!response.ok) {
+      throw new Error(`Google Sheet responded with HTTP ${response.status}`);
+    }
+    const contentType = response.headers.get('content-type') || '';
+    const text = await response.text();
+    if (!contentType.includes('text/csv') && text.trim().startsWith('<!DOCTYPE html')) {
+      throw new Error('The linked Google Sheet is not set to "Anyone with the link → Viewer".');
+    }
+
+    const items = mapCommunityCsv(text);
+    communityCache = { fetchedAt: now, items };
+    res.json({
+      items,
+      cached: false,
+      fetchedAt: new Date(now).toISOString(),
+    });
+  } catch (error) {
+    res.status(502).json({
+      error: error instanceof Error ? error.message : 'Unable to load community resources.',
+      items: communityCache.items,
+    });
+  }
+});
+
 // Unknown API route, any method: JSON 404. The dev-time file-write routes (/api/check-image,
 // /api/save-image) were removed for allowing unauthenticated writes; they can never be reached.
 app.use('/api', (req, res) => {

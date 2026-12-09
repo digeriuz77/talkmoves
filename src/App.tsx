@@ -12,6 +12,7 @@ import {
   ChevronDown,
   Dices,
   FileSearch,
+  FolderHeart,
   Gamepad2,
   Layers,
   MessageSquareText,
@@ -27,6 +28,7 @@ import TalkMoveBuilder from './components/TalkMoveBuilder';
 import LiveCoach from './components/LiveCoach';
 import Primer from './components/Primer';
 import ConceptCartoonStudio from './components/ConceptCartoonStudio';
+import CommunityHub from './components/CommunityHub';
 import Landing from './components/Landing';
 import AppTour from './components/AppTour';
 import { DEFAULT_ASSETS } from './components/AssetLoader';
@@ -133,6 +135,8 @@ export default function App() {
             <Primer onOpenStudio={() => navigate({ name: 'cartoon' })} />
           ) : route.name === 'cartoon' ? (
             <ConceptCartoonStudio />
+          ) : route.name === 'community' ? (
+            <CommunityHub />
           ) : route.name === 'plan' || route.name === 'lesson' ? (
             <TalkMoveBuilder
               subMode={route.name}
@@ -220,6 +224,15 @@ function HomeHub({
       iconWrap: 'bg-terracotta-bg text-terracotta border-terracotta/35',
       badge: `${completedCount}/${gameCatalog.length}`,
       target: { name: 'play' },
+    },
+    {
+      id: 'community',
+      title: 'Teacher Co-Creation Hub',
+      body: 'Shared Sarawak Science Cartoons, English Bridges & Workshop Upload',
+      icon: FolderHeart,
+      iconWrap: 'bg-[#E6F4F7] text-[#0F5C6E] border-[#0F5C6E]/30',
+      badge: 'Workshop',
+      target: { name: 'community' },
     },
   ];
 

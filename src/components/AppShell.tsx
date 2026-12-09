@@ -20,8 +20,8 @@ type PrimaryTab = 'home' | 'live' | 'primer' | 'plan' | 'play';
 
 function getActiveTab(route: AppRoute): PrimaryTab {
   if (route.name === 'live') return 'live';
-  // The Cartoon Studio belongs to the "Vocab & Cartoons" family.
-  if (route.name === 'primer' || route.name === 'cartoon') return 'primer';
+  // The Cartoon Studio and Teacher Co-Creation Hub belong to the "Vocab & Cartoons" family.
+  if (route.name === 'primer' || route.name === 'cartoon' || route.name === 'community') return 'primer';
   if (route.name === 'plan' || route.name === 'lesson') return 'plan';
   if (route.name === 'play' || route.name === 'game') return 'play';
   return 'home';

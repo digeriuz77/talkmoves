@@ -9,13 +9,14 @@ export type AppRoute =
   | { name: 'live' }
   | { name: 'primer' }
   | { name: 'cartoon' }
+  | { name: 'community' }
   | { name: 'plan' }
   | { name: 'lesson' };
 
 const VISITED_KEY = 'dialogic-has-visited-v1';
 const LAST_TAB_KEY = 'dialogic-last-tab-v1';
 
-type TopLevelTab = 'home' | 'play' | 'live' | 'primer' | 'cartoon' | 'plan' | 'lesson';
+type TopLevelTab = 'home' | 'play' | 'live' | 'primer' | 'cartoon' | 'community' | 'plan' | 'lesson';
 
 function isTopLevelTab(value: string | null): value is TopLevelTab {
   return (
@@ -24,6 +25,7 @@ function isTopLevelTab(value: string | null): value is TopLevelTab {
     value === 'live' ||
     value === 'primer' ||
     value === 'cartoon' ||
+    value === 'community' ||
     value === 'plan' ||
     value === 'lesson'
   );
@@ -63,6 +65,8 @@ export function routeToHash(route: AppRoute): string {
       return '#/primer';
     case 'cartoon':
       return '#/cartoon';
+    case 'community':
+      return '#/community';
     case 'plan':
       return '#/plan';
     case 'lesson':
@@ -81,6 +85,7 @@ export function parseHash(hash: string, hasVisited: boolean): AppRoute {
   if (segment === 'live') return { name: 'live' };
   if (segment === 'primer') return { name: 'primer' };
   if (segment === 'cartoon') return { name: 'cartoon' };
+  if (segment === 'community') return { name: 'community' };
   if (segment === 'plan') return { name: 'plan' };
   if (segment === 'lesson') return { name: 'lesson' };
   if (segment === 'play') {
