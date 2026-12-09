@@ -131,3 +131,85 @@ export function selectSpacedRetrievalWords<T extends CurriculumWord>(
 
   return { words: picked, fromTaughtCount: taughtWords.length };
 }
+
+// ============================================
+// FACT OR FIB RETRIEVAL ROUND (Quick-Fire 5)
+// ============================================
+
+/**
+ * A CurriculumWord tagged with the id of its owning unit, as injected by the Vocab hub
+ * when it flattens curriculumUnits into a single retrieval pool. The tag lets Fact or
+ * Fib distractors stay inside the same KPM unit when possible.
+ */
+export type UnitTaggedCurriculumWord = CurriculumWord & { unitId: string };
+
+/** One Fact or Fib card: a target word paired with its own definition (fact) or a borrowed one (fib). */
+export interface FactOrFibCard {
+  targetWord: UnitTaggedCurriculumWord;
+  shownDefinition: string;
+  isFact: boolean;
+  /** If isFact === false, holds the word that actually owns shownDefinition. */
+  actualOwnerWord?: UnitTaggedCurriculumWord;
+}
+
+/**
+ * Generates a 5-card Fact or Fib round from the Quick-Fire 5 words.
+ * Guarantees at least 2 Facts and 2 Fibs per round so pupils cannot guess patterns.
+ * Distractors (isFact === false) prefer a word from the SAME unit AND tier, then the
+ * same unit, then any other curriculum word, so borrowed definitions stay plausible.
+ */
+export function buildFactOrFibRound(
+  pickedWords: UnitTaggedCurriculumWord[],
+  allCurriculumWords: UnitTaggedCurriculumWord[],
+  random: () => number = Math.random,
+): FactOrFibCard[] {
+  if (pickedWords.length === 0) return [];
+
+  // Create a balanced boolean mask (e.g., 3 Facts & 2 Fibs, or 2 Facts & 3 Fibs) and shuffle it
+  const factCount = random() < 0.5 ? 3 : 2;
+  const flags = pickedWords.map((_, idx) => idx < factCount);
+  for (let i = flags.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [flags[i], flags[j]] = [flags[j], flags[i]];
+  }
+
+  return pickedWords.map((word, index) => {
+    const isFact = flags[index];
+
+    if (isFact) {
+      return {
+        targetWord: word,
+        shownDefinition: word.kidDefinition,
+        isFact: true,
+      };
+    }
+
+    // Prefer distractors from the SAME unit & SAME tier first, then same unit, then global
+    const sameUnitAndTier = allCurriculumWords.filter(
+      (w) => w.id !== word.id && w.unitId === word.unitId && w.tier === word.tier,
+    );
+    const sameUnit = allCurriculumWords.filter((w) => w.id !== word.id && w.unitId === word.unitId);
+    const fallbackPool = allCurriculumWords.filter((w) => w.id !== word.id);
+
+    const pool =
+      sameUnitAndTier.length > 0 ? sameUnitAndTier : sameUnit.length > 0 ? sameUnit : fallbackPool;
+
+    // If somehow there is only 1 word in the entire dataset, fall back cleanly to Fact
+    if (pool.length === 0) {
+      return {
+        targetWord: word,
+        shownDefinition: word.kidDefinition,
+        isFact: true,
+      };
+    }
+
+    const distractor = pool[Math.floor(random() * pool.length)];
+
+    return {
+      targetWord: word,
+      shownDefinition: distractor.kidDefinition,
+      isFact: false,
+      actualOwnerWord: distractor,
+    };
+  });
+}

@@ -571,6 +571,17 @@ const en: Record<string, string> = {
   'vocab.tagTarget': 'Target science',
   'vocab.tagMisconception': 'Misconception',
   'vocab.possibleReasons': 'Possible science reasons & talk move',
+  'vocab.quickFireMode.aria': 'Quick-Fire 5 mode',
+  'vocab.quickFireMode.flashcards': 'Flashcards',
+  'vocab.quickFireMode.factOrFib': 'Fact or Fib',
+  'vocab.factOrFib.title': 'Fact or Fib',
+  'vocab.factOrFib.vote':
+    '👍 FACT or 👎 FIB? Show your vote, then tell your partner why (Iban / BM / English).',
+  'vocab.factOrFib.reveal': 'Reveal Answer',
+  'vocab.factOrFib.revealAll': 'Reveal All',
+  'vocab.factOrFib.fact': '✅ FACT',
+  'vocab.factOrFib.fib': '❌ FIB — That describes {word}!',
+  'vocab.factOrFib.trueDefinition': 'true meaning',
 
   // Ready-made Concept Cartoon Studio
   'studio.title': 'Concept Cartoon Studio',
@@ -1193,6 +1204,17 @@ const ms: Record<string, string> = {
   'vocab.tagTarget': 'Sains sasaran',
   'vocab.tagMisconception': 'Salah faham',
   'vocab.possibleReasons': 'Alasan sains yang mungkin & langkah bincang',
+  'vocab.quickFireMode.aria': 'Mod Pantas 5',
+  'vocab.quickFireMode.flashcards': 'Kad Imbas',
+  'vocab.quickFireMode.factOrFib': 'Fakta atau Fib',
+  'vocab.factOrFib.title': 'Fakta atau Fib',
+  'vocab.factOrFib.vote':
+    '👍 FAKTA atau 👎 FIB? Tunjuk undi kamu, kemudian beritahu rakan mengapa (Iban / BM / English).',
+  'vocab.factOrFib.reveal': 'Tunjuk Jawapan',
+  'vocab.factOrFib.revealAll': 'Tunjuk Semua',
+  'vocab.factOrFib.fact': '✅ FAKTA',
+  'vocab.factOrFib.fib': '❌ FIB — Itu menerangkan {word}!',
+  'vocab.factOrFib.trueDefinition': 'maksud sebenar',
 
   // Studio Kartun Konsep tersedia
   'studio.title': 'Studio Kartun Konsep',

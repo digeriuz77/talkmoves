@@ -1,5 +1,5 @@
 // Assisted-by: Antigravity:gemini-4-neon (2026-11-23)
-import { Fragment, FormEvent, useMemo, useState } from 'react';
+import { Fragment, FormEvent, useEffect, useMemo, useState } from 'react';
 import { motion } from 'motion/react';
 import {
   ArrowRight,
@@ -26,11 +26,14 @@ import {
   type VocabTier,
 } from '../data/curriculum';
 import {
+  buildFactOrFibRound,
   loadVocabReviewMap,
   markWordsTaught,
   recordWordsReviewed,
   saveVocabReviewMap,
   selectSpacedRetrievalWords,
+  type FactOrFibCard,
+  type UnitTaggedCurriculumWord,
   type VocabReviewMap,
 } from '../lib/vocab-retrieval';
 import {
@@ -54,6 +57,8 @@ type PrimerGameId = 'bingo' | 'flyswatter' | 'hotseat';
 type SourceMode = 'textbook' | 'custom';
 type TextbookTab = 'games' | 'cards' | 'oddOneOut' | 'cartoons';
 type TierFilter = 'all' | VocabTier;
+/** Retrieval mode shown in the Cards tab while a Quick-Fire 5 round is active. */
+type QuickFireMode = 'flashcards' | 'factOrFib';
 
 type PrimerResult = {
   games: Array<{
@@ -190,7 +195,8 @@ export default function Primer({ onOpenStudio }: PrimerProps = {}) {
 
   // Local-first spaced retrieval state (zero database)
   const [reviewMap, setReviewMap] = useState<VocabReviewMap>(() => loadVocabReviewMap());
-  const [quickFireWords, setQuickFireWords] = useState<CurriculumWord[] | null>(null);
+  const [quickFireWords, setQuickFireWords] = useState<UnitTaggedCurriculumWord[] | null>(null);
+  const [quickFireMode, setQuickFireMode] = useState<QuickFireMode>('flashcards');
   const [taughtFlash, setTaughtFlash] = useState(false);
 
   // Fullscreen modals
@@ -225,6 +231,12 @@ export default function Primer({ onOpenStudio }: PrimerProps = {}) {
     [activeUnit, selectedLessonId],
   );
 
+  // Every curriculum word tagged with its owning unit (powers Fact or Fib distractor matching).
+  const allUnitWords = useMemo<UnitTaggedCurriculumWord[]>(
+    () => curriculumUnits.flatMap((unit) => unit.words.map((word) => ({ ...word, unitId: unit.id }))),
+    [],
+  );
+
   // Filtered words from active KPM unit/lesson/tier (or Quick-Fire retrieval subset)
   const visibleCurriculumWords = useMemo(() => {
     if (!activeUnit) return [];
@@ -240,9 +252,24 @@ export default function Primer({ onOpenStudio }: PrimerProps = {}) {
   }, [activeUnit, activeLesson, tierFilter]);
 
   const activeTextbookCards: WordCard[] = useMemo(() => {
-    const source = quickFireWords ?? visibleCurriculumWords;
+    const source: CurriculumWord[] = quickFireWords ?? visibleCurriculumWords;
     return source.map(curriculumWordToCard);
   }, [quickFireWords, visibleCurriculumWords]);
+
+  // Fact or Fib round for the active Quick-Fire 5 words (stable until the next round is drawn).
+  const factOrFibCards = useMemo<FactOrFibCard[]>(() => {
+    if (!quickFireWords) return [];
+    return buildFactOrFibRound(quickFireWords, allUnitWords);
+  }, [quickFireWords, allUnitWords]);
+
+  // Gesture cue of the first word in the active lesson (or unit) for the Teach the Cat strip.
+  const sampleGesture = useMemo(() => {
+    if (!activeUnit) return undefined;
+    const lessonWords = activeLesson
+      ? activeUnit.words.filter((word) => activeLesson.wordIds.includes(word.id))
+      : activeUnit.words;
+    return lessonWords.find((word) => word.gesture)?.gesture;
+  }, [activeUnit, activeLesson]);
 
   const activeCartoons = useMemo(() => {
     if (!activeUnit) return [];
@@ -307,8 +334,7 @@ export default function Primer({ onOpenStudio }: PrimerProps = {}) {
 
   const handleQuickFire = () => {
     if (!activeUnit) return;
-    const allWords = curriculumUnits.flatMap((u) => u.words);
-    const { words } = selectSpacedRetrievalWords(allWords, reviewMap, 5);
+    const { words } = selectSpacedRetrievalWords(allUnitWords, reviewMap, 5);
     const next = recordWordsReviewed(reviewMap, words.map((w) => w.id));
     setReviewMap(next);
     saveVocabReviewMap(next);
@@ -522,12 +548,46 @@ export default function Primer({ onOpenStudio }: PrimerProps = {}) {
             </div>
 
             {quickFireWords ? (
-              <div className="flex items-center justify-between gap-2 rounded-xl border-2 border-amber/40 bg-amber-bg/70 px-3 py-2 text-xs font-bold text-[#7c4902]">
-                <span>{t('vocab.quickFireActive')}</span>
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border-2 border-amber/40 bg-amber-bg/70 px-3 py-2 text-xs font-bold text-[#7c4902]">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span>{t('vocab.quickFireActive')}</span>
+                  <div
+                    role="tablist"
+                    aria-label={t('vocab.quickFireMode.aria')}
+                    className="inline-flex overflow-hidden rounded-full border-2 border-ink/12 bg-white/80 p-0.5"
+                  >
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={quickFireMode === 'flashcards'}
+                      onClick={() => setQuickFireMode('flashcards')}
+                      className={`min-h-[30px] rounded-full px-2.5 font-display text-[11px] font-bold transition touch-target ${
+                        quickFireMode === 'flashcards'
+                          ? 'bg-white text-[#7c4902] shadow-sm'
+                          : 'text-ink-muted hover:text-ink'
+                      }`}
+                    >
+                      {t('vocab.quickFireMode.flashcards')}
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={quickFireMode === 'factOrFib'}
+                      onClick={() => setQuickFireMode('factOrFib')}
+                      className={`min-h-[30px] rounded-full px-2.5 font-display text-[11px] font-bold transition touch-target ${
+                        quickFireMode === 'factOrFib'
+                          ? 'bg-white text-[#7c4902] shadow-sm'
+                          : 'text-ink-muted hover:text-ink'
+                      }`}
+                    >
+                      {t('vocab.quickFireMode.factOrFib')}
+                    </button>
+                  </div>
+                </div>
                 <button
                   type="button"
                   onClick={() => setQuickFireWords(null)}
-                  className="underline"
+                  className="underline touch-target"
                 >
                   {t('primer.close')}
                 </button>
@@ -576,15 +636,22 @@ export default function Primer({ onOpenStudio }: PrimerProps = {}) {
           {/* TAB 2: Word Cards + S3 3-Rung Sentence Ladder */}
           {textbookTab === 'cards' ? (
             <div className="space-y-3.5">
-              <WordCardsPanel
-                cards={activeTextbookCards}
-                cardView={cardView}
-                setCardView={setCardView}
-                leadFace={leadFace}
-                setLeadFace={setLeadFace}
-              />
+              {quickFireWords && quickFireMode === 'factOrFib' ? (
+                <FactOrFibPanel cards={factOrFibCards} showL1={showL1} />
+              ) : (
+                <WordCardsPanel
+                  cards={activeTextbookCards}
+                  cardView={cardView}
+                  setCardView={setCardView}
+                  leadFace={leadFace}
+                  setLeadFace={setLeadFace}
+                />
+              )}
               {activeLadders.length > 0 ? (
-                <SentenceLadderPanel ladders={activeLadders} showL1={showL1} />
+                <>
+                  <TeachTheCatStrip sampleGesture={sampleGesture} />
+                  <SentenceLadderPanel ladders={activeLadders} showL1={showL1} />
+                </>
               ) : null}
             </div>
           ) : null}
@@ -1158,6 +1225,198 @@ function SentenceLadderPanel({
           );
         })}
       </div>
+    </section>
+  );
+}
+
+/**
+ * Quick-Fire 5 "Fact or Fib" retrieval mode: each card pairs a target word with a
+ * definition that is either the word's own (FACT) or borrowed from another word (FIB).
+ * Pupils vote first, then the teacher reveals the verdict and the true meaning.
+ */
+function FactOrFibPanel({ cards, showL1 }: { cards: FactOrFibCard[]; showL1: boolean }) {
+  const { t } = useLang();
+  const [revealed, setRevealed] = useState<Record<number, boolean>>({});
+
+  // A new Quick-Fire round arrives as a new cards array — clear every reveal.
+  useEffect(() => {
+    setRevealed({});
+  }, [cards]);
+
+  if (cards.length === 0) return null;
+
+  const revealCard = (index: number) => setRevealed((prev) => ({ ...prev, [index]: true }));
+  const revealAll = () => {
+    const next: Record<number, boolean> = {};
+    cards.forEach((_, index) => {
+      next[index] = true;
+    });
+    setRevealed(next);
+  };
+
+  return (
+    <section className="card-warm space-y-3 p-4 sm:p-5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="font-display text-sm font-bold uppercase tracking-wide text-terracotta">
+          {t('vocab.factOrFib.title')}
+        </h2>
+        <button
+          type="button"
+          onClick={revealAll}
+          className="inline-flex items-center gap-1.5 rounded-xl border-2 border-ink/15 bg-white px-3 py-1.5 font-display text-xs font-bold text-ink transition hover:border-ink/30 touch-target"
+        >
+          <Eye className="h-3.5 w-3.5" aria-hidden />
+          {t('vocab.factOrFib.revealAll')}
+        </button>
+      </div>
+
+      <div className="space-y-3">
+        {cards.map((card, index) => {
+          const isRevealed = Boolean(revealed[index]);
+          const bridge = card.targetWord.bridgeIban
+            ? `${card.targetWord.bridgeMalay} / ${card.targetWord.bridgeIban}`
+            : card.targetWord.bridgeMalay;
+          return (
+            <article
+              key={`${card.targetWord.id}-${index}`}
+              className="rounded-2xl border-2 border-ink/12 bg-white p-3.5 sm:p-4"
+            >
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink font-display text-xs font-bold text-white">
+                  {index + 1}
+                </span>
+                <span className="font-display text-lg font-bold text-ink">{card.targetWord.word}</span>
+                {showL1 && bridge ? <span className="pill-amber">{bridge}</span> : null}
+              </div>
+
+              <div className="mt-2 rounded-2xl border-2 border-ink/12 bg-parchment-light px-3.5 py-3">
+                <p className="text-sm font-bold leading-snug text-ink sm:text-base">
+                  “{card.shownDefinition}”
+                </p>
+              </div>
+
+              <p className="mt-2 text-xs font-bold text-[#1f6b4a]">{t('vocab.factOrFib.vote')}</p>
+
+              {isRevealed ? (
+                <div
+                  className={`mt-2 space-y-1 rounded-2xl border-2 px-3.5 py-2.5 ${
+                    card.isFact ? 'border-sage/40 bg-sage-bg/50' : 'border-amber/35 bg-amber-bg/45'
+                  }`}
+                >
+                  <p
+                    className={`font-display text-sm font-bold ${
+                      card.isFact ? 'text-[#1f6b4a]' : 'text-[#9e5f06]'
+                    }`}
+                  >
+                    {card.isFact
+                      ? t('vocab.factOrFib.fact')
+                      : t('vocab.factOrFib.fib', { word: card.actualOwnerWord?.word ?? '' })}
+                  </p>
+                  <p className="text-xs font-semibold text-ink-soft">
+                    <span className="font-extrabold uppercase text-ink-muted">
+                      {card.targetWord.word} — {t('vocab.factOrFib.trueDefinition')}:{' '}
+                    </span>
+                    {card.targetWord.kidDefinition}
+                  </p>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => revealCard(index)}
+                  className="btn-primary mt-2 inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm touch-target"
+                >
+                  <Eye className="h-4 w-4" aria-hidden />
+                  {t('vocab.factOrFib.reveal')}
+                </button>
+              )}
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+/**
+ * "Teach the Cat" 2-minute pair rehearsal strip (S2 Safe Rehearsal + S3 Sentence
+ * Ladder): every pupil speaks once in L1 and English before whole-class sharing.
+ * A shared Science + English tool; the English Lesson Stretch is an optional
+ * collapsible toggle for CEFR A1 oral recall.
+ */
+function TeachTheCatStrip({ sampleGesture }: { sampleGesture?: string }) {
+  const [showEnglishTip, setShowEnglishTip] = useState(false);
+
+  return (
+    <section className="rounded-xl border border-amber-200 bg-amber-50/80 p-3.5 text-slate-800 shadow-xs">
+      {/* Header Row */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-amber-500 text-sm font-bold text-white">
+            🐱
+          </span>
+          <div>
+            <h4 className="text-sm font-bold text-slate-900">
+              Pair Rehearsal: Teach the Cat (2 Mins)
+            </h4>
+            <p className="text-xs text-slate-600">
+              S2 Safe Rehearsal + S3 Sentence Ladder — every pupil speaks before whole-class sharing
+            </p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setShowEnglishTip((prev) => !prev)}
+          className="rounded-md border border-amber-300 bg-white px-2.5 py-1 text-xs font-medium text-amber-900 hover:bg-amber-100 transition-colors touch-target"
+        >
+          {showEnglishTip ? 'Hide English Stretch' : 'English Lesson Stretch'}
+        </button>
+      </div>
+
+      {/* 3-Step CEFR A1 Pair Routine */}
+      <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
+        <div className="rounded-lg border border-amber-200/80 bg-white p-2.5">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-amber-700">
+            1. Gesture + L1 Bridge
+          </span>
+          <p className="mt-0.5 text-xs text-slate-700">
+            Partner A acts the gesture and says the word in <strong>Iban / BM</strong>, then{' '}
+            <strong>English</strong>.
+          </p>
+          {sampleGesture && (
+            <p className="mt-1 text-[11px] italic text-slate-500">e.g. “{sampleGesture}”</p>
+          )}
+        </div>
+
+        <div className="rounded-lg border border-amber-200/80 bg-white p-2.5">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-amber-700">
+            2. Rung 2 Choice
+          </span>
+          <p className="mt-0.5 text-xs text-slate-700">
+            Partner A reads the <strong>2-choice cloze</strong> aloud; Partner B picks the right
+            word.
+          </p>
+        </div>
+
+        <div className="rounded-lg border border-amber-200/80 bg-white p-2.5">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-amber-700">
+            3. Teach Rung 3 &amp; Swap
+          </span>
+          <p className="mt-0.5 text-xs text-slate-700">
+            Both partners “teach” the <strong>full causal sentence</strong> to each other, then
+            swap roles.
+          </p>
+        </div>
+      </div>
+
+      {/* Optional Collapsible English-Lesson Extension */}
+      {showEnglishTip && (
+        <div className="mt-2.5 rounded-lg border border-teal-200 bg-teal-50/80 px-3 py-2 text-xs text-teal-950">
+          <strong>CEFR A1 Oral Stretch (English Class):</strong> After 1 minute of practice, hide{' '}
+          <strong>Rung 1 &amp; Rung 2</strong> on the board. Challenge pairs to say{' '}
+          <strong>Rung 3</strong> from memory using only the physical gesture as a prompt.
+        </div>
+      )}
     </section>
   );
 }

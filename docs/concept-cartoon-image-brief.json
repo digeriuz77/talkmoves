@@ -1,0 +1,2026 @@
+{
+  "meta": {
+    "title": "Concept Cartoon Image Brief — Talk Moves app, KPM Year 4 Science (DLP)",
+    "schemaVersion": "1.0",
+    "generated": "2026-12-09",
+    "source": "src/data/curriculum/ (unit JSON files and the reference Unit 4 dataset)",
+    "unitCount": 6,
+    "cartoonCount": 21,
+    "purpose": "Complete image-creation brief for every code-rendered Concept Cartoon in the app. The app page shows text only — a stimulus question, numbered speech-bubble claims, and a talk-move vote prompt — with no picture. This file supplies everything an image creator needs to draw the matching cartoon: the exact KPM textbook page and scene being referenced, the exact bubble wording (the textbook words used inside the app), the fixed pupil cast, and the hidden diagnostic key that identifies the target answer and each misconception. The diagnostic key is context for the creator only and must never be drawn into the pupil-facing image.",
+    "whatTheAppPageShows": [
+      "A KPM curriculum-standard pill (e.g. \"KPM 4.2.2 / 4.2.5\").",
+      "A textbook-page pill (e.g. \"p. 86 (Mind Test Q7)\") — the part of the textbook the cartoon refers to.",
+      "The cartoon title.",
+      "A central stimulus box: the scene-setter question in English plus a Malay bridge line — no image.",
+      "A grid of 3 (sometimes 4) numbered claim bubbles. Each bubble shows the cast pupil’s face and name, then the claim in quotation marks (English, with the Malay bridge line underneath).",
+      "A collapsible teacher-only drawer: the talk-move launch prompt, a per-claim diagnostic key (target / misconception tag plus an explanation of the reasoning), and board-ready sentence frames. Hidden in fullscreen presentation and printing.",
+      "Fullscreen present mode shows only: title, pills, stimulus, claim bubbles, and the talk-move prompt."
+    ]
+  },
+  "diagnosticTags": {
+    "target": "The scientifically accepted claim — the idea the class discussion should converge on. Exactly one per cartoon.",
+    "misconception": "A documented scientific misconception that many pupils hold (e.g. plants eat soil, sound travels in one straight line).",
+    "surface": "An everyday-language or surface-feature trap: plausible-sounding reasoning built on looks, analogy, or word choice rather than science."
+  },
+  "cast": [
+    {
+      "studentId": "studentA",
+      "name": "Aina",
+      "gender": "girl",
+      "appearance": "Teal tudung (headscarf) with a coral/terracotta cardigan; warm medium skin tone.",
+      "palette": {
+        "headscarfOrHair": "#2a8f82",
+        "shirt": "#d95d39",
+        "skin": "#d99c72",
+        "cheeks": "#e67e6e"
+      }
+    },
+    {
+      "studentId": "studentB",
+      "name": "Bala",
+      "gender": "boy",
+      "appearance": "Dark curly hair with a marigold-yellow shirt; deeper skin tone.",
+      "palette": {
+        "headscarfOrHair": "#241d1a",
+        "shirt": "#e69b1e",
+        "skin": "#8d5738",
+        "cheeks": "#b96754"
+      }
+    },
+    {
+      "studentId": "studentC",
+      "name": "Chong",
+      "gender": "boy",
+      "appearance": "Rounded spectacles, dark hair with straight bangs, sky-blue shirt; light-medium skin tone.",
+      "palette": {
+        "headscarfOrHair": "#2a2422",
+        "shirt": "#2d7db3",
+        "skin": "#f0c29e",
+        "cheeks": "#ee8f82"
+      }
+    },
+    {
+      "studentId": "studentD",
+      "name": "Dina",
+      "gender": "girl",
+      "appearance": "Short dark hair with a small tuft and a berry/plum-purple shirt; medium skin tone. Appears only in four-claim cartoons.",
+      "palette": {
+        "headscarfOrHair": "#241c19",
+        "shirt": "#7652b8",
+        "skin": "#c9885e",
+        "cheeks": "#df7668"
+      }
+    }
+  ],
+  "schema": {
+    "description": "General schema for one cartoon brief. Every entry in units[].cartoons uses these fields. [IN IMAGE] = must appear in the drawn cartoon. [TEACHER ONLY] = context for the image creator; must never be drawn in the pupil-facing image.",
+    "fields": [
+      {
+        "field": "cartoonId",
+        "type": "string",
+        "use": "Stable identifier; use it in the image filename."
+      },
+      {
+        "field": "title",
+        "type": "string",
+        "use": "[IN IMAGE, optional] Cartoon heading shown above the scene in the app."
+      },
+      {
+        "field": "kpmStandard",
+        "type": "string",
+        "use": "[IN IMAGE, optional] KPM curriculum standard code (e.g. \"1.1.7\"); printed as a small pill in the app."
+      },
+      {
+        "field": "lesson",
+        "type": "object { code, title, titleMs, pages }",
+        "use": "The unit lesson the cartoon belongs to; supplies the sub-topic context for the drawing."
+      },
+      {
+        "field": "textbookReference",
+        "type": "object { book, pages, contentOnPage }",
+        "use": "[IN IMAGE] The exact part of the KPM textbook the cartoon is anchored to. The drawn scene must be recognizably this page, because pupils have the book open on their desks."
+      },
+      {
+        "field": "sceneToDraw",
+        "type": "string",
+        "use": "[IN IMAGE] What the central stimulus picture must show: objects, setup, labels, and time/data cues."
+      },
+      {
+        "field": "stimulus.promptEn / stimulus.promptBridge",
+        "type": "string",
+        "use": "[IN IMAGE] The exact scene-setter question, placed near the drawn scene (English; the Malay bridge line optionally in italics underneath)."
+      },
+      {
+        "field": "speechBubbles",
+        "type": "array of 3–4",
+        "use": "[IN IMAGE] One speech bubble per pupil claim, in the given order, numbered 1–4 as on the app page."
+      },
+      {
+        "field": "speechBubbles[].bubbleNumber",
+        "type": "integer",
+        "use": "[IN IMAGE] The 1-based bubble number; pupils vote with this number, so it must be visible."
+      },
+      {
+        "field": "speechBubbles[].speaker",
+        "type": "object { name, studentId }",
+        "use": "[IN IMAGE] The cast member who says the bubble; draw using the matching cast[] entry (by studentId)."
+      },
+      {
+        "field": "speechBubbles[].exactTextEn",
+        "type": "string",
+        "use": "[IN IMAGE] The exact bubble wording — these are the textbook words used by the app, in Year-4 (CEFR A2) pupil voice. Typeset verbatim; do not paraphrase, shorten, or correct."
+      },
+      {
+        "field": "speechBubbles[].exactTextBridge",
+        "type": "string",
+        "use": "[IN IMAGE, optional] Malay bridge version of the same claim; render in italics under the English only in bilingual versions."
+      },
+      {
+        "field": "speechBubbles[].diagnosticTag",
+        "type": "\"target\" | \"misconception\" | \"surface\"",
+        "use": "[TEACHER ONLY] The hidden answer key for this bubble (see diagnosticTags legend). Never reveal it visually."
+      },
+      {
+        "field": "speechBubbles[].teacherNote",
+        "type": "string",
+        "use": "[TEACHER ONLY] Why the claim is correct, or which misconception it captures. For the image creator’s understanding only; helps draw each pupil’s idea faithfully."
+      },
+      {
+        "field": "talkMovePrompt.promptEn / promptBridge",
+        "type": "string",
+        "use": "[IN IMAGE] The teacher’s dialogic launch question (usually a 1-2-3 finger vote), placed in a footer band at the bottom of the cartoon."
+      },
+      {
+        "field": "sentenceFrames",
+        "type": "string[]",
+        "use": "[TEACHER MATERIAL] Board-ready sentence frames with ___ blanks; not part of the pupil-facing image."
+      },
+      {
+        "field": "textbookVocabularyUsed",
+        "type": "array of { word, tier }",
+        "use": "Textbook vocabulary from this unit that appears in the cartoon’s text. Spell these exactly and consider bolding them in the bubbles. tier3 = science content word, tier2 = thinking/process word, connector = causal glue word."
+      }
+    ]
+  },
+  "imageRules": [
+    "Draw the 3 (or 4) competing claims with EQUAL visual status: same bubble size, style, and font weight. The scientifically correct claim must not look longer, neater, or more formal than the distractors.",
+    "Never reveal who is right: no ticks, crosses, colour codes, stars, or happy-vs-confused facial expressions that follow the diagnosticTag. All four pupils look equally confident and thoughtful.",
+    "Typeset the bubble text exactly as given in exactTextEn — the app’s wording is deliberately simple Year-4 (A2) pupil voice and includes the textbook’s target vocabulary (see textbookVocabularyUsed).",
+    "The central scene must match the referenced textbook page (textbookReference + sceneToDraw), labels included — pupils compare the drawing with the same diagram in the open book.",
+    "Keep the cast consistent across every cartoon: Aina, Bala, Chong, and Dina always look identical (see cast). The speaker of each bubble is identified by speaker.studentId.",
+    "Setting: Malaysian primary school, Year 4 pupils (about 10 years old), everyday Malaysian contexts (school, pond, drinks stall, house by the road, Niah Cave in Sarawak).",
+    "Layout: stimulus question near the drawn scene at the top; numbered speech bubbles around or below it; talk-move vote prompt in a distinct band at the bottom; bubble numbers 1–4 clearly visible for the finger vote.",
+    "Bilingual option: render promptBridge / exactTextBridge in italics under the English text only when a bilingual version is requested; otherwise English only.",
+    "Teacher-only content (diagnosticTag, teacherNote, sentenceFrames) must never appear in the pupil-facing image; supply it as a separate answer-key sheet if needed.",
+    "Print-friendly: clean line art, high contrast, legible when photocopied in black-and-white, and bubbles roomy enough for the exact text."
+  ],
+  "units": [
+    {
+      "unitId": "y4-science-u1-scientific-skills",
+      "kpmCode": "Unit 1",
+      "yearLevel": "4",
+      "subject": "science",
+      "unitTitle": "Scientific Skills",
+      "unitTitleMs": "Kemahiran Saintifik",
+      "unitTextbookPages": "pp. 1–22",
+      "cartoons": [
+        {
+          "cartoonId": "y4-u1-cc-popsicle-time",
+          "title": "Melting Popsicle Over 20 Minutes",
+          "kpmStandard": "1.1.7",
+          "lesson": {
+            "code": "1.1a",
+            "title": "Space-Time, Data & Operational Definitions",
+            "titleMs": "Perhubungan Ruang & Masa, Mentafsir Data & Definisi Secara Operasi",
+            "pages": "pp. 2–11"
+          },
+          "textbookReference": {
+            "book": "KPM Year 4 Science (DLP) pupil textbook",
+            "pages": "p. 6",
+            "contentOnPage": "Sequence of pictures: a popsicle left in sunlight, shown after 10 minutes and after 20 minutes (space-time relationship example)."
+          },
+          "sceneToDraw": "A popsicle (ice lolly on a stick) melting in sunlight, drawn at successive time steps — after 10 minutes and after 20 minutes — its shape becoming more irregular and its size smaller as time passes. Add a clock or timer showing 10 and 20 minutes. The three cartoon pupils stand beside it, each thinking.",
+          "stimulus": {
+            "promptEn": "Look at the popsicle left in sunlight after 10 minutes and 20 minutes on p. 6. How should we describe the space-time relationship?",
+            "promptBridge": "Lihat aiskrim batang di bawah cahaya matahari selepas 10 minit dan 20 minit di m/s 6. Bagaimanakah kita menerangkan perhubungan ruang dan masa?"
+          },
+          "speechBubbles": [
+            {
+              "bubbleNumber": 1,
+              "speaker": {
+                "name": "Aina",
+                "studentId": "studentA"
+              },
+              "exactTextEn": "As time increases, the shape becomes irregular and the size of the popsicle decreases.",
+              "exactTextBridge": "Semakin bertambah masa, bentuk aiskrim menjadi tidak sekata dan saiznya semakin mengecil.",
+              "diagnosticTag": "target",
+              "teacherNote": "Target space-time statement linking the time parameter to measurable changes in shape and size."
+            },
+            {
+              "bubbleNumber": 2,
+              "speaker": {
+                "name": "Bala",
+                "studentId": "studentB"
+              },
+              "exactTextEn": "The popsicle melted because it is sweet and sunny outside.",
+              "exactTextBridge": "Aiskrim itu cair kerana ia manis dan cuaca di luar panas.",
+              "diagnosticTag": "surface",
+              "teacherNote": "Everyday description that misses the space-time pattern linking time to changing parameters."
+            },
+            {
+              "bubbleNumber": 3,
+              "speaker": {
+                "name": "Chong",
+                "studentId": "studentC"
+              },
+              "exactTextEn": "Only the colour of the stick changed; the size parameter did not change over time.",
+              "exactTextBridge": "Hanya warna batang berubah; parameter saiz tidak berubah mengikut masa.",
+              "diagnosticTag": "misconception",
+              "teacherNote": "Misidentifies what parameter actually changed during the 20-minute observation."
+            }
+          ],
+          "talkMovePrompt": {
+            "promptEn": "Wait 5 seconds silently, then tell your partner who gave a true space-time relationship and WHICH two parameters changed.",
+            "promptBridge": "Tunggu 5 saat senyap, kemudian beritahu rakan siapa yang memberi perhubungan ruang dan masa yang tepat serta parameter apa yang berubah."
+          },
+          "sentenceFrames": [
+            "I agree with ___ because as time increases, the ___ becomes ___.",
+            "The parameters that change on p. 6 are ___ and ___."
+          ],
+          "textbookVocabularyUsed": [
+            {
+              "word": "parameter",
+              "tier": "tier3"
+            },
+            {
+              "word": "space-time relationship",
+              "tier": "tier3"
+            },
+            {
+              "word": "because",
+              "tier": "connector"
+            }
+          ]
+        },
+        {
+          "cartoonId": "y4-u1-cc-tissue-water",
+          "title": "Which Tissue Absorbed the Most Water?",
+          "kpmStandard": "1.1.9",
+          "lesson": {
+            "code": "1.1a",
+            "title": "Space-Time, Data & Operational Definitions",
+            "titleMs": "Perhubungan Ruang & Masa, Mentafsir Data & Definisi Secara Operasi",
+            "pages": "pp. 2–11"
+          },
+          "textbookReference": {
+            "book": "KPM Year 4 Science (DLP) pupil textbook",
+            "pages": "p. 10–11",
+            "contentOnPage": "Activity: the textbook characters Siva and Teruni soak three tissue papers in 50 mL of water for one minute (operational definition example)."
+          },
+          "sceneToDraw": "A science table with three tissue papers being soaked in beakers of water (50 mL, one minute) — the textbook characters Siva and Teruni do the soaking, and the water remaining in each beaker is visible so pupils can judge which tissue soaked up the most.",
+          "stimulus": {
+            "promptEn": "Siva and Teruni soak three tissue papers in 50 mL of water for one minute (p. 10–11). How do we operationally define which tissue absorbed the MOST water?",
+            "promptBridge": "Siva dan Teruni merendam tiga kertas tisu dalam 50 mL air selama seminit (m/s 10–11). Bagaimanakah kita mendefinisikan secara operasi tisu yang menyerap air PALING BANYAK?"
+          },
+          "speechBubbles": [
+            {
+              "bubbleNumber": 1,
+              "speaker": {
+                "name": "Aina",
+                "studentId": "studentA"
+              },
+              "exactTextEn": "The tissue that absorbed the most water leaves the MOST water in the beaker.",
+              "exactTextBridge": "Tisu yang menyerap paling banyak air meninggalkan air PALING BANYAK di dalam bikar.",
+              "diagnosticTag": "misconception",
+              "teacherNote": "Inverse trap: pupils often equate 'most absorbed' with 'most left', reversing the measurement."
+            },
+            {
+              "bubbleNumber": 2,
+              "speaker": {
+                "name": "Bala",
+                "studentId": "studentB"
+              },
+              "exactTextEn": "The tissue that absorbed the most water leaves the LEAST volume of water in the beaker.",
+              "exactTextBridge": "Tisu yang menyerap paling banyak air meninggalkan isi padu air PALING SEDIKIT di dalam bikar.",
+              "diagnosticTag": "target",
+              "teacherNote": "Target operational definition directly from p. 11: more water soaked up means less water remains."
+            },
+            {
+              "bubbleNumber": 3,
+              "speaker": {
+                "name": "Chong",
+                "studentId": "studentC"
+              },
+              "exactTextEn": "We just guess by looking at whichever tissue looks brightest, without measuring the beaker.",
+              "exactTextBridge": "Kita agak sahaja dengan melihat tisu mana paling cerah, tanpa menyukat air dalam bikar.",
+              "diagnosticTag": "surface",
+              "teacherNote": "Misses that an operational definition must specify what is observed or measured."
+            }
+          ],
+          "talkMovePrompt": {
+            "promptEn": "Hold 1, 2, or 3 fingers on your chest. Then explain to your partner why the water level in the beaker goes DOWN when tissue absorbs more.",
+            "promptBridge": "Tunjuk 1, 2, atau 3 jari di dada. Kemudian terangkan kepada rakan mengapa paras air di dalam bikar TURUN apabila tisu menyerap lebih banyak air."
+          },
+          "sentenceFrames": [
+            "I agree with ___ because if tissue absorbs more water, there is ___ water left.",
+            "Therefore, we measure ___ to operationally define water absorption."
+          ],
+          "textbookVocabularyUsed": [
+            {
+              "word": "because",
+              "tier": "connector"
+            },
+            {
+              "word": "therefore",
+              "tier": "connector"
+            }
+          ]
+        },
+        {
+          "cartoonId": "y4-u1-cc-fair-test-plants",
+          "title": "Is Fariz and Mei Lan's Plant Test Fair?",
+          "kpmStandard": "1.1.10",
+          "lesson": {
+            "code": "1.1b",
+            "title": "Controlling Variables, Hypothesis & Experimenting",
+            "titleMs": "Mengawal Pemboleh Ubah, Membuat Hipotesis & Mengeksperimen",
+            "pages": "pp. 12–22"
+          },
+          "textbookReference": {
+            "book": "KPM Year 4 Science (DLP) pupil textbook",
+            "pages": "p. 12–13",
+            "contentOnPage": "Activity: Mei Lan’s plant kept in a dark cupboard and watered 3 times a week vs Fariz’s plant by the sunny window watered once a week; Fariz’s plant grows bigger (fair-test example)."
+          },
+          "sceneToDraw": "Two potted plants side by side: Mei Lan’s inside a dark cupboard with a watering can labelled 3 times a week, and Fariz’s on a sunny windowsill watered once a week. Fariz’s plant is drawn visibly bigger and leafier.",
+          "stimulus": {
+            "promptEn": "Look at p. 12. Mei Lan puts her plant in a dark cupboard and waters it 3 times a week. Fariz puts his plant by the sunny window and waters it once a week. Fariz's plant grows bigger.",
+            "promptBridge": "Lihat m/s 12. Mei Lan meletakkan pokoknya dalam almari gelap dan menyiram 3 kali seminggu. Fariz meletakkan pokoknya di tepi tingkap dan menyiram sekali seminggu. Pokok Fariz membesar lebih besar."
+          },
+          "speechBubbles": [
+            {
+              "bubbleNumber": 1,
+              "speaker": {
+                "name": "Aina",
+                "studentId": "studentA"
+              },
+              "exactTextEn": "Fariz proved that plants grow bigger when you give them less water.",
+              "exactTextBridge": "Fariz membuktikan bahawa tumbuhan membesar lebih besar jika disiram sedikit air.",
+              "diagnosticTag": "misconception",
+              "teacherNote": "Draws a false conclusion from an unfair test where two variables changed at once."
+            },
+            {
+              "bubbleNumber": 2,
+              "speaker": {
+                "name": "Bala",
+                "studentId": "studentB"
+              },
+              "exactTextEn": "The test is unfair because both sunlight and water were changed; only ONE manipulated variable should change.",
+              "exactTextBridge": "Penyiasatan itu tidak adil kerana cahaya matahari dan air kedua-duanya diubah; hanya SATU pemboleh ubah dimanipulasi patut diubah.",
+              "diagnosticTag": "target",
+              "teacherNote": "Target fair-test principle (p. 13): keep sunlight, soil type, and soil quantity constant."
+            },
+            {
+              "bubbleNumber": 3,
+              "speaker": {
+                "name": "Chong",
+                "studentId": "studentC"
+              },
+              "exactTextEn": "To make it fair, we should change the soil, the pot, AND the sunlight at the same time.",
+              "exactTextBridge": "Untuk menjadikannya adil, kita patut ubah tanah, pasu, DAN cahaya matahari serentak.",
+              "diagnosticTag": "misconception",
+              "teacherNote": "Reverses the rule for constant variables."
+            }
+          ],
+          "talkMovePrompt": {
+            "promptEn": "Turn to your partner for 20 seconds: which variable should stay CONSTANT if they want to test only the volume of water?",
+            "promptBridge": "Bincang dengan rakan selama 20 saat: pemboleh ubah manakah mesti DIMALARKAN jika mereka mahu menguji isi padu air sahaja?"
+          },
+          "sentenceFrames": [
+            "I agree with ___ because in a fair test we only change ___.",
+            "They must keep ___ constant so they know whether ___ made the difference."
+          ],
+          "textbookVocabularyUsed": [
+            {
+              "word": "variable",
+              "tier": "tier3"
+            },
+            {
+              "word": "manipulated variable",
+              "tier": "tier3"
+            },
+            {
+              "word": "because",
+              "tier": "connector"
+            }
+          ]
+        },
+        {
+          "cartoonId": "y4-u1-cc-stirring-sugar",
+          "title": "Stirring Sugar in Beakers A, B, and C",
+          "kpmStandard": "1.1.11 / 1.1.12",
+          "lesson": {
+            "code": "1.1b",
+            "title": "Controlling Variables, Hypothesis & Experimenting",
+            "titleMs": "Mengawal Pemboleh Ubah, Membuat Hipotesis & Mengeksperimen",
+            "pages": "pp. 12–22"
+          },
+          "textbookReference": {
+            "book": "KPM Year 4 Science (DLP) pupil textbook",
+            "pages": "p. 15–18",
+            "contentOnPage": "Experiment and results table: sugar dissolved in three beakers stirred at 1, 3 and 6 stirs per minute, taking 10, 5 and 2 minutes to dissolve."
+          },
+          "sceneToDraw": "Three beakers labelled A, B and C, each with sugar dissolving in warm water and a stirring rod with motion lines: A stirred 1 time per minute, B 3 times, C 6 times. A small results table beside them shows A 10 minutes, B 5 minutes, C 2 minutes to dissolve.",
+          "stimulus": {
+            "promptEn": "Look at the sugar experiment results on p. 18: Beaker A (1 stir/min -> 10 min), Beaker B (3 stirs/min -> 5 min), Beaker C (6 stirs/min -> 2 min).",
+            "promptBridge": "Lihat keputusan eksperimen gula di m/s 18: Bikar A (1 kacauan/min -> 10 min), Bikar B (3 kacauan/min -> 5 min), Bikar C (6 kacauan/min -> 2 min)."
+          },
+          "speechBubbles": [
+            {
+              "bubbleNumber": 1,
+              "speaker": {
+                "name": "Aina",
+                "studentId": "studentA"
+              },
+              "exactTextEn": "As the number of stirs increases, the time taken for the sugar to dissolve completely decreases.",
+              "exactTextBridge": "Semakin bertambah bilangan kacauan, semakin berkurang masa yang diambil untuk gula larut sepenuhnya.",
+              "diagnosticTag": "target",
+              "teacherNote": "Target hypothesis and conclusion matching the data table on p. 18."
+            },
+            {
+              "bubbleNumber": 2,
+              "speaker": {
+                "name": "Bala",
+                "studentId": "studentB"
+              },
+              "exactTextEn": "Beaker A dissolved the fastest because 10 minutes is the biggest number in the table.",
+              "exactTextBridge": "Bikar A larut paling cepat kerana 10 minit ialah nombor paling besar dalam jadual.",
+              "diagnosticTag": "misconception",
+              "teacherNote": "Common data-reading trap: confusing a larger time value (slower) with 'fastest'."
+            },
+            {
+              "bubbleNumber": 3,
+              "speaker": {
+                "name": "Chong",
+                "studentId": "studentC"
+              },
+              "exactTextEn": "The temperature of the water is the manipulated variable because warm water was used.",
+              "exactTextBridge": "Suhu air ialah pemboleh ubah dimanipulasi kerana air suam digunakan.",
+              "diagnosticTag": "misconception",
+              "teacherNote": "Confuses a constant variable (same warm water in all 3 beakers) with the manipulated variable."
+            }
+          ],
+          "talkMovePrompt": {
+            "promptEn": "Vote with 1, 2, or 3 fingers on your chest. Then explain to your partner why 2 minutes means FASTER than 10 minutes.",
+            "promptBridge": "Undi dengan 1, 2, atau 3 jari di dada. Kemudian terangkan kepada rakan mengapa 2 minit bermaksud lebih CEPAT daripada 10 minit."
+          },
+          "sentenceFrames": [
+            "I agree with ___ because the data shows Beaker C took only ___ minutes.",
+            "I disagree with ___ because water temperature stayed ___, so it is a ___ variable."
+          ],
+          "textbookVocabularyUsed": [
+            {
+              "word": "data",
+              "tier": "tier3"
+            },
+            {
+              "word": "variable",
+              "tier": "tier3"
+            },
+            {
+              "word": "manipulated variable",
+              "tier": "tier3"
+            },
+            {
+              "word": "experiment",
+              "tier": "tier2"
+            },
+            {
+              "word": "because",
+              "tier": "connector"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "y4-science-u2-humans",
+      "kpmCode": "Unit 2",
+      "yearLevel": "4",
+      "subject": "science",
+      "unitTitle": "Humans",
+      "unitTitleMs": "Manusia",
+      "unitTextbookPages": "pp. 23–52",
+      "cartoons": [
+        {
+          "cartoonId": "y4-u2-cc-inhale-exhale-gas",
+          "title": "What Gas Is Inside Exhaled Air?",
+          "kpmStandard": "2.1.3",
+          "lesson": {
+            "code": "2.1",
+            "title": "Human Breathing Process",
+            "titleMs": "Proses Pernafasan Manusia",
+            "pages": "pp. 24–36"
+          },
+          "textbookReference": {
+            "book": "KPM Year 4 Science (DLP) pupil textbook",
+            "pages": "p. 28–29 & p. 51 (Mind Test Q1d)",
+            "contentOnPage": "Diagram comparing the gases in inhaled and exhaled air, with oxygen and carbon dioxide shown as dots in different amounts."
+          },
+          "sceneToDraw": "A child shown breathing in and breathing out, with arrows for air entering the nose and leaving the mouth, and oxygen/carbon dioxide drawn as small dots in the inhaled and exhaled air, matching the dot diagram on p. 29.",
+          "stimulus": {
+            "promptEn": "Look at the oxygen and carbon dioxide diagram on p. 29. Aina, Bala, and Chong are arguing about what we breathe in and out.",
+            "promptBridge": "Lihat rajah oksigen dan karbon dioksida di m/s 29. Aina, Bala, dan Chong berbincang tentang gas semasa menarik dan menghembus nafas."
+          },
+          "speechBubbles": [
+            {
+              "bubbleNumber": 1,
+              "speaker": {
+                "name": "Aina",
+                "studentId": "studentA"
+              },
+              "exactTextEn": "We ONLY inhale pure oxygen and ONLY exhale pure carbon dioxide.",
+              "exactTextBridge": "Kita HANYA menyedut oksigen tulen dan HANYA menghembus karbon dioksida tulen.",
+              "diagnosticTag": "misconception",
+              "teacherNote": "Very common primary misconception: surrounding air is a mixture (p. 29); both inhaled and exhaled air contain both gases, just in different amounts."
+            },
+            {
+              "bubbleNumber": 2,
+              "speaker": {
+                "name": "Bala",
+                "studentId": "studentB"
+              },
+              "exactTextEn": "Inhaled air has MORE oxygen, while exhaled air has MORE carbon dioxide.",
+              "exactTextBridge": "Udara sedutan mempunyai LEBIH oksigen, manakala udara hembusan mempunyai LEBIH karbon dioksida.",
+              "diagnosticTag": "target",
+              "teacherNote": "Target scientific comparison directly matching p. 29 and Mind Test Q1d (p. 51)."
+            },
+            {
+              "bubbleNumber": 3,
+              "speaker": {
+                "name": "Chong",
+                "studentId": "studentC"
+              },
+              "exactTextEn": "Inhaled air has more carbon dioxide because air outside is dirty.",
+              "exactTextBridge": "Udara sedutan ada lebih banyak karbon dioksida kerana udara di luar kotor.",
+              "diagnosticTag": "misconception",
+              "teacherNote": "Reverses the gas comparison tested in Mind Test Q1d."
+            }
+          ],
+          "talkMovePrompt": {
+            "promptEn": "Wait 5s, vote 1, 2, or 3 on your chest, then tell your partner what the dots on p. 29 prove.",
+            "promptBridge": "Tunggu 5 saat, undi 1, 2, atau 3 di dada, kemudian beritahu rakan apa yang dibuktikan oleh rajah di m/s 29."
+          },
+          "sentenceFrames": [
+            "I agree with ___ because inhaled air contains more ___ while exhaled air contains more ___.",
+            "I disagree with ___ because air around us also contains ___."
+          ],
+          "textbookVocabularyUsed": [
+            {
+              "word": "oxygen",
+              "tier": "tier3"
+            },
+            {
+              "word": "carbon dioxide",
+              "tier": "tier3"
+            },
+            {
+              "word": "while",
+              "tier": "connector"
+            },
+            {
+              "word": "because",
+              "tier": "connector"
+            }
+          ]
+        },
+        {
+          "cartoonId": "y4-u2-cc-breathing-rate",
+          "title": "Reading vs Walking vs Running",
+          "kpmStandard": "2.1.5",
+          "lesson": {
+            "code": "2.1",
+            "title": "Human Breathing Process",
+            "titleMs": "Proses Pernafasan Manusia",
+            "pages": "pp. 24–36"
+          },
+          "textbookReference": {
+            "book": "KPM Year 4 Science (DLP) pupil textbook",
+            "pages": "p. 33–34 & p. 52 (Mind Test Q2)",
+            "contentOnPage": "Stopwatch investigation of chest movements while sitting/reading, walking and running, with a bar chart comparing the breathing rate of the three activities."
+          },
+          "sceneToDraw": "One child drawn three times doing three activities — sitting reading a book, walking, and running fast — with the chest rising and falling marked, plus a simple bar chart with three bars (Reading, Walking, Running) showing chest movements per minute increasing.",
+          "stimulus": {
+            "promptEn": "Look at the breathing rate bar chart on p. 52 (Reading, Walking, Running). Why did the chest movements per minute change?",
+            "promptBridge": "Lihat carta palang kadar pernafasan di m/s 52 (Membaca, Berjalan, Berlari). Mengapa bilangan pergerakan dada seminit berubah?"
+          },
+          "speechBubbles": [
+            {
+              "bubbleNumber": 1,
+              "speaker": {
+                "name": "Aina",
+                "studentId": "studentA"
+              },
+              "exactTextEn": "Running gives the highest breathing rate because a more active body needs more oxygen.",
+              "exactTextBridge": "Berlari memberi kadar pernafasan paling tinggi kerana badan yang lebih cergas memerlukan lebih banyak oksigen.",
+              "diagnosticTag": "target",
+              "teacherNote": "Target relationship: the more intense the activity, the higher the rate of breathing."
+            },
+            {
+              "bubbleNumber": 2,
+              "speaker": {
+                "name": "Bala",
+                "studentId": "studentB"
+              },
+              "exactTextEn": "Everyone breathes at the exact same rate all day, whether sleeping or running.",
+              "exactTextBridge": "Semua orang bernafas pada kadar yang sama sepanjang hari, sama ada tidur atau berlari.",
+              "diagnosticTag": "misconception",
+              "teacherNote": "Ignores the data collected in the p. 34 stopwatch investigation and p. 52 bar chart."
+            },
+            {
+              "bubbleNumber": 3,
+              "speaker": {
+                "name": "Chong",
+                "studentId": "studentC"
+              },
+              "exactTextEn": "The chest moves faster during running only because the wind blows into our nose.",
+              "exactTextBridge": "Dada bergerak lebih cepat semasa berlari cuma kerana angin masuk ke hidung.",
+              "diagnosticTag": "surface",
+              "teacherNote": "Surface everyday guess that misses the body's higher energy and oxygen demand."
+            }
+          ],
+          "talkMovePrompt": {
+            "promptEn": "Place a hand on your chest and tell your partner: what happens to the rate of breathing as activity becomes more intense?",
+            "promptBridge": "Letakkan tangan di dada dan beritahu rakan: apakah yang berlaku kepada kadar pernafasan apabila aktiviti semakin cergas?"
+          },
+          "sentenceFrames": [
+            "Based on the bar chart, ___ has the highest rate of breathing because ___.",
+            "The more intense the activity, the ___ the rate of breathing."
+          ],
+          "textbookVocabularyUsed": [
+            {
+              "word": "oxygen",
+              "tier": "tier3"
+            },
+            {
+              "word": "rate of breathing",
+              "tier": "tier3"
+            },
+            {
+              "word": "because",
+              "tier": "connector"
+            }
+          ]
+        },
+        {
+          "cartoonId": "y4-u2-cc-excretion-vs-defecation",
+          "title": "Is Defecation the Same as Excretion?",
+          "kpmStandard": "2.2.1 / 2.2.2",
+          "lesson": {
+            "code": "2.2",
+            "title": "Excretion and Defecation",
+            "titleMs": "Perkumuhan dan Penyahtinjaan",
+            "pages": "pp. 37–42"
+          },
+          "textbookReference": {
+            "book": "KPM Year 4 Science (DLP) pupil textbook",
+            "pages": "p. 37–39",
+            "contentOnPage": "Labelled diagrams of the body removing waste: sweat, urine, carbon dioxide, water vapour (excretion) and faeces (defecation)."
+          },
+          "sceneToDraw": "A simple labelled body outline showing every route waste leaves the body: sweat dots on the skin, urine from the kidneys, carbon dioxide and water vapour breathed out from the lungs, and faeces passing out through the anus.",
+          "stimulus": {
+            "promptEn": "Look at pp. 37–39. The body removes sweat, urine, carbon dioxide, water vapour, and faeces. Are ALL of these excretion?",
+            "promptBridge": "Lihat m/s 37–39. Badan menyingkirkan peluh, air kencing, karbon dioksida, wap air, dan tinja. Adakah SEMUA ini perkumuhan?"
+          },
+          "speechBubbles": [
+            {
+              "bubbleNumber": 1,
+              "speaker": {
+                "name": "Aina",
+                "studentId": "studentA"
+              },
+              "exactTextEn": "Yes—any waste leaving the body, including faeces, is called excretion.",
+              "exactTextBridge": "Ya—apa-apa bahan buangan keluar dari badan, termasuk tinja, dipanggil perkumuhan.",
+              "diagnosticTag": "misconception",
+              "teacherNote": "Key KPM syllabus distinction: removing faeces through the anus is defecation, NOT excretion."
+            },
+            {
+              "bubbleNumber": 2,
+              "speaker": {
+                "name": "Bala",
+                "studentId": "studentB"
+              },
+              "exactTextEn": "Excretion removes urine, sweat, carbon dioxide, and water vapour, while defecation removes faeces through the anus.",
+              "exactTextBridge": "Perkumuhan menyingkirkan air kencing, peluh, karbon dioksida, dan wap air, manakala penyahtinjaan menyingkirkan tinja melalui dubur.",
+              "diagnosticTag": "target",
+              "teacherNote": "Target distinction directly matching p. 37–39 and Mind Reflection items 10–12 (p. 50)."
+            },
+            {
+              "bubbleNumber": 3,
+              "speaker": {
+                "name": "Chong",
+                "studentId": "studentC"
+              },
+              "exactTextEn": "Lungs are only for breathing, so lungs are NOT an excretory organ.",
+              "exactTextBridge": "Peparu hanya untuk bernafas, jadi peparu BUKAN organ perkumuhan.",
+              "diagnosticTag": "misconception",
+              "teacherNote": "Very common oversight: lungs also excrete carbon dioxide and water vapour (p. 38)."
+            }
+          ],
+          "talkMovePrompt": {
+            "promptEn": "Vote 1, 2, or 3 on your chest. Then check p. 38 with your partner: what are the THREE excretory organs?",
+            "promptBridge": "Undi 1, 2, atau 3 di dada. Kemudian semak m/s 38 dengan rakan: apakah TIGA organ perkumuhan?"
+          },
+          "sentenceFrames": [
+            "I agree with ___ because faeces are removed by ___, not ___.",
+            "The three excretory organs are ___, ___, and ___."
+          ],
+          "textbookVocabularyUsed": [
+            {
+              "word": "lungs",
+              "tier": "tier3"
+            },
+            {
+              "word": "carbon dioxide",
+              "tier": "tier3"
+            },
+            {
+              "word": "excretion",
+              "tier": "tier3"
+            },
+            {
+              "word": "defecation",
+              "tier": "tier3"
+            },
+            {
+              "word": "urine",
+              "tier": "tier3"
+            },
+            {
+              "word": "sweat",
+              "tier": "tier3"
+            },
+            {
+              "word": "faeces",
+              "tier": "tier3"
+            },
+            {
+              "word": "remove",
+              "tier": "tier2"
+            },
+            {
+              "word": "while",
+              "tier": "connector"
+            },
+            {
+              "word": "because",
+              "tier": "connector"
+            }
+          ]
+        },
+        {
+          "cartoonId": "y4-u2-cc-response-safety",
+          "title": "Why Respond Fast to Smoke or a Horn?",
+          "kpmStandard": "2.3.3 / 2.3.4",
+          "lesson": {
+            "code": "2.3",
+            "title": "Humans Respond to Stimuli",
+            "titleMs": "Manusia Bergerak Balas Terhadap Rangsangan",
+            "pages": "pp. 43–52"
+          },
+          "textbookReference": {
+            "book": "KPM Year 4 Science (DLP) pupil textbook",
+            "pages": "p. 46–47",
+            "contentOnPage": "Three situations showing why humans must respond quickly to stimuli: a car horn, the smell of smoke, and an ambulance siren."
+          },
+          "sceneToDraw": "Three everyday street scenes in a row: a car sounding its horn behind a pedestrian stepping aside, smoke from a fire reaching a person’s nose, and an ambulance with a blaring siren as a person moves clear — each person reacting quickly.",
+          "stimulus": {
+            "promptEn": "Look at the three situations on p. 46 (car horn, smell of smoke, ambulance siren). Why does responding quickly to stimuli matter?",
+            "promptBridge": "Lihat tiga situasi di m/s 46 (hon kereta, bau asap, siren ambulans). Mengapa bergerak balas cepat terhadap rangsangan itu penting?"
+          },
+          "speechBubbles": [
+            {
+              "bubbleNumber": 1,
+              "speaker": {
+                "name": "Aina",
+                "studentId": "studentA"
+              },
+              "exactTextEn": "Responding quickly helps us avoid injury, save ourselves, and communicate safely.",
+              "exactTextBridge": "Bergerak balas dengan cepat membantu kita mengelakkan kecederaan, menyelamatkan diri, dan berkomunikasi dengan selamat.",
+              "diagnosticTag": "target",
+              "teacherNote": "Target explanation matching p. 46 and Mind Reflection item 16 (p. 50)."
+            },
+            {
+              "bubbleNumber": 2,
+              "speaker": {
+                "name": "Bala",
+                "studentId": "studentB"
+              },
+              "exactTextEn": "Responding only matters for our eyes; smelling smoke or hearing a horn is not important.",
+              "exactTextBridge": "Gerak balas hanya penting untuk mata; menghidu asap atau mendengar hon tidak penting.",
+              "diagnosticTag": "misconception",
+              "teacherNote": "Ignores the nose (smell of fire smoke) and ears (car horn and ambulance siren) shown on p. 46."
+            },
+            {
+              "bubbleNumber": 3,
+              "speaker": {
+                "name": "Chong",
+                "studentId": "studentC"
+              },
+              "exactTextEn": "Habits like drinking alcohol or glue sniffing make our sensory organs react even faster.",
+              "exactTextBridge": "Tabiat seperti minum alkohol atau menghidu gam membuatkan organ deria bertindak lebih cepat.",
+              "diagnosticTag": "misconception",
+              "teacherNote": "Directly contradicts p. 47: alcohol, glue sniffing, and drug abuse disrupt sensory organs and slow responses."
+            }
+          ],
+          "talkMovePrompt": {
+            "promptEn": "Tell your partner which sensory organ protects the person in Situation 1 and Situation 2 on p. 46, and why.",
+            "promptBridge": "Beritahu rakan organ deria manakah melindungi orang dalam Situasi 1 dan Situasi 2 di m/s 46, dan mengapa."
+          },
+          "sentenceFrames": [
+            "In Situation ___, the stimulus is ___ and the sensory organ is the ___.",
+            "Responding is important because it helps us to ___."
+          ],
+          "textbookVocabularyUsed": [
+            {
+              "word": "stimuli",
+              "tier": "tier3"
+            },
+            {
+              "word": "sensory organs",
+              "tier": "tier3"
+            },
+            {
+              "word": "respond",
+              "tier": "tier2"
+            },
+            {
+              "word": "because",
+              "tier": "connector"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "y4-science-u3-animals",
+      "kpmCode": "Unit 3",
+      "yearLevel": "4",
+      "subject": "science",
+      "unitTitle": "Animals",
+      "unitTitleMs": "Haiwan",
+      "unitTextbookPages": "pp. 53–68",
+      "cartoons": [
+        {
+          "cartoonId": "y4-u3-cc-frog-two-organs",
+          "title": "How Does a Frog Breathe in Both Places?",
+          "kpmStandard": "3.1.3",
+          "lesson": {
+            "code": "3.1",
+            "title": "Breathing Organs of Animals",
+            "titleMs": "Organ Pernafasan Haiwan",
+            "pages": "pp. 54–57"
+          },
+          "textbookReference": {
+            "book": "KPM Year 4 Science (DLP) pupil textbook",
+            "pages": "p. 57 & p. 67 (Mind Test Q3)",
+            "contentOnPage": "Cartoon of a frog and a fish talking to each other in a pond (animal breathing organs)."
+          },
+          "sceneToDraw": "A pond scene where a frog sitting at the water’s edge chats with a fish in the water, speech marks between them as on p. 57; the frog is at ease both on land and at the water surface.",
+          "stimulus": {
+            "promptEn": "Look at the frog and fish talking in the pond on p. 57. Why can the frog live on land AND in water, while the fish stays in water?",
+            "promptBridge": "Lihat perbualan katak dan ikan di kolam pada m/s 57. Mengapa katak boleh hidup di darat DAN di air, manakala ikan hanya di air?"
+          },
+          "speechBubbles": [
+            {
+              "bubbleNumber": 1,
+              "speaker": {
+                "name": "Aina",
+                "studentId": "studentA"
+              },
+              "exactTextEn": "An adult frog has two breathing organs: lungs for land and moist skin for water.",
+              "exactTextBridge": "Katak dewasa ada dua organ pernafasan: peparu untuk di darat dan kulit lembap untuk di dalam air.",
+              "diagnosticTag": "target",
+              "teacherNote": "Target science reasoning matching p. 57 and Mind Reflection item 3 (p. 65)."
+            },
+            {
+              "bubbleNumber": 2,
+              "speaker": {
+                "name": "Bala",
+                "studentId": "studentB"
+              },
+              "exactTextEn": "An adult frog still uses gills underwater, just like a fish.",
+              "exactTextBridge": "Katak dewasa masih menggunakan insang di dalam air, sama seperti ikan.",
+              "diagnosticTag": "misconception",
+              "teacherNote": "Confuses tadpoles (which have gills, p. 56 & p. 67 Q3) with adult frogs (lungs + moist skin)."
+            },
+            {
+              "bubbleNumber": 3,
+              "speaker": {
+                "name": "Chong",
+                "studentId": "studentC"
+              },
+              "exactTextEn": "Frogs just hold their breath underwater; they have only one breathing organ.",
+              "exactTextBridge": "Katak cuma menahan nafas di dalam air; ia ada satu organ pernafasan sahaja.",
+              "diagnosticTag": "surface",
+              "teacherNote": "Everyday human analogy that misses moist-skin breathing in amphibians."
+            }
+          ],
+          "talkMovePrompt": {
+            "promptEn": "Wait 5s, vote 1, 2, or 3 on your chest. Then tell your partner how a TADPOLE breathes differently from an adult frog.",
+            "promptBridge": "Tunggu 5 saat, undi 1, 2, atau 3 di dada. Kemudian beritahu rakan perbezaan cara bernafas BERUDU berbanding katak dewasa."
+          },
+          "sentenceFrames": [
+            "I agree with ___ because on land a frog uses ___ whereas in water it uses ___.",
+            "When it is a tadpole, it lives in water and breathes using ___."
+          ],
+          "textbookVocabularyUsed": [
+            {
+              "word": "lungs",
+              "tier": "tier3"
+            },
+            {
+              "word": "gills",
+              "tier": "tier3"
+            },
+            {
+              "word": "moist skin",
+              "tier": "tier3"
+            },
+            {
+              "word": "fish",
+              "tier": "tier3"
+            },
+            {
+              "word": "whereas",
+              "tier": "connector"
+            },
+            {
+              "word": "because",
+              "tier": "connector"
+            }
+          ]
+        },
+        {
+          "cartoonId": "y4-u3-cc-whale-not-fish",
+          "title": "Is a Whale or Dolphin a Fish?",
+          "kpmStandard": "3.2.3",
+          "lesson": {
+            "code": "3.2",
+            "title": "Vertebrates and Invertebrates",
+            "titleMs": "Haiwan Vertebrata dan Invertebrata",
+            "pages": "pp. 58–68"
+          },
+          "textbookReference": {
+            "book": "KPM Year 4 Science (DLP) pupil textbook",
+            "pages": "p. 60–61 & p. 68 (Mind Test Q8)",
+            "contentOnPage": "Whale information box and a dolphin question — sea animals that are not fish (classification of animals)."
+          },
+          "sceneToDraw": "An open-sea scene with a large whale and a dolphin swimming; the whale rises to the water surface to breathe air, with fins and blowhole visible.",
+          "stimulus": {
+            "promptEn": "Look at the whale info box on p. 60 and the dolphin question on p. 61 & p. 68 (Q8). They live in the sea—so why are they NOT classified as fish?",
+            "promptBridge": "Lihat kotak info paus di m/s 60 dan soalan ikan lumba-lumba di m/s 61 & 68 (S8). Ia hidup di laut—mengapa ia TIDAK dikelaskan sebagai ikan?"
+          },
+          "speechBubbles": [
+            {
+              "bubbleNumber": 1,
+              "speaker": {
+                "name": "Aina",
+                "studentId": "studentA"
+              },
+              "exactTextEn": "Whales and dolphins must be fish because their habitat is in the sea and they have fins.",
+              "exactTextBridge": "Paus dan ikan lumba-lumba mesti ikan kerana habitatnya di laut dan ia ada sirip.",
+              "diagnosticTag": "misconception",
+              "teacherNote": "Classic habitat-based misconception: assumes every sea animal is a fish."
+            },
+            {
+              "bubbleNumber": 2,
+              "speaker": {
+                "name": "Bala",
+                "studentId": "studentB"
+              },
+              "exactTextEn": "They are mammals because they breathe with lungs (coming to the surface for air) and give birth to live young.",
+              "exactTextBridge": "Ia ialah mamalia kerana bernafas dengan peparu (timbul ke permukaan untuk udara) dan melahirkan anak.",
+              "diagnosticTag": "target",
+              "teacherNote": "Target classification evidence directly from p. 60–61."
+            },
+            {
+              "bubbleNumber": 3,
+              "speaker": {
+                "name": "Chong",
+                "studentId": "studentC"
+              },
+              "exactTextEn": "They are amphibians because they come up to the air at the water surface.",
+              "exactTextBridge": "Ia ialah amfibia kerana timbul ke udara di permukaan air.",
+              "diagnosticTag": "misconception",
+              "teacherNote": "Confuses surfacing to breathe air with having amphibian moist skin and laying eggs."
+            }
+          ],
+          "talkMovePrompt": {
+            "promptEn": "Turn to your partner: use the word 'because' to explain why dolphins swim up to the surface often (p. 61).",
+            "promptBridge": "Bincang dengan rakan: guna perkataan 'kerana / because' untuk terangkan mengapa ikan lumba-lumba kerap timbul ke permukaan air (m/s 61)."
+          },
+          "sentenceFrames": [
+            "A whale is not a fish because it breathes with ___ and ___.",
+            "Dolphins swim to the surface because they need to take in ___ using their ___."
+          ],
+          "textbookVocabularyUsed": [
+            {
+              "word": "lungs",
+              "tier": "tier3"
+            },
+            {
+              "word": "habitat",
+              "tier": "tier3"
+            },
+            {
+              "word": "mammal",
+              "tier": "tier3"
+            },
+            {
+              "word": "amphibian",
+              "tier": "tier3"
+            },
+            {
+              "word": "fish",
+              "tier": "tier3"
+            },
+            {
+              "word": "because",
+              "tier": "connector"
+            }
+          ]
+        },
+        {
+          "cartoonId": "y4-u3-cc-snake-backbone",
+          "title": "Does a Snake Have a Backbone?",
+          "kpmStandard": "3.2.1",
+          "lesson": {
+            "code": "3.2",
+            "title": "Vertebrates and Invertebrates",
+            "titleMs": "Haiwan Vertebrata dan Invertebrata",
+            "pages": "pp. 58–68"
+          },
+          "textbookReference": {
+            "book": "KPM Year 4 Science (DLP) pupil textbook",
+            "pages": "p. 58",
+            "contentOnPage": "X-ray style diagrams comparing a snake’s body (has a backbone) with an earthworm’s body (no backbone)."
+          },
+          "sceneToDraw": "A long legless snake and a long legless earthworm side by side on the ground, with an X-ray style inset showing a row of backbone bones inside the snake and no bones inside the worm, as on p. 58.",
+          "stimulus": {
+            "promptEn": "Look at the snake and the earthworm on p. 58. Both have long, legless bodies that wiggle on the ground. Are they in the same group?",
+            "promptBridge": "Lihat ular dan cacing tanah di m/s 58. Kedua-duanya panjang dan tiada kaki. Adakah kedua-duanya dalam kumpulan yang sama?"
+          },
+          "speechBubbles": [
+            {
+              "bubbleNumber": 1,
+              "speaker": {
+                "name": "Aina",
+                "studentId": "studentA"
+              },
+              "exactTextEn": "Both are invertebrates because snakes can curl into a circle, so they cannot have bones.",
+              "exactTextBridge": "Kedua-duanya invertebrata kerana ular boleh bergulung bulat, jadi ia tiada tulang.",
+              "diagnosticTag": "misconception",
+              "teacherNote": "Very common visual misconception: equates flexibility with having no skeleton."
+            },
+            {
+              "bubbleNumber": 2,
+              "speaker": {
+                "name": "Bala",
+                "studentId": "studentB"
+              },
+              "exactTextEn": "A snake is a vertebrate because it has a backbone, whereas an earthworm is an invertebrate with no backbone.",
+              "exactTextBridge": "Ular ialah vertebrata kerana mempunyai tulang belakang, manakala cacing tanah ialah invertebrata tanpa tulang belakang.",
+              "diagnosticTag": "target",
+              "teacherNote": "Target contrast directly shown in the X-ray diagrams on p. 58."
+            },
+            {
+              "bubbleNumber": 3,
+              "speaker": {
+                "name": "Chong",
+                "studentId": "studentC"
+              },
+              "exactTextEn": "Both are vertebrates because they both live on land.",
+              "exactTextBridge": "Kedua-duanya vertebrata kerana kedua-duanya hidup di darat.",
+              "diagnosticTag": "surface",
+              "teacherNote": "Confuses habitat with internal skeletal structure."
+            }
+          ],
+          "talkMovePrompt": {
+            "promptEn": "Vote 1, 2, or 3 on your chest. Then use 'whereas' to compare the snake and the earthworm on p. 58.",
+            "promptBridge": "Undi 1, 2, atau 3 di dada. Kemudian guna 'manakala / whereas' untuk membandingkan ular dan cacing tanah di m/s 58."
+          },
+          "sentenceFrames": [
+            "A snake is a ___ because it has a ___, whereas an earthworm is an ___."
+          ],
+          "textbookVocabularyUsed": [
+            {
+              "word": "backbone",
+              "tier": "tier3"
+            },
+            {
+              "word": "vertebrate",
+              "tier": "tier3"
+            },
+            {
+              "word": "invertebrate",
+              "tier": "tier3"
+            },
+            {
+              "word": "whereas",
+              "tier": "connector"
+            },
+            {
+              "word": "because",
+              "tier": "connector"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "y4-science-u4-plants",
+      "kpmCode": "Unit 4",
+      "yearLevel": "4",
+      "subject": "science",
+      "unitTitle": "Plants",
+      "unitTitleMs": "Tumbuhan",
+      "unitTextbookPages": "pp. 69–86",
+      "cartoons": [
+        {
+          "cartoonId": "y4-u4-cc-roots-water",
+          "title": "Which Way Do the Roots Grow?",
+          "kpmStandard": "4.1.1 / 4.1.2",
+          "lesson": {
+            "code": "4.1",
+            "title": "Plant Responses to Stimuli",
+            "titleMs": "Gerak Balas Tumbuhan Terhadap Rangsangan",
+            "pages": "pp. 69–75"
+          },
+          "textbookReference": {
+            "book": "KPM Year 4 Science (DLP) pupil textbook",
+            "pages": "p. 70 & p. 72",
+            "contentOnPage": "A hibiscus plant near a pond with sideways-curving roots (p. 70) and a petri dish with wet cotton A and dry cotton B (p. 72)."
+          },
+          "sceneToDraw": "Two views together: a hibiscus plant beside a pond with its roots curving sideways towards the water, and a petri-dish experiment with damp cotton labelled A and dry cotton labelled B where seedling roots bend towards the damp side.",
+          "stimulus": {
+            "promptEn": "Look at the hibiscus plant near the pond on p. 70 (or the wet cotton A and dry cotton B in the petri dish on p. 72). Why are the roots curving sideways?",
+            "promptBridge": "Lihat pokok bunga raya berhampiran kolam di m/s 70 (atau kapas basah A dan kapas kering B di m/s 72). Mengapa akar melengkung ke tepi?"
+          },
+          "speechBubbles": [
+            {
+              "bubbleNumber": 1,
+              "speaker": {
+                "name": "Aina",
+                "studentId": "studentA"
+              },
+              "exactTextEn": "The roots curve because they respond to water and grow towards the damp side.",
+              "exactTextBridge": "Akar melengkung kerana ia bergerak balas terhadap air dan tumbuh ke arah bahagian lembap.",
+              "diagnosticTag": "target",
+              "teacherNote": "Target scientific reasoning linking root growth to water as a stimulus (hydrotropism)."
+            },
+            {
+              "bubbleNumber": 2,
+              "speaker": {
+                "name": "Bala",
+                "studentId": "studentB"
+              },
+              "exactTextEn": "The roots only grow straight down; the water just washed the soil away.",
+              "exactTextBridge": "Akar hanya tumbuh lurus ke bawah; air cuma menghanyutkan tanah itu.",
+              "diagnosticTag": "misconception",
+              "teacherNote": "Common misconception: assumes gravity is the only factor and ignores response to water."
+            },
+            {
+              "bubbleNumber": 3,
+              "speaker": {
+                "name": "Chong",
+                "studentId": "studentC"
+              },
+              "exactTextEn": "The plant sees the pond with its leaves and tells the roots where to swim.",
+              "exactTextBridge": "Pokok melihat kolam dengan daunnya dan menyuruh akar berenang ke sana.",
+              "diagnosticTag": "surface",
+              "teacherNote": "Anthropomorphic misconception: attributes human sight/choice instead of biological response to stimuli."
+            }
+          ],
+          "talkMovePrompt": {
+            "promptEn": "Who do you agree with most—Aina, Bala, or Chong? Hold up 1, 2, or 3 fingers on your chest, then tell your partner WHY.",
+            "promptBridge": "Siapa yang paling kamu setuju—Aina, Bala, atau Chong? Tunjuk 1, 2, atau 3 jari di dada, kemudian beritahu rakan MENGAPA."
+          },
+          "sentenceFrames": [
+            "I agree with ___ because roots respond to ___.",
+            "I disagree with ___ because in Activity 1 we can test ___."
+          ],
+          "textbookVocabularyUsed": [
+            {
+              "word": "roots",
+              "tier": "tier3"
+            },
+            {
+              "word": "respond",
+              "tier": "tier2"
+            },
+            {
+              "word": "towards",
+              "tier": "connector"
+            },
+            {
+              "word": "because",
+              "tier": "connector"
+            }
+          ]
+        },
+        {
+          "cartoonId": "y4-u4-cc-plant-food",
+          "title": "Where Does a Plant Get Its Food?",
+          "kpmStandard": "4.2.1 / 4.2.2",
+          "lesson": {
+            "code": "4.2",
+            "title": "Photosynthesis",
+            "titleMs": "Fotosintesis",
+            "pages": "pp. 76–86"
+          },
+          "textbookReference": {
+            "book": "KPM Year 4 Science (DLP) pupil textbook",
+            "pages": "p. 76–77",
+            "contentOnPage": "A labelled plant diagram showing what plants use to make food (p. 77), contrasted with a goat and a squirrel that walk to find food (p. 76)."
+          },
+          "sceneToDraw": "A labelled green plant with sunlight, water and air arriving at its leaves, contrasted on the other side with a goat and a squirrel walking around to search for food.",
+          "stimulus": {
+            "promptEn": "Look at the plant diagram on p. 77. Plants cannot walk to find food like the goat or squirrel on p. 76. Where does a plant get its food?",
+            "promptBridge": "Lihat rajah tumbuhan di m/s 77. Tumbuhan tidak boleh berjalan mencari makanan seperti kambing di m/s 76. Dari manakah tumbuhan mendapat makanan?"
+          },
+          "speechBubbles": [
+            {
+              "bubbleNumber": 1,
+              "speaker": {
+                "name": "Aina",
+                "studentId": "studentA"
+              },
+              "exactTextEn": "Plants eat soil and fertiliser through their roots, just like we eat with our mouth.",
+              "exactTextBridge": "Tumbuhan makan tanah dan baja melalui akarnya, sama seperti kita makan dengan mulut.",
+              "diagnosticTag": "misconception",
+              "teacherNote": "The #1 worldwide primary science misconception about plant nutrition—soil provides water/minerals, not food."
+            },
+            {
+              "bubbleNumber": 2,
+              "speaker": {
+                "name": "Bala",
+                "studentId": "studentB"
+              },
+              "exactTextEn": "Plants make their own food inside their leaves using sunlight, water, chlorophyll, and carbon dioxide.",
+              "exactTextBridge": "Tumbuhan membuat makanan sendiri di dalam daun menggunakan cahaya matahari, air, klorofil, dan karbon dioksida.",
+              "diagnosticTag": "target",
+              "teacherNote": "Target scientific understanding of photosynthesis and its four needs."
+            },
+            {
+              "bubbleNumber": 3,
+              "speaker": {
+                "name": "Chong",
+                "studentId": "studentC"
+              },
+              "exactTextEn": "Water alone is the plant’s food, so a plant only needs water to stay alive.",
+              "exactTextBridge": "Air sahaja ialah makanan tumbuhan, jadi tumbuhan hanya perlukan air untuk hidup.",
+              "diagnosticTag": "misconception",
+              "teacherNote": "Partial-truth misconception: confuses one input (water) with the finished food (glucose/starch)."
+            },
+            {
+              "bubbleNumber": 4,
+              "speaker": {
+                "name": "Dina",
+                "studentId": "studentD"
+              },
+              "exactTextEn": "Only green plants can do photosynthesis—red or purple leaves can never make food.",
+              "exactTextBridge": "Hanya tumbuhan hijau boleh berfotosintesis—daun merah atau ungu tidak boleh membuat makanan.",
+              "diagnosticTag": "surface",
+              "teacherNote": "Directly tests the p. 77 Science Info box: non-green plants still photosynthesise if they have chlorophyll."
+            }
+          ],
+          "talkMovePrompt": {
+            "promptEn": "Before we read the yellow boxes, turn to your partner: which pupil has the strongest science idea, and what clue on p. 77 backs it up?",
+            "promptBridge": "Sebelum baca kotak teks, bincang dengan rakan: murid mana ada idea sains paling kuat, dan apa bukti pada gambar m/s 77?"
+          },
+          "sentenceFrames": [
+            "I think ___ is right because plants need ___ to make food.",
+            "I want to add on to ___: the roots absorb ___, not food."
+          ],
+          "textbookVocabularyUsed": [
+            {
+              "word": "roots",
+              "tier": "tier3"
+            },
+            {
+              "word": "photosynthesis",
+              "tier": "tier3"
+            },
+            {
+              "word": "chlorophyll",
+              "tier": "tier3"
+            },
+            {
+              "word": "carbon dioxide",
+              "tier": "tier3"
+            },
+            {
+              "word": "absorb",
+              "tier": "tier2"
+            },
+            {
+              "word": "because",
+              "tier": "connector"
+            }
+          ]
+        },
+        {
+          "cartoonId": "y4-u4-cc-black-box",
+          "title": "Plant N Inside the Black Box",
+          "kpmStandard": "4.2.2 / 4.2.5",
+          "lesson": {
+            "code": "4.2",
+            "title": "Photosynthesis",
+            "titleMs": "Fotosintesis",
+            "pages": "pp. 76–86"
+          },
+          "textbookReference": {
+            "book": "KPM Year 4 Science (DLP) pupil textbook",
+            "pages": "p. 86 (Mind Test Q7)",
+            "contentOnPage": "Mind Test question: Plants M and N get the same water and sunshine, but Plant N is covered by a black box for three days."
+          },
+          "sceneToDraw": "Two identical potted plants standing in the same sunshine with the same watering: Plant M in the open and green, and Plant N completely covered by a black box, with a 3 days label nearby, as on p. 86.",
+          "stimulus": {
+            "promptEn": "Look at Plants M and N on p. 86. Both get the SAME amount of water and sit in the sun, but Plant N is covered by a black box for three days.",
+            "promptBridge": "Lihat Tumbuhan M dan N di m/s 86. Kedua-duanya mendapat jumlah air yang SAMA di bawah matahari, tetapi Tumbuhan N ditutup kotak hitam selama tiga hari."
+          },
+          "speechBubbles": [
+            {
+              "bubbleNumber": 1,
+              "speaker": {
+                "name": "Aina",
+                "studentId": "studentA"
+              },
+              "exactTextEn": "Plant N will stay healthy and green because it still has plenty of water and soil.",
+              "exactTextBridge": "Tumbuhan N akan kekal sihat dan hijau kerana ia masih ada air dan tanah yang cukup.",
+              "diagnosticTag": "misconception",
+              "teacherNote": "Reflects the soil-is-food misconception; misses that sunlight is essential for photosynthesis."
+            },
+            {
+              "bubbleNumber": 2,
+              "speaker": {
+                "name": "Bala",
+                "studentId": "studentB"
+              },
+              "exactTextEn": "Plant N will turn yellow and wilt because the black box blocks sunlight, so it cannot carry out photosynthesis.",
+              "exactTextBridge": "Tumbuhan N akan menjadi kuning dan layu kerana kotak hitam menghalang cahaya matahari, jadi ia tidak dapat berfotosintesis.",
+              "diagnosticTag": "target",
+              "teacherNote": "Target causal inference connecting blocked sunlight -> no photosynthesis -> weak/wilting plant."
+            },
+            {
+              "bubbleNumber": 3,
+              "speaker": {
+                "name": "Chong",
+                "studentId": "studentC"
+              },
+              "exactTextEn": "Plant N will grow stronger because the black box keeps it cool and safe from the hot sun.",
+              "exactTextBridge": "Tumbuhan N akan tumbuh lebih kuat kerana kotak hitam melindunginya daripada panas matahari.",
+              "diagnosticTag": "surface",
+              "teacherNote": "Everyday human analogy (shade feels cool to people) misapplied to plants."
+            }
+          ],
+          "talkMovePrompt": {
+            "promptEn": "Vote with 1, 2, or 3 fingers on your chest. Then use \"because\" to explain your prediction for Plant N.",
+            "promptBridge": "Undi dengan 1, 2, atau 3 jari di dada. Kemudian guna perkataan \"kerana / because\" untuk terangkan ramalan kamu bagi Tumbuhan N."
+          },
+          "sentenceFrames": [
+            "I predict Plant N will ___ because ___.",
+            "Both plants have ___, therefore the difference must be ___."
+          ],
+          "textbookVocabularyUsed": [
+            {
+              "word": "photosynthesis",
+              "tier": "tier3"
+            },
+            {
+              "word": "predict",
+              "tier": "tier2"
+            },
+            {
+              "word": "because",
+              "tier": "connector"
+            },
+            {
+              "word": "therefore",
+              "tier": "connector"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "y4-science-u5-light",
+      "kpmCode": "Unit 5",
+      "yearLevel": "4",
+      "subject": "science",
+      "unitTitle": "Properties of Light",
+      "unitTitleMs": "Sifat Cahaya",
+      "unitTextbookPages": "pp. 87–110",
+      "cartoons": [
+        {
+          "cartoonId": "y4-u5-cc-shadow-size",
+          "title": "How Do We Make the Shadow Bigger?",
+          "kpmStandard": "5.1.3",
+          "lesson": {
+            "code": "5.1",
+            "title": "Light Travels in a Straight Line & Shadows",
+            "titleMs": "Cahaya Bergerak Lurus & Bayang-bayang",
+            "pages": "pp. 88–93"
+          },
+          "textbookReference": {
+            "book": "KPM Year 4 Science (DLP) pupil textbook",
+            "pages": "p. 92 & p. 110 (Mind Test Q7)",
+            "contentOnPage": "Shadow experiment with a torch, object and screen (p. 92) and a data table (p. 110): 10 cm to Large, 15 cm to Medium, 20 cm to Small."
+          },
+          "sceneToDraw": "A torch shining at an object held in front of a screen, casting a shadow; a ruler marks the torch-to-object distances (10 cm, 15 cm, 20 cm) with the matching shadows drawn Large, Medium and Small.",
+          "stimulus": {
+            "promptEn": "Look at the shadow experiment on p. 92 and the table on p. 110 (10 cm -> Large, 15 cm -> Medium, 20 cm -> Small). How can we make the shadow LARGER?",
+            "promptBridge": "Lihat eksperimen saiz bayang-bayang di m/s 92 dan jadual di m/s 110 (10 cm -> Besar, 15 cm -> Sederhana, 20 cm -> Kecil). Bagaimanakah kita membesarkan bayang-bayang?"
+          },
+          "speechBubbles": [
+            {
+              "bubbleNumber": 1,
+              "speaker": {
+                "name": "Aina",
+                "studentId": "studentA"
+              },
+              "exactTextEn": "Move the object CLOSER to the torch (shorter distance from light source) so the shadow becomes larger.",
+              "exactTextBridge": "Dekatkan objek dengan lampu suluh (jarak lebih pendek daripada sumber cahaya) supaya bayang-bayang lebih besar.",
+              "diagnosticTag": "target",
+              "teacherNote": "Target relationship directly supported by p. 92 and the data table in Mind Test Q7 (p. 110)."
+            },
+            {
+              "bubbleNumber": 2,
+              "speaker": {
+                "name": "Bala",
+                "studentId": "studentB"
+              },
+              "exactTextEn": "Move the torch FURTHER away so the light spreads out and makes the shadow bigger.",
+              "exactTextBridge": "Jauhkan lampu suluh supaya cahaya tersebar luas dan bayang-bayang menjadi lebih besar.",
+              "diagnosticTag": "misconception",
+              "teacherNote": "Very common intuitive reversal: moving the torch further away makes the shadow SMALLER."
+            },
+            {
+              "bubbleNumber": 3,
+              "speaker": {
+                "name": "Chong",
+                "studentId": "studentC"
+              },
+              "exactTextEn": "A shadow is always the exact same size as the object no matter where you put the torch.",
+              "exactTextBridge": "Saiz bayang-bayang sentiasa sama tepat dengan saiz objek tidak kira di mana lampu suluh diletakkan.",
+              "diagnosticTag": "misconception",
+              "teacherNote": "Ignores both factors affecting shadow size (distance to light source and distance to screen)."
+            }
+          ],
+          "talkMovePrompt": {
+            "promptEn": "Wait 5s, vote 1, 2, or 3 on your chest. Then check the table on p. 110 with your partner to prove who is right.",
+            "promptBridge": "Tunggu 5 saat, undi 1, 2, atau 3 di dada. Kemudian semak jadual di m/s 110 bersama rakan untuk membuktikan siapa yang betul."
+          },
+          "sentenceFrames": [
+            "I agree with ___ because at 10 cm the shadow is ___, while at 20 cm it is ___.",
+            "The shorter the distance between the light source and the object, the ___ the shadow."
+          ],
+          "textbookVocabularyUsed": [
+            {
+              "word": "shadow",
+              "tier": "tier3"
+            },
+            {
+              "word": "medium",
+              "tier": "tier3"
+            },
+            {
+              "word": "because",
+              "tier": "connector"
+            }
+          ]
+        },
+        {
+          "cartoonId": "y4-u5-cc-shadow-clarity",
+          "title": "Why Did Clear Plastic Make No Shadow?",
+          "kpmStandard": "5.1.2",
+          "lesson": {
+            "code": "5.1",
+            "title": "Light Travels in a Straight Line & Shadows",
+            "titleMs": "Cahaya Bergerak Lurus & Bayang-bayang",
+            "pages": "pp. 88–93"
+          },
+          "textbookReference": {
+            "book": "KPM Year 4 Science (DLP) pupil textbook",
+            "pages": "p. 90–91",
+            "contentOnPage": "Butterfly shapes cut from manila card, coloured plastic and clear plastic, each forming a different shadow (transparent, translucent, opaque)."
+          },
+          "sceneToDraw": "Three butterfly shapes hung in front of the same torch light: manila card casting a clear dark shadow, coloured plastic casting a faint blurred shadow, and clear plastic casting no shadow at all on the screen.",
+          "stimulus": {
+            "promptEn": "Look at the butterfly shapes made of manila card, coloured plastic, and clear plastic on pp. 90–91. Why do their shadows look different?",
+            "promptBridge": "Lihat bentuk rama-rama daripada kad manila, plastik berwarna, dan plastik jernih di m/s 90–91. Mengapa kejelasan bayang-bayangnya berbeza?"
+          },
+          "speechBubbles": [
+            {
+              "bubbleNumber": 1,
+              "speaker": {
+                "name": "Aina",
+                "studentId": "studentA"
+              },
+              "exactTextEn": "Clear plastic is transparent and lets all light pass through, so no shadow forms; manila card is opaque and forms a clear shadow.",
+              "exactTextBridge": "Plastik jernih ialah objek lut sinar yang membenarkan semua cahaya melaluinya (tiada bayang); kad manila legap dan membentuk bayang yang jelas.",
+              "diagnosticTag": "target",
+              "teacherNote": "Target distinction across transparent, translucent, and opaque materials (p. 91 & p. 107)."
+            },
+            {
+              "bubbleNumber": 2,
+              "speaker": {
+                "name": "Bala",
+                "studentId": "studentB"
+              },
+              "exactTextEn": "Clear plastic makes a shadow too, it is just invisible because plastic is white.",
+              "exactTextBridge": "Plastik jernih juga membentuk bayang-bayang, cuma ia tidak kelihatan kerana plastik berwarna putih.",
+              "diagnosticTag": "surface",
+              "teacherNote": "Confuses material colour with whether light is obstructed or allowed through."
+            },
+            {
+              "bubbleNumber": 3,
+              "speaker": {
+                "name": "Chong",
+                "studentId": "studentC"
+              },
+              "exactTextEn": "Coloured plastic is opaque because we can see its colour, so it blocks all light.",
+              "exactTextBridge": "Plastik berwarna ialah objek legap kerana kita nampak warnanya, jadi ia menghalang semua cahaya.",
+              "diagnosticTag": "misconception",
+              "teacherNote": "Confuses translucent (lets SOME light through -> less clear shadow) with opaque."
+            }
+          ],
+          "talkMovePrompt": {
+            "promptEn": "Tell your partner what kind of shadow COLOURED PLASTIC makes, and which science word describes it.",
+            "promptBridge": "Beritahu rakan apakah kejelasan bayang-bayang bagi PLASTIK BERWARNA, dan apakah istilah sainsnya."
+          },
+          "sentenceFrames": [
+            "Coloured plastic is ___ because it allows ___ light to pass through; therefore its shadow is ___."
+          ],
+          "textbookVocabularyUsed": [
+            {
+              "word": "shadow",
+              "tier": "tier3"
+            },
+            {
+              "word": "transparent",
+              "tier": "tier3"
+            },
+            {
+              "word": "opaque",
+              "tier": "tier3"
+            },
+            {
+              "word": "because",
+              "tier": "connector"
+            },
+            {
+              "word": "therefore",
+              "tier": "connector"
+            }
+          ]
+        },
+        {
+          "cartoonId": "y4-u5-cc-moon-reflection",
+          "title": "Why Does the Moon Look Bright at Night?",
+          "kpmStandard": "5.2.1",
+          "lesson": {
+            "code": "5.2",
+            "title": "Reflection of Light",
+            "titleMs": "Pantulan Cahaya",
+            "pages": "pp. 94–99"
+          },
+          "textbookReference": {
+            "book": "KPM Year 4 Science (DLP) pupil textbook",
+            "pages": "p. 95",
+            "contentOnPage": "Science info box: the Sun–Earth–Moon system (the Moon reflects sunlight)."
+          },
+          "sceneToDraw": "A night-sky diagram of the Sun, Earth and Moon: sunlight travels to the Moon and reflects off the Moon’s surface towards Earth, making the Moon look bright at night.",
+          "stimulus": {
+            "promptEn": "Look at the Sun–Earth–Moon info box on p. 95. Why can we see the Moon shining brightly in the night sky?",
+            "promptBridge": "Lihat kotak info Matahari–Bumi–Bulan di m/s 95. Mengapa kita dapat melihat Bulan bersinar terang pada waktu malam?"
+          },
+          "speechBubbles": [
+            {
+              "bubbleNumber": 1,
+              "speaker": {
+                "name": "Aina",
+                "studentId": "studentA"
+              },
+              "exactTextEn": "The Moon produces its own bright white light, just like the Sun.",
+              "exactTextBridge": "Bulan menghasilkan cahayanya sendiri yang terang, sama seperti Matahari.",
+              "diagnosticTag": "misconception",
+              "teacherNote": "Common astronomy/light misconception directly addressed by the p. 95 Science Info box."
+            },
+            {
+              "bubbleNumber": 2,
+              "speaker": {
+                "name": "Bala",
+                "studentId": "studentB"
+              },
+              "exactTextEn": "The Moon is not a light source; it looks bright because it reflects sunlight towards Earth.",
+              "exactTextBridge": "Bulan bukan sumber cahaya; ia kelihatan terang kerana ia memantulkan cahaya matahari ke arah Bumi.",
+              "diagnosticTag": "target",
+              "teacherNote": "Target scientific explanation from p. 95."
+            },
+            {
+              "bubbleNumber": 3,
+              "speaker": {
+                "name": "Chong",
+                "studentId": "studentC"
+              },
+              "exactTextEn": "The Moon refracts starlight through space water to glow.",
+              "exactTextBridge": "Bulan membiaskan cahaya bintang melalui air di angkasa untuk bersinar.",
+              "diagnosticTag": "surface",
+              "teacherNote": "Confuses reflection with refraction."
+            }
+          ],
+          "talkMovePrompt": {
+            "promptEn": "Vote 1, 2, or 3 on your chest. Then use 'reflect' to explain how the Moon is like the metal spoon in the activity on p. 95.",
+            "promptBridge": "Undi 1, 2, atau 3 di dada. Kemudian guna perkataan 'memantulkan / reflect' untuk kaitkan Bulan dengan sudu logam di m/s 95."
+          },
+          "sentenceFrames": [
+            "I agree with ___ because the Moon does not make light; it ___ sunlight towards ___."
+          ],
+          "textbookVocabularyUsed": [
+            {
+              "word": "reflect",
+              "tier": "tier2"
+            },
+            {
+              "word": "refract",
+              "tier": "tier2"
+            },
+            {
+              "word": "because",
+              "tier": "connector"
+            }
+          ]
+        },
+        {
+          "cartoonId": "y4-u5-cc-bent-spoon",
+          "title": "Why Does the Spoon Look Bent in Water?",
+          "kpmStandard": "5.3.1",
+          "lesson": {
+            "code": "5.3",
+            "title": "Refraction of Light & Rainbows",
+            "titleMs": "Pembiasan Cahaya & Pembentukan Pelangi",
+            "pages": "pp. 100–110"
+          },
+          "textbookReference": {
+            "book": "KPM Year 4 Science (DLP) pupil textbook",
+            "pages": "p. 100",
+            "contentOnPage": "Picture of a drink at Pak Abu’s stall with a metal spoon that looks bent where it enters the water (refraction)."
+          },
+          "sceneToDraw": "A Malaysian drinks stall with a glass of water on the counter; a metal spoon stands upright in the glass and appears bent or snapped exactly at the water surface line.",
+          "stimulus": {
+            "promptEn": "Look at Siva's drink at Pak Abu's stall on p. 100. The metal spoon inside the glass of water looks broken or bent at the surface!",
+            "promptBridge": "Lihat minuman Siva di gerai Pak Abu pada m/s 100. Sudu logam di dalam gelas air kelihatan bengkok di permukaan air!"
+          },
+          "speechBubbles": [
+            {
+              "bubbleNumber": 1,
+              "speaker": {
+                "name": "Aina",
+                "studentId": "studentA"
+              },
+              "exactTextEn": "The water actually pushed and bent the metal spoon softer.",
+              "exactTextBridge": "Air sebenarnya menolak dan membengkokkan sudu logam itu.",
+              "diagnosticTag": "misconception",
+              "teacherNote": "Naive physical misconception: taking the optical illusion literally."
+            },
+            {
+              "bubbleNumber": 2,
+              "speaker": {
+                "name": "Bala",
+                "studentId": "studentB"
+              },
+              "exactTextEn": "Light from the spoon is reflected off the bottom of the glass, making it look bent.",
+              "exactTextBridge": "Cahaya daripada sudu dipantulkan dari dasar gelas menyebabkan ia kelihatan bengkok.",
+              "diagnosticTag": "misconception",
+              "teacherNote": "Confuses reflection (bouncing) with refraction (bending across two mediums)."
+            },
+            {
+              "bubbleNumber": 3,
+              "speaker": {
+                "name": "Chong",
+                "studentId": "studentC"
+              },
+              "exactTextEn": "Light from the spoon is refracted when it travels through two different mediums (water to air), so the spoon appears bent.",
+              "exactTextBridge": "Cahaya daripada sudu dibiaskan apabila bergerak melalui dua medium berbeza (air ke udara), jadi sudu kelihatan bengkok.",
+              "diagnosticTag": "target",
+              "teacherNote": "Target refraction explanation directly from p. 100 and Mind Reflection item 9 (p. 108)."
+            }
+          ],
+          "talkMovePrompt": {
+            "promptEn": "Turn to your partner: what are the TWO mediums in Siva's glass, and which property of light happens?",
+            "promptBridge": "Bincang dengan rakan: apakah DUA medium dalam gelas Siva, dan sifat cahaya apakah yang berlaku?"
+          },
+          "sentenceFrames": [
+            "The spoon appears bent because light is ___ when it travels from ___ to ___."
+          ],
+          "textbookVocabularyUsed": [
+            {
+              "word": "medium",
+              "tier": "tier3"
+            },
+            {
+              "word": "reflect",
+              "tier": "tier2"
+            },
+            {
+              "word": "refract",
+              "tier": "tier2"
+            },
+            {
+              "word": "when",
+              "tier": "connector"
+            },
+            {
+              "word": "because",
+              "tier": "connector"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "y4-science-u6-sound",
+      "kpmCode": "Unit 6",
+      "yearLevel": "4",
+      "subject": "science",
+      "unitTitle": "Sound",
+      "unitTitleMs": "Bunyi",
+      "unitTextbookPages": "pp. 111–122",
+      "cartoons": [
+        {
+          "cartoonId": "y4-u6-cc-sound-directions",
+          "title": "Why Can Pupils Upstairs Hear the Bell?",
+          "kpmStandard": "6.1.2",
+          "lesson": {
+            "code": "6.1a",
+            "title": "Vibrations, Sound Travel & Reflection",
+            "titleMs": "Getaran, Perambatan & Pantulan Bunyi",
+            "pages": "pp. 112–117"
+          },
+          "textbookReference": {
+            "book": "KPM Year 4 Science (DLP) pupil textbook",
+            "pages": "p. 114",
+            "contentOnPage": "Picture of a school bell and an ice-cream vendor’s bell, heard by pupils in many different places (sound travels in all directions)."
+          },
+          "sceneToDraw": "A two-storey school scene: the school bell ringing downstairs and an ice-cream vendor’s bell ringing outside, with sound drawn as rings or arrows spreading outward in all directions so pupils upstairs, beside and below all hear it.",
+          "stimulus": {
+            "promptEn": "Look at p. 114. The school bell rings downstairs, and the ice-cream bell rings outside—yet Fariz, Teruni, Mei Lan, and pupils upstairs ALL hear it!",
+            "promptBridge": "Lihat m/s 114. Loceng sekolah berbunyi di tingkat bawah, dan loceng penjual aiskrim berbunyi di luar—tetapi murid di merata tempat SEMUANYA dengar!"
+          },
+          "speechBubbles": [
+            {
+              "bubbleNumber": 1,
+              "speaker": {
+                "name": "Aina",
+                "studentId": "studentA"
+              },
+              "exactTextEn": "Sound travels only in one straight line, just like a laser pointer.",
+              "exactTextBridge": "Bunyi hanya bergerak dalam satu garis lurus sahaja, sama seperti lampu laser.",
+              "diagnosticTag": "misconception",
+              "teacherNote": "Cross-unit confusion from Unit 5 (light travels in a straight line) misapplied to sound."
+            },
+            {
+              "bubbleNumber": 2,
+              "speaker": {
+                "name": "Bala",
+                "studentId": "studentB"
+              },
+              "exactTextEn": "Everyone can hear the bell because sound travels in ALL directions from the source.",
+              "exactTextBridge": "Semua orang boleh dengar loceng itu kerana bunyi bergerak ke SEMUA arah dari sumbernya.",
+              "diagnosticTag": "target",
+              "teacherNote": "Target scientific concept directly from p. 114 and Mind Reflection item 3 (p. 121)."
+            },
+            {
+              "bubbleNumber": 3,
+              "speaker": {
+                "name": "Chong",
+                "studentId": "studentC"
+              },
+              "exactTextEn": "Sound only travels upwards, so only people on the upper floor can hear the bell.",
+              "exactTextBridge": "Bunyi hanya bergerak ke atas, jadi hanya orang di tingkat atas dapat mendengar loceng.",
+              "diagnosticTag": "surface",
+              "teacherNote": "Over-generalises the upper-floor example while ignoring people beside and below the bell."
+            }
+          ],
+          "talkMovePrompt": {
+            "promptEn": "Wait 5s, vote 1, 2, or 3 on your chest. Then tell your partner how SOUND travel (Unit 6) is different from LIGHT travel (Unit 5).",
+            "promptBridge": "Tunggu 5 saat, undi 1, 2, atau 3 di dada. Kemudian beritahu rakan perbezaan cara BUNYI bergerak (Unit 6) berbanding CAHAYA (Unit 5)."
+          },
+          "sentenceFrames": [
+            "I agree with ___ because pupils in different positions hear the bell as sound travels in ___.",
+            "Unlike light which travels in a ___, sound travels in ___."
+          ],
+          "textbookVocabularyUsed": [
+            {
+              "word": "all directions",
+              "tier": "tier3"
+            },
+            {
+              "word": "because",
+              "tier": "connector"
+            }
+          ]
+        },
+        {
+          "cartoonId": "y4-u6-cc-niah-cave-echo",
+          "title": "Siva Shouts Inside Niah Cave",
+          "kpmStandard": "6.1.3",
+          "lesson": {
+            "code": "6.1a",
+            "title": "Vibrations, Sound Travel & Reflection",
+            "titleMs": "Getaran, Perambatan & Pantulan Bunyi",
+            "pages": "pp. 112–117"
+          },
+          "textbookReference": {
+            "book": "KPM Year 4 Science (DLP) pupil textbook",
+            "pages": "p. 115–116 & p. 122 (Mind Test Q4)",
+            "contentOnPage": "Mind Test question: Siva shouts inside Niah Cave in Sarawak and hears his own voice come back (echo)."
+          },
+          "sceneToDraw": "The vast rocky interior of Niah Cave, Sarawak: a boy shouting, with sound waves travelling to the hard cave walls and bouncing back to him, echo arrows drawn on the reflected waves.",
+          "stimulus": {
+            "promptEn": "Read Mind Test Q4 on p. 122: Siva and his family visited Niah Cave in Sarawak. Siva shouted in the cave and heard his own voice come back again!",
+            "promptBridge": "Baca Soalan 4 Uji Minda di m/s 122: Siva dan keluarganya melawat Gua Niah di Sarawak. Siva menjerit di dalam gua dan mendengar suaranya kembali berulang!"
+          },
+          "speechBubbles": [
+            {
+              "bubbleNumber": 1,
+              "speaker": {
+                "name": "Aina",
+                "studentId": "studentA"
+              },
+              "exactTextEn": "It is an echo, produced because Siva's sound hits the hard rock walls of the cave and is reflected back.",
+              "exactTextBridge": "Itu ialah gema, terhasil kerana suara Siva terkena dinding batu keras gua lalu dipantulkan semula.",
+              "diagnosticTag": "target",
+              "teacherNote": "Target explanation matching p. 115–116 and Mind Test Q4 (p. 122)."
+            },
+            {
+              "bubbleNumber": 2,
+              "speaker": {
+                "name": "Bala",
+                "studentId": "studentB"
+              },
+              "exactTextEn": "The soft cave walls absorbed Siva's voice and played it back later.",
+              "exactTextBridge": "Dinding gua yang lembut menyerap suara Siva lalu memainkannya semula kemudian.",
+              "diagnosticTag": "misconception",
+              "teacherNote": "Confuses absorption (reduces echoes) with reflection off hard surfaces."
+            },
+            {
+              "bubbleNumber": 3,
+              "speaker": {
+                "name": "Chong",
+                "studentId": "studentC"
+              },
+              "exactTextEn": "It is sonar, because any reflected sound anywhere is called sonar.",
+              "exactTextBridge": "Itu ialah sonar, kerana semua bunyi yang dipantulkan di mana-mana sahaja dipanggil sonar.",
+              "diagnosticTag": "misconception",
+              "teacherNote": "Confuses echo (reflected sound in air/caves/halls) with sonar (underwater ultrasonic technology, p. 117)."
+            }
+          ],
+          "talkMovePrompt": {
+            "promptEn": "Turn to your partner: why do you hear an echo in an EMPTY room or Niah Cave, but NOT in a room full of curtains and carpets?",
+            "promptBridge": "Bincang dengan rakan: mengapa kita mendengar gema dalam bilik KOSONG atau Gua Niah, tetapi TIDAK dalam bilik berlangsir dan berpermaidani?"
+          },
+          "sentenceFrames": [
+            "Siva hears an ___ because sound hits a ___ surface and is ___.",
+            "If the room has carpets and curtains, they ___ the sound vibrations."
+          ],
+          "textbookVocabularyUsed": [
+            {
+              "word": "vibration",
+              "tier": "tier3"
+            },
+            {
+              "word": "echo",
+              "tier": "tier3"
+            },
+            {
+              "word": "sonar",
+              "tier": "tier3"
+            },
+            {
+              "word": "reflect",
+              "tier": "tier2"
+            },
+            {
+              "word": "absorb",
+              "tier": "tier2"
+            },
+            {
+              "word": "because",
+              "tier": "connector"
+            }
+          ]
+        },
+        {
+          "cartoonId": "y4-u6-cc-reducing-noise",
+          "title": "Stopping Traffic Noise From Entering the Room",
+          "kpmStandard": "6.1.4 / 6.1.5",
+          "lesson": {
+            "code": "6.1b",
+            "title": "Useful vs Harmful Sounds & Reducing Noise",
+            "titleMs": "Bunyi Berfaedah, Memudaratkan & Mengurangkan Pencemaran Bunyi",
+            "pages": "pp. 118–122"
+          },
+          "textbookReference": {
+            "book": "KPM Year 4 Science (DLP) pupil textbook",
+            "pages": "p. 119–120",
+            "contentOnPage": "Picture of honking traffic outside a house and ways to reduce noise: closing windows, thick curtains, carpets, trees, and ear protectors (over 85 dB harms hearing)."
+          },
+          "sceneToDraw": "A house beside a busy road with honking cars; inside, a room with a closed window, thick curtains, a carpet and a television, and trees planted outside the window — a family wanting less noise.",
+          "stimulus": {
+            "promptEn": "Look at p. 120. Cars outside are honking loudly (over 85 dB can harm hearing!). How can a family reduce the noise entering their house?",
+            "promptBridge": "Lihat m/s 120. Kereta di luar membunyikan hon dengan kuat (melebihi 85 dB boleh merosakkan pendengaran!). Bagaimanakah keluarga boleh mengurangkan bunyi bising masuk ke rumah?"
+          },
+          "speechBubbles": [
+            {
+              "bubbleNumber": 1,
+              "speaker": {
+                "name": "Aina",
+                "studentId": "studentA"
+              },
+              "exactTextEn": "Close windows, hang thick curtains, lay carpets, and plant trees outside to absorb sound vibrations.",
+              "exactTextBridge": "Tutup tingkap, pasang langsir tebal, bentang permaidani, dan tanam pokok di luar untuk menyerap getaran bunyi.",
+              "diagnosticTag": "target",
+              "teacherNote": "Target noise-reduction strategies directly from p. 120 and Mind Reflection item 7 (p. 121)."
+            },
+            {
+              "bubbleNumber": 2,
+              "speaker": {
+                "name": "Bala",
+                "studentId": "studentB"
+              },
+              "exactTextEn": "Remove all curtains and carpets so the room is empty and hard—empty rooms are quieter.",
+              "exactTextBridge": "Tanggalkan semua langsir dan permaidani supaya bilik kosong dan keras—bilik kosong lebih senyap.",
+              "diagnosticTag": "misconception",
+              "teacherNote": "Reverses hard reflective surfaces (which increase echo/noise) and soft sound absorbers."
+            },
+            {
+              "bubbleNumber": 3,
+              "speaker": {
+                "name": "Chong",
+                "studentId": "studentC"
+              },
+              "exactTextEn": "Turn up the television louder than the cars so the noise disappears.",
+              "exactTextBridge": "Kuatkan bunyi televisyen lebih daripada kereta supaya bunyi bising hilang.",
+              "diagnosticTag": "surface",
+              "teacherNote": "Adds even more decibels of sound pollution instead of reducing vibration."
+            }
+          ],
+          "talkMovePrompt": {
+            "promptEn": "Vote 1, 2, or 3 on your chest. Then tell your partner what airport staff wear (p. 120) when they cannot close a window.",
+            "promptBridge": "Undi 1, 2, atau 3 di dada. Kemudian beritahu rakan apa yang dipakai pekerja lapangan terbang (m/s 120) apabila mereka tidak boleh menutup tingkap."
+          },
+          "sentenceFrames": [
+            "We can reduce sound pollution by using ___ because they ___ sound vibrations.",
+            "Loud noise above 85 dB can cause ___; therefore workers wear ___."
+          ],
+          "textbookVocabularyUsed": [
+            {
+              "word": "vibration",
+              "tier": "tier3"
+            },
+            {
+              "word": "sound pollution",
+              "tier": "tier3"
+            },
+            {
+              "word": "decibel (dB)",
+              "tier": "tier3"
+            },
+            {
+              "word": "reduce",
+              "tier": "tier2"
+            },
+            {
+              "word": "absorb",
+              "tier": "tier2"
+            },
+            {
+              "word": "when",
+              "tier": "connector"
+            },
+            {
+              "word": "because",
+              "tier": "connector"
+            },
+            {
+              "word": "therefore",
+              "tier": "connector"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
